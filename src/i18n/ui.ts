@@ -13,7 +13,7 @@ export const ui: Record<Lang, Dict> = {
 
     "nav.home": "Inicio",
     "nav.projects": "Trabajos",
-    "nav.methodology": "Metodología",
+    "nav.skills": "Habilidades",
     "nav.teaching": "Enseñanza",
     "nav.contact": "Contacto",
 
@@ -183,7 +183,7 @@ export const ui: Record<Lang, Dict> = {
 
     "nav.home": "Home",
     "nav.projects": "Work",
-    "nav.methodology": "Methodology",
+    "nav.skills": "Skills",
     "nav.teaching": "Teaching",
     "nav.contact": "Contact",
 
@@ -349,7 +349,7 @@ export const ui: Record<Lang, Dict> = {
 export const navItems = [
   { key: "home", path: "" },
   { key: "projects", path: "projects" },
-  { key: "methodology", path: "methodology" },
+  { key: "skills", path: "skills" },
   { key: "teaching", path: "teaching" },
   { key: "contact", path: "contact" },
 ] as const;
