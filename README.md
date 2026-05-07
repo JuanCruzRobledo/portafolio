@@ -47,7 +47,7 @@ src/
     index.astro             — root → redirects to /es/ or /en/
     [lang]/index.astro      — home
     [lang]/projects/*       — case studies list + detail
-    [lang]/methodology.astro
+    [lang]/skills.astro
     [lang]/teaching.astro
     [lang]/contact.astro
   content.config.ts         — collections schema (zod)
