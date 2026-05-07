@@ -1,0 +1,41 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="g9"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">EL FLUJO OPSX</text>
+  <!-- Explore -->
+  <rect x="30" y="45" width="460" height="55" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+  <text x="55" y="68" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">/opsx:explore</text>
+  <text x="55" y="86" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Pensar antes de comprometerse. Investigar, aclarar requisitos. No genera archivos.</text>
+  <text x="420" y="75" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">OPCIONAL</text>
+  <!-- Arrow -->
+  <line x1="260" y1="100" x2="260" y2="115" stroke="#8394A3" stroke-width="1.5"/>
+  <polygon points="254,111 260,121 266,111" fill="#8394A3"/>
+  <!-- Propose -->
+  <rect x="30" y="120" width="460" height="55" rx="12" fill="#1c212c" stroke="#dfbd76" stroke-width="2" filter="url(#g9)"/>
+  <text x="55" y="143" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">/opsx:propose</text>
+  <text x="55" y="161" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Crear el cambio: genera proposal.md + specs/ + design.md + tasks.md de una vez.</text>
+  <text x="420" y="150" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">CLAVE</text>
+  <!-- Arrow -->
+  <line x1="260" y1="175" x2="260" y2="190" stroke="#8394A3" stroke-width="1.5"/>
+  <polygon points="254,186 260,196 266,186" fill="#8394A3"/>
+  <!-- Apply -->
+  <rect x="30" y="195" width="460" height="55" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="2" filter="url(#g9)"/>
+  <text x="55" y="218" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">/opsx:apply</text>
+  <text x="55" y="236" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Implementar tareas una por una. El agente escribe codigo basado en el plan.</text>
+  <text x="420" y="225" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">CODIGO</text>
+  <!-- Arrow -->
+  <line x1="260" y1="250" x2="260" y2="265" stroke="#8394A3" stroke-width="1.5"/>
+  <polygon points="254,261 260,271 266,261" fill="#8394A3"/>
+  <!-- Archive -->
+  <rect x="30" y="270" width="460" height="55" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+  <text x="55" y="293" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">/opsx:archive</text>
+  <text x="55" y="311" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Sincronizar delta specs con specs principales. Mover a carpeta archive/.</text>
+  <text x="420" y="300" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">CIERRE</text>
+  <!-- Return line -->
+  <path d="M495 300 C510 300 510 70 495 70" fill="none" stroke="#8394A3" stroke-width="1" stroke-dasharray="4 3"/>
+  <polygon points="497,74 491,70 497,66" fill="#8394A3"/>
+  <text x="506" y="185" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8" transform="rotate(90 506 185)">iterar</text>
+  <!-- Bottom -->
+  <text x="260" y="350" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">Fluido — sin bloqueos — podes volver a cualquier accion</text>
+</svg>

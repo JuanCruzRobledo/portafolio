@@ -1,0 +1,59 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="g5r"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="g5g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- LEGACY -->
+  <text x="140" y="20" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" letter-spacing="2">LEGACY</text>
+  <text x="140" y="35" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Fases rigidas y bloqueantes</text>
+  <!-- Legacy boxes -->
+  <rect x="20" y="50" width="80" height="40" rx="8" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+  <text x="60" y="75" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">PLANNING</text>
+  <line x1="100" y1="70" x2="120" y2="70" stroke="#cb7c94" stroke-width="1.5"/>
+  <polygon points="116,66 124,70 116,74" fill="#cb7c94"/>
+  <rect x="125" y="50" width="80" height="40" rx="8" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+  <text x="165" y="75" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="8" font-weight="500">IMPLEMENT</text>
+  <!-- Lock icon -->
+  <rect x="107" y="55" width="12" height="10" rx="2" fill="none" stroke="#cb7c94" stroke-width="1"/>
+  <path d="M110 55 V52 A3 3 0 0 1 116 52 V55" fill="none" stroke="#cb7c94" stroke-width="1"/>
+  <line x1="205" y1="70" x2="225" y2="70" stroke="#cb7c94" stroke-width="1.5"/>
+  <polygon points="221,66 229,70 221,74" fill="#cb7c94"/>
+  <rect x="230" y="50" width="80" height="40" rx="8" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5" filter="url(#g5r)"/>
+  <text x="270" y="75" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">ARCHIVE</text>
+  <!-- Lock icon 2 -->
+  <rect x="212" y="55" width="12" height="10" rx="2" fill="none" stroke="#cb7c94" stroke-width="1"/>
+  <path d="M215 55 V52 A3 3 0 0 1 221 52 V55" fill="none" stroke="#cb7c94" stroke-width="1"/>
+  <!-- Legacy problems -->
+  <text x="60" y="115" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9">✗ No podes volver atras</text>
+  <text x="60" y="132" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9">✗ Todo o nada por fase</text>
+  <text x="60" y="149" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9">✗ Si el diseño esta mal, no hay vuelta</text>
+  <!-- Divider -->
+  <line x1="20" y1="170" x2="500" y2="170" stroke="#313342" stroke-width="1" stroke-dasharray="6 4"/>
+  <!-- OPSX -->
+  <text x="260" y="195" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" letter-spacing="2">OPSX</text>
+  <text x="260" y="210" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Acciones fluidas e iterativas</text>
+  <!-- OPSX circular flow -->
+  <rect x="30" y="225" width="95" height="38" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+  <text x="77" y="249" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">explore</text>
+  <line x1="130" y1="244" x2="150" y2="244" stroke="#b7cc85" stroke-width="1.5"/>
+  <polygon points="146,240 154,244 146,248" fill="#b7cc85"/>
+  <rect x="155" y="225" width="95" height="38" rx="10" fill="#1c212c" stroke="#dfbd76" stroke-width="1.5"/>
+  <text x="202" y="249" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">propose</text>
+  <line x1="255" y1="244" x2="275" y2="244" stroke="#b7cc85" stroke-width="1.5"/>
+  <polygon points="271,240 279,244 271,248" fill="#b7cc85"/>
+  <rect x="280" y="225" width="95" height="38" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="2" filter="url(#g5g)"/>
+  <text x="327" y="249" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">apply</text>
+  <line x1="380" y1="244" x2="400" y2="244" stroke="#b7cc85" stroke-width="1.5"/>
+  <polygon points="396,240 404,244 396,248" fill="#b7cc85"/>
+  <rect x="405" y="225" width="95" height="38" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+  <text x="452" y="249" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">archive</text>
+  <!-- Return arrow -->
+  <path d="M452 268 C452 300 77 300 77 268" fill="none" stroke="#8394A3" stroke-width="1" stroke-dasharray="4 3"/>
+  <polygon points="73,272 77,264 81,272" fill="#8394A3"/>
+  <text x="260" y="298" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">podes volver a cualquier paso en cualquier momento</text>
+  <!-- OPSX benefits -->
+  <text x="100" y="330" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9">✓ Iterativo</text>
+  <text x="220" y="330" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9">✓ Sin bloqueos</text>
+  <text x="360" y="330" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9">✓ Flujo real</text>
+  <text x="260" y="352" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">El trabajo real no es lineal — OPSX abraza esa realidad</text>
+</svg>

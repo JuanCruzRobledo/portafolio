@@ -1,0 +1,50 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="g10"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <text x="260" y="20" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ESTRUCTURA DE UN CHANGE</text>
+  <!-- Folder tree -->
+  <rect x="30" y="35" width="240" height="200" rx="14" fill="#0d1117" stroke="#313342" stroke-width="1.5"/>
+  <text x="50" y="60" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">openspec/changes/mi-cambio/</text>
+  <text x="50" y="82" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="11">├── .openspec.yaml</text>
+  <text x="50" y="102" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="500">├── proposal.md</text>
+  <text x="50" y="122" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="500">├── specs/</text>
+  <text x="50" y="142" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="500">├── design.md</text>
+  <text x="50" y="162" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="500">└── tasks.md</text>
+  <!-- Metadata -->
+  <text x="50" y="195" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">specs principales:</text>
+  <text x="50" y="210" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">openspec/specs/</text>
+  <text x="50" y="225" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">archivo:</text>
+  <text x="110" y="225" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">openspec/changes/archive/</text>
+  <!-- Artifact cards -->
+  <!-- proposal -->
+  <rect x="290" y="38" width="200" height="55" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5" filter="url(#g10)"/>
+  <text x="310" y="58" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">proposal.md</text>
+  <text x="310" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">QUE y POR QUE</text>
+  <text x="310" y="88" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Alcance, motivacion, no-scope</text>
+  <!-- specs -->
+  <rect x="290" y="100" width="200" height="55" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+  <text x="310" y="120" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">specs/</text>
+  <text x="310" y="137" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">DELTA SPECS</text>
+  <text x="310" y="150" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Solo lo que cambia con este change</text>
+  <!-- design -->
+  <rect x="290" y="162" width="200" height="55" rx="10" fill="#1c212c" stroke="#deba87" stroke-width="1.5"/>
+  <text x="310" y="182" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">design.md</text>
+  <text x="310" y="199" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">COMO</text>
+  <text x="310" y="212" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Enfoque tecnico, patrones, archivos</text>
+  <!-- tasks -->
+  <rect x="290" y="224" width="200" height="55" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="2" filter="url(#g10)"/>
+  <text x="310" y="244" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">tasks.md</text>
+  <text x="310" y="261" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">CHECKLIST</text>
+  <text x="310" y="274" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Tareas atomicas, trazables al diseño</text>
+  <!-- Dependency arrow -->
+  <text x="390" y="305" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="1">GRAFO DE DEPENDENCIAS</text>
+  <text x="305" y="325" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">proposal</text>
+  <text x="355" y="325" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→</text>
+  <text x="367" y="325" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10">specs</text>
+  <text x="397" y="325" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→</text>
+  <text x="409" y="325" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="10">design</text>
+  <text x="452" y="325" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→</text>
+  <text x="464" y="325" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">tasks</text>
+  <text x="260" y="350" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500">Cada linea de codigo tiene un POR QUE escrito en los artefactos</text>
+</svg>

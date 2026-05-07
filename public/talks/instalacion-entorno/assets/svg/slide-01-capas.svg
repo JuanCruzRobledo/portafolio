@@ -1,0 +1,30 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="g1"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <text x="260" y="20" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">COMO ENCAJAN LAS CAPAS</text>
+  <!-- Layer 1: Base - Agente -->
+  <rect x="60" y="260" width="400" height="60" rx="14" fill="#1c212c" stroke="#7fb4ca" stroke-width="2"/>
+  <text x="260" y="286" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">AGENTE DE IA</text>
+  <text x="260" y="306" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Lee archivos · Ejecuta comandos · Crea codigo</text>
+  <!-- Arrow up -->
+  <line x1="260" y1="250" x2="260" y2="220" stroke="#b7cc85" stroke-width="2"/>
+  <polygon points="254,224 260,214 266,224" fill="#b7cc85"/>
+  <text x="290" y="240" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">configura</text>
+  <!-- Layer 2: JR-Stack -->
+  <rect x="60" y="150" width="400" height="60" rx="14" fill="#1c212c" stroke="#b7cc85" stroke-width="2" filter="url(#g1)"/>
+  <text x="260" y="176" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">JR-STACK</text>
+  <text x="260" y="196" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Inyecta orchestrator OPSX · Engram · Skills · Context7</text>
+  <!-- Arrow up -->
+  <line x1="260" y1="140" x2="260" y2="110" stroke="#dfbd76" stroke-width="2"/>
+  <polygon points="254,114 260,104 266,114" fill="#dfbd76"/>
+  <text x="290" y="130" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="500">gestiona</text>
+  <!-- Layer 3: OpenSpec -->
+  <rect x="60" y="40" width="400" height="60" rx="14" fill="#1c212c" stroke="#dfbd76" stroke-width="2" filter="url(#g1)"/>
+  <text x="260" y="66" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">OPENSPEC CLI</text>
+  <text x="260" y="86" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Flujo OPSX · Artefactos · Specs · Changes</text>
+  <!-- Side labels -->
+  <text x="25" y="290" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" transform="rotate(-90 25 290)">BASE</text>
+  <text x="25" y="180" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" transform="rotate(-90 25 180)">CONFIG</text>
+  <text x="25" y="70" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" transform="rotate(-90 25 70)">FLUJO</text>
+</svg>

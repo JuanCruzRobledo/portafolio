@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instalacion del Entorno Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div class="ambient"></div>
+<div class="deck-app">
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Metodologia de Programacion · Actividad 1</p>
+      <h1>Instalacion del Entorno Profesional</h1>
+    </div>
+    <div class="status">
+      <span id="mode-badge" class="mode-badge">NORMAL</span>
+      <span id="counter">01 / 13</span>
+      <span class="hint">&larr; &rarr; navegar &middot; F focus</span>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div class="stage-layout">
+    <nav class="rail" aria-label="Modulos">
+
+      <div class="rail-module" data-module="0">
+        <button class="rail-title" data-first="0">1. El Panorama</button>
+        <div class="rail-dots" id="dots-0"></div>
+      </div>
+
+      <div class="rail-module" data-module="1">
+        <button class="rail-title" data-first="2">2. El Agente de IA</button>
+        <div class="rail-dots" id="dots-1"></div>
+      </div>
+
+      <div class="rail-module" data-module="2">
+        <button class="rail-title" data-first="4">3. JR-Stack</button>
+        <div class="rail-dots" id="dots-2"></div>
+      </div>
+
+      <div class="rail-module" data-module="3">
+        <button class="rail-title" data-first="8">4. OpenSpec</button>
+        <div class="rail-dots" id="dots-3"></div>
+      </div>
+
+      <div class="rail-module" data-module="4">
+        <button class="rail-title" data-first="11">5. Verificacion</button>
+        <div class="rail-dots" id="dots-4"></div>
+      </div>
+
+    </nav>
+
+    <main class="viewport" id="viewport">
+
+      <!-- ═══════════════════════════════════════════════
+           MODULO 0 · EL PANORAMA (slides 0-1)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 0 -->
+      <article class="slide is-active" data-index="0" data-module="0" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker">01 · El Panorama</p>
+          <h2>4 piezas, 1 entorno profesional</h2>
+          <p>Para trabajar con desarrollo guiado por especificaciones necesitas 4 herramientas. Cada una cumple un rol especifico: el agente ejecuta, Go compila, JR-Stack configura, OpenSpec gestiona el flujo.</p>
+          <div class="note">
+            No es instalar por instalar. Cada pieza tiene un por que. Al final de esta actividad vas a tener un agente que sabe trabajar con metodologia — no un chat que improvisa.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-00-panorama.svg" alt="Las 4 piezas del entorno: Agente, Go, JR-Stack, OpenSpec" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 1 -->
+      <article class="slide" data-index="1" data-module="0" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker">02 · El Panorama</p>
+          <h2>Como encajan las capas</h2>
+          <p>El agente de IA es la base — lee tu codigo y ejecuta comandos. JR-Stack lo configura inyectandole el orchestrator OPSX, memoria y skills. OpenSpec gestiona el flujo de cambios por encima de todo.</p>
+          <div class="note">
+            Pensa en capas: la <strong style="color:var(--blue)">base</strong> ejecuta, la <strong style="color:var(--green)">configuracion</strong> especializa, el <strong style="color:var(--yellow)">flujo</strong> organiza.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-01-capas.svg" alt="Capas del entorno: Agente, JR-Stack, OpenSpec" />
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MODULO 1 · EL AGENTE DE IA (slides 2-3)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 2 -->
+      <article class="slide" data-index="2" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">03 · El Agente de IA</p>
+          <h2>Chat web vs Agente: no es lo mismo</h2>
+          <p>Un chat web (ChatGPT, Gemini) solo genera texto. Un agente de IA trabaja <strong>dentro</strong> de tu proyecto: lee tu codebase, ejecuta comandos en la terminal, crea y edita archivos, y usa herramientas externas via MCPs.</p>
+          <div class="note">
+            El agente no vive en el browser — vive en tu <strong style="color:var(--yellow)">terminal</strong> o <strong style="color:var(--yellow)">IDE</strong>. Tiene acceso real a tu filesystem y tus herramientas.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-02-chat-vs-agente.svg" alt="Comparacion: chat web vs agente de IA" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide" data-index="3" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">04 · El Agente de IA</p>
+          <h2>Opciones disponibles</h2>
+          <p>JR-Stack soporta multiples agentes. <strong>OpenCode</strong> es la opcion recomendada: open source, multi-proveedor y de terminal. Pero tambien podes usar Claude Code, Cursor, Windsurf u otros.</p>
+          <div class="note">
+            Elegi el que te resulte mas comodo. Lo importante es que sea un <strong style="color:var(--yellow)">agente</strong>, no un chat web. JR-Stack se encarga de configurarlo como profesional.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-03-opciones-agente.svg" alt="Agentes disponibles: OpenCode, Claude Code, Cursor, otros" />
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MODULO 2 · JR-STACK (slides 4-7)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 4 -->
+      <article class="slide" data-index="4" data-module="2" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">05 · JR-Stack</p>
+          <h2>Que es JR-Stack</h2>
+          <p>JR-Stack es un fork del Gentle-AI Stack original, completamente rebrandeado y actualizado. La diferencia clave: el original usaba un flujo <strong>Legacy</strong> con fases rigidas y bloqueantes. JR-Stack usa <strong>OPSX</strong> — fluido e iterativo.</p>
+          <div class="note">
+            Mismo concepto, flujo moderno. JR-Stack reemplaza el binario <code>gentle-ai</code> por <code>jr-stack</code>, el config dir <code>~/.gentle-ai/</code> por <code>~/.jr-stack/</code>, y los comandos <code>/sdd-*</code> por <code>/opsx:*</code>.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-04-jrstack-intro.svg" alt="JR-Stack: fork del Gentle-AI, migrado a OPSX" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide" data-index="5" data-module="2" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">06 · JR-Stack</p>
+          <h2>Legacy vs OPSX</h2>
+          <p>El flujo <strong style="color:var(--red)">Legacy</strong> era lineal: Planning → Implementing → Archiving. Cada fase bloqueaba la siguiente. Si el diseño estaba mal, no habia vuelta atras facil.</p>
+          <p style="margin-top:10px"><strong style="color:var(--green)">OPSX</strong> reemplaza eso con acciones fluidas: explore, propose, apply, archive. Podes volver a cualquier paso, repetir, saltear. El trabajo real no es lineal — OPSX abraza esa realidad.</p>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-05-legacy-vs-opsx.svg" alt="Legacy bloqueante vs OPSX fluido" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide" data-index="6" data-module="2" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">07 · JR-Stack</p>
+          <h2>Que instala JR-Stack</h2>
+          <p>En modo <strong>Lite</strong> (recomendado) instala lo esencial: el orchestrator OPSX que coordina el flujo, Engram para memoria persistente, y Context7 para documentacion actualizada.</p>
+          <div class="note">
+            El modo <strong style="color:var(--green)">Full</strong> agrega skills (conocimiento especializado), GGA (arquitectura) y persona (personalidad del agente). Siempre podes ampliar despues.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-06-que-instala.svg" alt="Componentes que instala JR-Stack: Orchestrator, Engram, Context7" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 7 -->
+      <article class="slide" data-index="7" data-module="2" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">08 · JR-Stack</p>
+          <h2>Instalacion paso a paso</h2>
+          <p>4 pasos: instalar Go, correr el script de JR-Stack, lanzar el TUI para configurar tu agente, y instalar OpenSpec CLI. El script clona el repo, compila el binario y crea toda la configuracion.</p>
+          <div class="note">
+            <strong>Requisito:</strong> Go 1.24+ y git. El script hace todo automaticamente — solo tenes que elegir modo Lite y tu agente.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-07-instalacion.svg" alt="Comandos de instalacion paso a paso" />
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MODULO 3 · OPENSPEC (slides 8-10)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 8 -->
+      <article class="slide" data-index="8" data-module="3" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">09 · OpenSpec</p>
+          <h2>Que es OpenSpec</h2>
+          <p>OpenSpec es un framework de Spec-Driven Development. Su objetivo: que vos y la IA se pongan de acuerdo en <strong>que construir</strong> antes de escribir una sola linea de codigo.</p>
+          <div class="note">
+            Es un CLI: lo instalas con <code>npm</code>, lo inicializas con <code>openspec init</code>, y genera la estructura donde viven las especificaciones y los cambios de tu proyecto.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-08-openspec-intro.svg" alt="OpenSpec: framework de Spec-Driven Development" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 9 -->
+      <article class="slide" data-index="9" data-module="3" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">10 · OpenSpec</p>
+          <h2>El flujo OPSX en detalle</h2>
+          <p><strong>/opsx:explore</strong> — pensar antes de comprometerse (opcional). <strong>/opsx:propose</strong> — crear el cambio con todos los artefactos. <strong>/opsx:apply</strong> — implementar tarea por tarea. <strong>/opsx:archive</strong> — sincronizar specs y cerrar.</p>
+          <div class="note">
+            Podes hablarle al agente en tono natural: <em>"Prepara la propuesta para el primer cambio"</em>. El orchestrator se encarga de ejecutar el comando correcto.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-09-flujo-opsx.svg" alt="Flujo OPSX: explore, propose, apply, archive" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 10 -->
+      <article class="slide" data-index="10" data-module="3" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">11 · OpenSpec</p>
+          <h2>Los artefactos de un change</h2>
+          <p>Cada cambio vive en su propia carpeta con 4 artefactos: <strong style="color:var(--blue)">proposal</strong> (que y por que), <strong style="color:var(--red)">specs</strong> (delta de requisitos), <strong style="color:var(--orange)">design</strong> (como), <strong style="color:var(--green)">tasks</strong> (checklist).</p>
+          <div class="note">
+            Las dependencias forman un grafo: proposal → specs → design → tasks. Cada artefacto alimenta al siguiente. Cuando archivas, los delta specs se fusionan con los specs principales.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-10-artefactos.svg" alt="Estructura de artefactos de un change" />
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MODULO 4 · VERIFICACION (slides 11-12)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 11 -->
+      <article class="slide" data-index="11" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">12 · Verificacion</p>
+          <h2>Todo junto: tu entorno armado</h2>
+          <p>Vos en el centro, dirigiendo. El agente ejecuta. JR-Stack lo especializo con el orchestrator OPSX, Engram y Context7. OpenSpec organiza cada cambio en artefactos trazables.</p>
+          <div class="note">
+            <strong style="color:var(--cyan)">Vos dirigis, el agente ejecuta, OpenSpec organiza.</strong> Esa es la formula. Sin metodologia, sin documentos, sin plan — lo unico que genera la IA es deuda tecnica.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-11-stack-completo.svg" alt="Diagrama del entorno completo armado" />
+        </figure>
+      </article>
+
+      <!-- SLIDE 12 -->
+      <article class="slide" data-index="12" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">13 · Verificacion</p>
+          <h2>Preguntale al agente</h2>
+          <p>Abri tu agente y preguntale: <em>"¿Quien sos y que podes hacer? Explicame tu flujo de trabajo completo."</em></p>
+          <p style="margin-top:10px">Deberia responder mencionando que es el <strong>OPSX Orchestrator</strong>, que trabaja con el CLI <code>openspec</code>, y que su flujo es: explore → propose → apply → archive.</p>
+          <div class="note">
+            Si no responde con OPSX, reinicia el agente y corre <code style="color:var(--green)">jr-stack sync</code>. Si persiste, revisa el troubleshooting en el README del repo.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <img src="assets/svg/slide-12-verificacion.svg" alt="Terminal mostrando la verificacion del agente" />
+        </figure>
+      </article>
+
+    </main>
+  </div>
+
+  <footer class="deck-controls">
+    <button type="button" id="prev" class="ghost">Anterior</button>
+    <button type="button" id="next" class="solid">Siguiente</button>
+  </footer>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

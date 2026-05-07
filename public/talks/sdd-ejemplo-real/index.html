@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store · De Documentos a Sistema Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div class="ambient"></div>
+<div class="deck-app">
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Metodología de Programación · SDD con IA</p>
+      <h1>De Documentos a Sistema Real</h1>
+    </div>
+    <div class="status">
+      <span id="mode-badge" class="mode-badge">NORMAL</span>
+      <span id="counter">01 / 22</span>
+      <span class="hint">← → navegar · F focus</span>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div class="stage-layout">
+    <nav class="rail" aria-label="Módulos">
+
+      <div class="rail-module" data-module="0">
+        <button class="rail-title" data-first="0">1. El Problema</button>
+        <div class="rail-dots" id="dots-0"></div>
+      </div>
+
+      <div class="rail-module" data-module="1">
+        <button class="rail-title" data-first="3">2. Setup del Entorno</button>
+        <div class="rail-dots" id="dots-1"></div>
+      </div>
+
+      <div class="rail-module" data-module="2">
+        <button class="rail-title" data-first="7">3. Los 3 Documentos</button>
+        <div class="rail-dots" id="dots-2"></div>
+      </div>
+
+      <div class="rail-module" data-module="3">
+        <button class="rail-title" data-first="10">4. Changes y Orden</button>
+        <div class="rail-dots" id="dots-3"></div>
+      </div>
+
+      <div class="rail-module" data-module="4">
+        <button class="rail-title" data-first="13">5. Flujo Completo</button>
+        <div class="rail-dots" id="dots-4"></div>
+      </div>
+
+      <div class="rail-module" data-module="5">
+        <button class="rail-title" data-first="17">6. Sub-Agentes</button>
+        <div class="rail-dots" id="dots-5"></div>
+      </div>
+
+      <div class="rail-module" data-module="6">
+        <button class="rail-title" data-first="19">7. Reglas del Juego</button>
+        <div class="rail-dots" id="dots-6"></div>
+      </div>
+
+      <div class="rail-module" data-module="7">
+        <button class="rail-title" data-first="21">8. Arrancar Ahora</button>
+        <div class="rail-dots" id="dots-7"></div>
+      </div>
+
+    </nav>
+
+    <main class="viewport" id="viewport">
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 0 · EL PROBLEMA  (slides 0-2)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 0 -->
+      <article class="slide is-active" data-index="0" data-module="0" data-tone="red">
+        <div class="slide-content">
+          <p class="slide-kicker">01 · El Problema</p>
+          <h2>Tenés 3 documentos. ¿Y ahora qué?</h2>
+          <p>Descripción del sistema, especificación técnica e historias de usuario. Son 400 líneas de texto que describen un sistema complejo. El 90% de los estudiantes abre el IDE, le pega todo al chat y espera magia.</p>
+          <div class="note">
+            Lo que sale de ese chat no es un sistema — es código sin arquitectura, sin plan y sin futuro. Se llama <strong style="color:var(--red)">vibe coding</strong> y es exactamente lo que esta clase te enseña a evitar.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-red"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- 3 docs izquierda -->
+            <text x="90" y="22" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="2">TUS DOCUMENTOS</text>
+            <rect x="20" y="34" width="140" height="44" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="90" y="52" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Descripcion.txt</text>
+            <text x="90" y="68" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Vision, actores, stack</text>
+            <rect x="20" y="90" width="140" height="44" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="90" y="108" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Integrador.txt</text>
+            <text x="90" y="124" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Arquitectura, ERD, API</text>
+            <rect x="20" y="146" width="140" height="44" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="90" y="164" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Historias de usuario.txt</text>
+            <text x="90" y="180" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">US-000 → US-076</text>
+            <!-- flecha vibe coding -->
+            <line x1="165" y1="112" x2="215" y2="112" stroke="#cb7c94" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="211,108 221,112 211,116" fill="#cb7c94"/>
+            <!-- caja chat -->
+            <rect x="222" y="78" width="120" height="68" rx="12" fill="#1c212c" stroke="#cb7c94" stroke-width="2" filter="url(#glow-red)"/>
+            <text x="282" y="102" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">Chat genérico</text>
+            <text x="282" y="118" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">"haceme el sistema"</text>
+            <text x="282" y="136" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">vibe coding ⚠</text>
+            <!-- resultado malo -->
+            <line x1="342" y1="112" x2="388" y2="112" stroke="#cb7c94" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="384,108 394,112 384,116" fill="#cb7c94"/>
+            <rect x="395" y="70" width="110" height="84" rx="12" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="450" y="97" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Código sin</text>
+            <text x="450" y="112" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">arquitectura</text>
+            <text x="450" y="128" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">sin specs</text>
+            <text x="450" y="142" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">sin plan</text>
+            <!-- divisor -->
+            <line x1="40" y1="220" x2="480" y2="220" stroke="#313342" stroke-width="1"/>
+            <text x="260" y="214" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="2">VS EL CAMINO CORRECTO</text>
+            <!-- camino correcto -->
+            <line x1="165" y1="270" x2="215" y2="270" stroke="#b7cc85" stroke-width="2"/>
+            <polygon points="211,266 221,270 211,274" fill="#b7cc85"/>
+            <rect x="222" y="240" width="120" height="60" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="2"/>
+            <text x="282" y="263" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">sdd-orchestrator</text>
+            <text x="282" y="280" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">+ OPSX + MCPs</text>
+            <line x1="342" y1="270" x2="388" y2="270" stroke="#b7cc85" stroke-width="2"/>
+            <polygon points="384,266 394,270 384,274" fill="#b7cc85"/>
+            <rect x="395" y="234" width="110" height="72" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="450" y="258" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Sistema real</text>
+            <text x="450" y="273" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">con arquitectura</text>
+            <text x="450" y="287" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">specs y plan</text>
+            <!-- docs flecha abajo -->
+            <line x1="90" y1="198" x2="90" y2="238" stroke="#b7cc85" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="90" y1="238" x2="163" y2="270" stroke="#b7cc85" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 1 -->
+      <article class="slide" data-index="1" data-module="0" data-tone="red">
+        <div class="slide-content">
+          <p class="slide-kicker">02 · El Problema</p>
+          <h2>Vibe coding vs Desarrollo con SDD</h2>
+          <p>La diferencia no está en la herramienta — está en el proceso. El vibe coder le pide al modelo que decida. El desarrollador con SDD ya decidió la arquitectura y le pide al modelo que la ejecute.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Regla de oro:</strong> El agente ejecuta, vos dirigís. La arquitectura la define el humano. Siempre.
+          </div>
+          <div style="margin-top:14px">
+            <span class="tag tag-red">Vibe Coder</span> &nbsp;"haceme el login con JWT"<br/><br/>
+            <span class="tag tag-green">Con SDD</span> &nbsp;"implementá el endpoint POST /auth/login según design.md del change us-002-auth"
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">COMPARATIVA DE PROCESO</text>
+            <!-- col headers -->
+            <rect x="24" y="36" width="220" height="32" rx="8" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="134" y="57" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">VIBE CODING</text>
+            <rect x="276" y="36" width="220" height="32" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="386" y="57" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">SDD + OPSX</text>
+            <!-- rows -->
+            <text x="30" y="94" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">INICIO</text>
+            <text x="30" y="110" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11">"Haceme el sistema"</text>
+            <text x="282" y="94" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">INICIO</text>
+            <text x="282" y="110" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">/opsx:explore → /opsx:propose</text>
+            <line x1="24" y1="122" x2="496" y2="122" stroke="#313342" stroke-width="1"/>
+            <text x="30" y="142" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">ARQUITECTURA</text>
+            <text x="30" y="158" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11">La decide el modelo</text>
+            <text x="282" y="142" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">ARQUITECTURA</text>
+            <text x="282" y="158" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">La decidís vos, el modelo ejecuta</text>
+            <line x1="24" y1="170" x2="496" y2="170" stroke="#313342" stroke-width="1"/>
+            <text x="30" y="190" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">SPECS</text>
+            <text x="30" y="206" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11">No existen</text>
+            <text x="282" y="190" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">SPECS</text>
+            <text x="282" y="206" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">Viven en el repo junto al código</text>
+            <line x1="24" y1="218" x2="496" y2="218" stroke="#313342" stroke-width="1"/>
+            <text x="30" y="238" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">RESULTADO</text>
+            <text x="30" y="254" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11">Impredecible, no mantenible</text>
+            <text x="282" y="238" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">RESULTADO</text>
+            <text x="282" y="254" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">Trazable, revisable, escalable</text>
+            <line x1="24" y1="266" x2="496" y2="266" stroke="#313342" stroke-width="1"/>
+            <text x="30" y="286" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">CUANDO FALLA</text>
+            <text x="30" y="302" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11">Nadie sabe por qué</text>
+            <text x="282" y="286" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">CUANDO FALLA</text>
+            <text x="282" y="302" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">Las specs indican dónde</text>
+            <!-- divisor vertical -->
+            <line x1="258" y1="36" x2="258" y2="310" stroke="#313342" stroke-width="1" stroke-dasharray="4 3"/>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide" data-index="2" data-module="0" data-tone="red">
+        <div class="slide-content">
+          <p class="slide-kicker">03 · El Problema</p>
+          <h2>La cadena completa que vas a usar</h2>
+          <p>No son herramientas sueltas — son piezas de un sistema. Cada capa tiene un rol específico. Si falta una, el sistema pierde potencia.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Open Code</strong> es el agente principal. <strong style="color:var(--blue)">MCPs</strong> son sus manos. <strong style="color:var(--purple)">Skills</strong> son su entrenamiento. <strong style="color:var(--green)">OPSX</strong> es la metodología que los une. También podés usar <strong style="color:var(--accent)">Claude Code</strong> como agente.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">LA CADENA COMPLETA</text>
+            <!-- Open Code -->
+            <rect x="160" y="36" width="200" height="62" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-g)"/>
+            <text x="260" y="57" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">Open Code</text>
+            <text x="260" y="73" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">agente principal de IA</text>
+            <text x="260" y="87" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">(también: Claude Code)</text>
+            <!-- Skills -->
+            <line x1="180" y1="98" x2="130" y2="126" stroke="#a3b5d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="30" y="128" width="190" height="52" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="125" y="150" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Skills</text>
+            <text x="125" y="167" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">instrucciones de comportamiento</text>
+            <!-- MCPs -->
+            <line x1="340" y1="98" x2="390" y2="126" stroke="#7fb4ca" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="300" y="128" width="190" height="52" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="395" y="150" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">MCPs</text>
+            <text x="395" y="167" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">filesystem · github · postgres</text>
+            <!-- OPSX -->
+            <line x1="125" y1="180" x2="200" y2="218" stroke="#b7cc85" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="395" y1="180" x2="320" y2="218" stroke="#b7cc85" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="130" y="220" width="260" height="52" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="2"/>
+            <text x="260" y="243" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">OPSX / OpenSpec</text>
+            <text x="260" y="260" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">metodología · artefactos · flujo</text>
+            <!-- resultado -->
+            <line x1="260" y1="272" x2="260" y2="300" stroke="#b7cc85" stroke-width="1.5"/>
+            <polygon points="254,297 260,308 266,297" fill="#b7cc85"/>
+            <rect x="100" y="310" width="320" height="38" rx="10" fill="#232a36" stroke="#b7cc85" stroke-width="1"/>
+            <text x="260" y="335" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Food Store — sistema real y profesional</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 1 · SETUP DEL ENTORNO (slides 3-6)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 3 -->
+      <article class="slide" data-index="3" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">04 · Setup del Entorno</p>
+          <h2>Paso 1: El entorno ya instalado</h2>
+          <p>Antes de esta clase instalaste el entorno completo — con <strong style="color:var(--accent)">Open Code</strong> como agente principal. Todo el detalle está en la presentación <em>Instalación del Entorno Profesional</em>.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">¿Todavía no lo instalaste?</strong> Hacelo antes de continuar. Sin el entorno armado no podés ejecutar ninguno de los comandos que vienen a continuación.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Si ya lo tenés instalado, verificá que el agente arranque en tu proyecto con: <span class="cmd">open-code .</span> o <span class="cmd">claude</span></p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ENTORNO INSTALADO</text>
+            <!-- Open Code -->
+            <rect x="30" y="36" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="65" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="59" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Open Code</text>
+            <text x="90" y="77" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">agente de IA — open source, multi-proveedor, de terminal (también: Claude Code)</text>
+            <!-- Go -->
+            <rect x="30" y="112" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="141" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="135" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Go 1.24+</text>
+            <text x="90" y="153" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">requerido por JR-Stack — el binario jr-stack está compilado en Go</text>
+            <!-- JR-Stack -->
+            <rect x="30" y="188" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="217" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="211" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">JR-Stack</text>
+            <text x="90" y="229" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">orchestrator OPSX · Engram (memoria) · Context7 (documentación actualizada)</text>
+            <!-- OpenSpec -->
+            <rect x="30" y="264" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="293" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="287" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">OpenSpec CLI</text>
+            <text x="90" y="305" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">framework SDD — gestiona cambios, artefactos y specs del proyecto</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 4 -->
+      <article class="slide" data-index="4" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">05 · Setup del Entorno</p>
+          <h2>Paso 2: Conectar MCPs</h2>
+          <p>Los MCPs son el "Model Context Protocol" — el estándar que le da ojos y manos al agente. Sin ellos, el agente solo puede generar texto. Con ellos, puede leer archivos, hacer commits, consultar tu base de datos.</p>
+          <div class="note">
+            Para Food Store necesitás como mínimo el MCP de <strong style="color:var(--blue)">filesystem</strong> (leer/escribir archivos del proyecto). El de <strong style="color:var(--purple)">github</strong> es bonus para gestionar issues y PRs.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Se configuran en el archivo <span class="cmd">.claude/config.json</span> del proyecto</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-b"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ARQUITECTURA MCP</text>
+            <!-- agente centro -->
+            <rect x="180" y="50" width="160" height="56" rx="14" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-b)"/>
+            <text x="260" y="74" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">sdd-orchestrator</text>
+            <text x="260" y="92" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Claude Code</text>
+            <!-- MCPs -->
+            <line x1="200" y1="106" x2="110" y2="152" stroke="#7fb4ca" stroke-width="1.5"/>
+            <rect x="24" y="154" width="170" height="52" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="109" y="176" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">MCP Filesystem</text>
+            <text x="109" y="193" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">lee y escribe tus archivos</text>
+            <line x1="260" y1="106" x2="260" y2="154" stroke="#a3b5d6" stroke-width="1.5"/>
+            <rect x="175" y="156" width="170" height="52" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="260" y="178" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">MCP GitHub</text>
+            <text x="260" y="195" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">issues, PRs, commits</text>
+            <line x1="320" y1="106" x2="410" y2="152" stroke="#7aa89f" stroke-width="1.5"/>
+            <rect x="326" y="154" width="170" height="52" rx="12" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="411" y="176" text-anchor="middle" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">MCP Postgres</text>
+            <text x="411" y="193" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">consulta la BD directamente</text>
+            <!-- config snippet -->
+            <rect x="30" y="228" width="460" height="110" rx="12" fill="#06080f" stroke="#313342" stroke-width="1"/>
+            <text x="50" y="250" fill="#8394A3" font-family="Courier New,monospace" font-size="9">// .claude/config.json</text>
+            <text x="50" y="267" fill="#f3f6f9" font-family="Courier New,monospace" font-size="10">{"mcpServers": {</text>
+            <text x="50" y="283" fill="#7fb4ca" font-family="Courier New,monospace" font-size="10">  "filesystem": {"command":"npx",</text>
+            <text x="50" y="299" fill="#7fb4ca" font-family="Courier New,monospace" font-size="10">    "args":["-y","@mcp/server-filesystem","./"]},</text>
+            <text x="50" y="315" fill="#a3b5d6" font-family="Courier New,monospace" font-size="10">  "github": {"command":"npx","args":["-y","@mcp/server-github"]}</text>
+            <text x="50" y="331" fill="#f3f6f9" font-family="Courier New,monospace" font-size="10">}}</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide" data-index="5" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">06 · Setup del Entorno</p>
+          <h2>Paso 3: Instalar Skills</h2>
+          <p>Las Skills son archivos de instrucciones que dicen al agente <em>cómo</em> tiene que trabajar. Sin skills, el agente improvisa. Con las skills correctas, sigue tu metodología y conoce tu stack.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Para Food Store</strong> usás skills de mejores prácticas. Cada una enseña al agente cómo comportarse en situaciones concretas: implementar, debuggear, testear, revisar código.
+          </div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+            <span><span class="tag tag-green">fastapi-templates</span> &nbsp;genera FastAPI con patrones de producción</span>
+            <span><span class="tag tag-blue">systematic-debugging</span> &nbsp;diagnostica bugs con metodología, no con suerte</span>
+            <span><span class="tag tag-purple">test-driven-development</span> &nbsp;implementa siempre con tests primero</span>
+            <span><span class="tag tag-cyan">code-review-excellence</span> &nbsp;revisión crítica del código generado</span>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">QUÉ HACE CADA SKILL</text>
+            <!-- skill cards -->
+            <rect x="24" y="36" width="228" height="68" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="58" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">fastapi-templates</text>
+            <text x="44" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Genera FastAPI con routers, servicios y</text>
+            <text x="44" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">repositorios listos para producción.</text>
+            <rect x="268" y="36" width="228" height="68" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="288" y="58" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">systematic-debugging</text>
+            <text x="288" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Diagnostica bugs con metodología.</text>
+            <text x="288" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">No más "probá esto a ver qué pasa".</text>
+            <rect x="24" y="120" width="228" height="68" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="44" y="142" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">test-driven-development</text>
+            <text x="44" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Test primero, código después. Cada</text>
+            <text x="44" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">tarea del tasks.md empieza con un test.</text>
+            <rect x="268" y="120" width="228" height="68" rx="12" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="288" y="142" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">code-review-excellence</text>
+            <text x="288" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Revisión crítica y constructiva del</text>
+            <text x="288" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">código generado antes de commitear.</text>
+            <!-- sin skills vs con skills -->
+            <line x1="40" y1="212" x2="480" y2="212" stroke="#313342" stroke-width="1"/>
+            <rect x="24" y="224" width="220" height="56" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1"/>
+            <text x="134" y="246" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Sin skills</text>
+            <text x="134" y="263" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">El agente improvisa según su</text>
+            <text x="134" y="276" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">entrenamiento general</text>
+            <rect x="276" y="224" width="220" height="56" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="1"/>
+            <text x="386" y="246" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Con skills</text>
+            <text x="386" y="263" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">El agente sigue TU metodología</text>
+            <text x="386" y="276" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">y conoce tu stack</text>
+            <text x="260" y="316" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">Las skills son código que configura comportamiento</text>
+            <text x="260" y="332" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">se versionan, se comparten, se mejoran como cualquier archivo</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide" data-index="6" data-module="1" data-tone="yellow">
+        <div class="slide-content">
+          <p class="slide-kicker">07 · Setup del Entorno</p>
+          <h2>Paso 4: Instalar e inicializar OpenSpec</h2>
+          <p>Dos comandos que se corren una sola vez. Primero instalás el CLI de OpenSpec globalmente, después lo inicializás en el proyecto. Esto crea la estructura donde van a vivir todos los artefactos: propuestas, diseños técnicos, tareas y specs finales.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Ambos comandos se corren una sola vez</strong> al inicio del proyecto. La carpeta <span class="cmd">openspec/</span> que genera es la fuente de verdad del sistema — se versiona en git junto al código.
+          </div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <code style="background:var(--gray0);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--green);font-size:0.82rem;display:block">npm install -g @fission-ai/openspec</code>
+            <code style="background:var(--gray0);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--green);font-size:0.82rem;display:block">npx @fission-ai/openspec@latest init</code>
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Después: commitear <span class="cmd">openspec/</span> al repo como cualquier otro archivo del proyecto.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ESTRUCTURA GENERADA</text>
+            <!-- folder tree -->
+            <text x="50" y="52" fill="#e0c15a" font-family="Courier New,monospace" font-size="12" font-weight="700">food-store/</text>
+            <text x="70" y="74" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">├── openspec/</text>
+            <text x="90" y="94" fill="#7fb4ca" font-family="Courier New,monospace" font-size="11">│   ├── changes/      </text>
+            <text x="280" y="94" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← cada feature aquí</text>
+            <text x="90" y="114" fill="#7fb4ca" font-family="Courier New,monospace" font-size="11">│   └── specs/        </text>
+            <text x="280" y="114" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← specs finales aquí</text>
+            <text x="70" y="134" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">├── backend/</text>
+            <text x="70" y="154" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">├── frontend/</text>
+            <text x="70" y="174" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">└── README.md</text>
+            <line x1="40" y1="190" x2="480" y2="190" stroke="#313342" stroke-width="1"/>
+            <!-- cada change -->
+            <text x="50" y="212" fill="#b7cc85" font-family="Courier New,monospace" font-size="11">openspec/changes/us-000-setup/</text>
+            <text x="70" y="230" fill="#8394A3" font-family="Courier New,monospace" font-size="10">├── .openspec.yaml   </text>
+            <text x="290" y="230" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← metadatos (CLI)</text>
+            <text x="70" y="248" fill="#7fb4ca" font-family="Courier New,monospace" font-size="10">├── proposal.md      </text>
+            <text x="290" y="248" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← qué y por qué</text>
+            <text x="70" y="266" fill="#a3b5d6" font-family="Courier New,monospace" font-size="10">├── design.md        </text>
+            <text x="290" y="266" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← cómo técnicamente</text>
+            <text x="70" y="284" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">└── tasks.md         </text>
+            <text x="290" y="284" fill="#8394A3" font-family="Courier New,monospace" font-size="9">← checklist atómica</text>
+            <rect x="30" y="302" width="460" height="40" rx="10" fill="#232a36" stroke="#b7cc85" stroke-width="1"/>
+            <text x="260" y="326" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">Las specs viven en el repo — versionadas con git como el código</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 2 · LOS 3 DOCUMENTOS (slides 7-9)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 7 -->
+      <article class="slide" data-index="7" data-module="2" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">08 · Los 3 Documentos</p>
+          <h2>Qué contiene cada documento y para qué sirve</h2>
+          <p>Los tres archivos que te dieron no son para leer de corrido — son para extraer contexto específico en cada fase del desarrollo. El agente los lee usando sus <strong style="color:var(--fg)">tools nativas</strong> (Read, Glob, Grep) que tiene disponibles por defecto en Claude Code.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">No los copies y pegues manualmente.</strong> Cuando le decís al agente qué change vas a trabajar, él usa sus tools para leer los archivos que necesita del proyecto. Los MCPs son opcionales y sirven para conectar herramientas externas como una base de datos, Stitch (diseño con IA), GitHub, etc. — no son necesarios para leer archivos locales.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ANATOMÍA DE LOS 3 DOCUMENTOS</text>
+            <!-- Descripcion -->
+            <rect x="24" y="36" width="460" height="78" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="44" y="58" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Descripcion.txt</text>
+            <text x="44" y="76" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→ Visión general, actores del sistema (Cliente, Admin, Stock, Pedidos), stack tecnológico</text>
+            <text x="44" y="93" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">USO: pasarlo al /opsx:propose del primer change para que el agente entienda el dominio</text>
+            <!-- Integrador -->
+            <rect x="24" y="128" width="460" height="94" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="44" y="150" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Integrador.txt</text>
+            <text x="44" y="168" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→ Arquitectura en capas (Router→Service→UoW→Repo→Model), ERD v5 completo,</text>
+            <text x="44" y="184" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">   API REST con todos los endpoints, patrones (Snapshot, FSM, Audit Trail)</text>
+            <text x="44" y="201" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">USO: es la fuente de verdad técnica — el agente lo lee al diseñar cada change</text>
+            <!-- Historias -->
+            <rect x="24" y="236" width="460" height="94" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="258" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Historias de usuario.txt</text>
+            <text x="44" y="276" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">→ US-000 a US-076 con criterios de aceptación (Given/When/Then), reglas de negocio</text>
+            <text x="44" y="292" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">   (RN-AU01...RN-PA09), dependencias entre historias</text>
+            <text x="44" y="309" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">USO: definir el scope de cada change — qué US implementa, cuáles son sus criterios</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 8 -->
+      <article class="slide" data-index="8" data-module="2" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">09 · Los 3 Documentos</p>
+          <h2>Cómo el agente convierte docs en artefactos</h2>
+          <p>Cuando ejecutás <span class="cmd">/opsx:propose us-001-auth</span>, el agente usa sus <strong style="color:var(--fg)">tools nativas</strong> para leer los 3 documentos del proyecto y genera tres artefactos concretos — no texto genérico, sino decisiones técnicas reales basadas en <em>tu</em> proyecto.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">proposal.md</strong> = el QUÉ y el POR QUÉ (negocio)<br/>
+            <strong style="color:var(--blue)">design.md</strong> = el CÓMO técnico (arquitectura)<br/>
+            <strong style="color:var(--green)">tasks.md</strong> = el checklist de implementación (atómico)
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">FLUJO DE TRANSFORMACIÓN</text>
+            <!-- inputs -->
+            <rect x="24" y="38" width="130" height="36" rx="8" fill="#1c212c" stroke="#7fb4ca" stroke-width="1"/>
+            <text x="89" y="61" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">Descripcion.txt</text>
+            <rect x="24" y="82" width="130" height="36" rx="8" fill="#1c212c" stroke="#a3b5d6" stroke-width="1"/>
+            <text x="89" y="105" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10">Integrador.txt</text>
+            <rect x="24" y="126" width="130" height="36" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1"/>
+            <text x="89" y="149" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">Historias de usuario.txt</text>
+            <!-- arrow -->
+            <line x1="154" y1="94" x2="192" y2="94" stroke="#e0c15a" stroke-width="1.5"/>
+            <polygon points="188,90 198,94 188,98" fill="#e0c15a"/>
+            <!-- agente -->
+            <rect x="198" y="64" width="120" height="60" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="2"/>
+            <text x="258" y="83" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">sdd-orchestrator</text>
+            <text x="258" y="97" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">/opsx:propose</text>
+            <text x="258" y="113" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="8">usa skills y MCPs</text>
+            <!-- output arrow -->
+            <line x1="318" y1="94" x2="356" y2="94" stroke="#e0c15a" stroke-width="1.5"/>
+            <polygon points="352,90 362,94 352,98" fill="#e0c15a"/>
+            <!-- outputs -->
+            <rect x="362" y="38" width="134" height="36" rx="8" fill="#1c212c" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="429" y="56" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">proposal.md</text>
+            <text x="429" y="68" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">qué · por qué · alcance</text>
+            <rect x="362" y="82" width="134" height="36" rx="8" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="429" y="100" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">design.md</text>
+            <text x="429" y="112" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">capas · modelos · endpoints</text>
+            <rect x="362" y="126" width="134" height="36" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="429" y="144" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">tasks.md</text>
+            <text x="429" y="156" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">tareas atómicas con criterios</text>
+            <!-- ejemplo tasks -->
+            <line x1="40" y1="182" x2="480" y2="182" stroke="#313342" stroke-width="1"/>
+            <text x="50" y="200" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="1">EJEMPLO REAL — tasks.md del change us-001-auth</text>
+            <text x="50" y="220" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">- [ ] Crear modelo Usuario con SQLModel (password_hash CHAR60)</text>
+            <text x="50" y="237" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">- [ ] Implementar endpoint POST /api/v1/auth/register</text>
+            <text x="50" y="254" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">- [ ] Hashear password con bcrypt cost≥12 en AuthService</text>
+            <text x="50" y="271" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">- [ ] Asignar rol CLIENT automáticamente en Service (no en router)</text>
+            <text x="50" y="288" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">- [ ] Tests: registro exitoso, email duplicado, password corto</text>
+            <text x="50" y="314" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">← Cada tarea es pequeña, concreta y tiene criterio de completitud claro</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 9 -->
+      <article class="slide" data-index="9" data-module="2" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker">10 · Los 3 Documentos</p>
+          <h2>Cómo auditar lo que generó el agente</h2>
+          <p>Antes de decirle "aplica", tenés que revisar los artefactos. El agente puede equivocarse en decisiones técnicas o ignorar restricciones del proyecto. <strong style="color:var(--fg)">Vos sos el arquitecto, no él.</strong></p>
+          <div class="note">
+            Un diseño malo descubierto en papel cuesta 0. El mismo error descubierto en código cuesta horas de refactor. La revisión NO es opcional.
+          </div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:0.85rem">
+            <span>✅ ¿Respeta la arquitectura Router→Service→UoW→Repo→Model?</span>
+            <span>✅ ¿Las tareas son atómicas (horas, no días)?</span>
+            <span>✅ ¿Las reglas de negocio están reflejadas en las tareas?</span>
+            <span>✅ ¿El stack es el correcto (FastAPI, SQLModel, Zustand)?</span>
+            <span>✅ ¿Los endpoints respetan el prefijo /api/v1?</span>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">5 SÍNTOMAS DE UN DISEÑO MALO</text>
+            <!-- síntomas -->
+            <rect x="24" y="36" width="472" height="46" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="55" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">✕  Tareas de más de 1 día</text>
+            <text x="44" y="71" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si una tarea dice "implementar módulo de pedidos completo" — pedir que la divida en sub-tareas atómicas</text>
+            <rect x="24" y="92" width="472" height="46" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="111" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">✕  Lógica de negocio en el Router</text>
+            <text x="44" y="127" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si design.md pone validaciones en el router en lugar del service — pedir corrección antes de aplicar</text>
+            <rect x="24" y="148" width="472" height="46" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="167" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">✕  session.commit() en el Service</text>
+            <text x="44" y="183" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">El commit es responsabilidad del UoW. Si el design pone commits en el service, hay error arquitectónico</text>
+            <rect x="24" y="204" width="472" height="46" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="223" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">✕  Stack incorrecto</text>
+            <text x="44" y="239" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si propone Django en vez de FastAPI, o Redux en vez de Zustand — el agente ignoró el Integrador.txt</text>
+            <rect x="24" y="260" width="472" height="46" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="279" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">✕  Reglas de negocio ausentes</text>
+            <text x="44" y="295" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si no aparece "hashear con bcrypt" en auth, o "snapshot del precio" en pedidos — el agente no leyó bien</text>
+            <rect x="24" y="320" width="472" height="28" rx="8" fill="#232a36" stroke="#b7cc85" stroke-width="1"/>
+            <text x="260" y="339" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Si encontrás alguno → pedí corrección ANTES de /opsx:apply</text>
+          </svg>
+        </figure>
+      </article>
+
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 3 · CHANGES Y ORDEN (slides 10-12)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 10 -->
+      <article class="slide" data-index="10" data-module="3" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">11 · Changes y Orden</p>
+          <h2>El mapa completo: 9 changes para construir Food Store</h2>
+          <p>Un "change" no es una tarea — es una unidad de trabajo con propuesta, diseño y tareas propias. Food Store necesita exactamente 9 changes, uno por dominio funcional. Cada uno tiene dependencias.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Regla de dependencias:</strong> Si el change B necesita código del change A, A tiene que estar archivado antes de proponer B. El agente conoce esta restricción vía las specs generadas.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">LOS 9 CHANGES DEL PROYECTO</text>
+            <!-- Sprint 0 -->
+            <text x="30" y="38" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 0</text>
+            <rect x="24" y="44" width="220" height="28" rx="8" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="44" y="63" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-000-setup</text>
+            <text x="180" y="63" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">infraestructura base</text>
+            <!-- Sprint 1 -->
+            <text x="30" y="86" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 1 — todo depende de esto</text>
+            <rect x="24" y="92" width="220" height="28" rx="8" fill="#1c212c" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="44" y="111" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-001-auth</text>
+            <text x="180" y="111" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">JWT · RBAC · refresh</text>
+            <!-- Sprint 2 -->
+            <text x="30" y="134" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 2</text>
+            <rect x="24" y="140" width="140" height="28" rx="8" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="44" y="159" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-002-categorias</text>
+            <rect x="172" y="140" width="140" height="28" rx="8" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="192" y="159" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-003-productos</text>
+            <!-- Sprint 3 -->
+            <text x="30" y="182" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 3</text>
+            <rect x="24" y="188" width="140" height="28" rx="8" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="44" y="207" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-004-carrito</text>
+            <rect x="172" y="188" width="140" height="28" rx="8" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="192" y="207" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-005-pedidos</text>
+            <!-- Sprint 4 -->
+            <text x="30" y="230" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 4</text>
+            <rect x="24" y="236" width="220" height="28" rx="8" fill="#1c212c" stroke="#deba87" stroke-width="1.5"/>
+            <text x="44" y="255" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-006-pagos-mercadopago</text>
+            <!-- Sprint 5 -->
+            <text x="30" y="278" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SPRINT 5</text>
+            <rect x="24" y="284" width="140" height="28" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="303" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-007-admin</text>
+            <rect x="172" y="284" width="140" height="28" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="192" y="303" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-008-direcciones</text>
+            <!-- flechas dependencia -->
+            <line x1="134" y1="72" x2="134" y2="92" stroke="#7aa89f" stroke-width="1.5"/>
+            <line x1="134" y1="120" x2="134" y2="140" stroke="#cb7c94" stroke-width="1.5"/>
+            <line x1="134" y1="168" x2="134" y2="188" stroke="#a3b5d6" stroke-width="1.5"/>
+            <line x1="134" y1="216" x2="134" y2="236" stroke="#7fb4ca" stroke-width="1.5"/>
+            <line x1="134" y1="264" x2="134" y2="284" stroke="#deba87" stroke-width="1.5"/>
+            <!-- panel derecho info -->
+            <rect x="330" y="44" width="180" height="300" rx="14" fill="#191e28" stroke="#313342" stroke-width="1"/>
+            <text x="420" y="66" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="1">CADA CHANGE GENERA</text>
+            <text x="350" y="92" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">📄 proposal.md</text>
+            <text x="350" y="110" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">qué y por qué</text>
+            <text x="350" y="134" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">📐 design.md</text>
+            <text x="350" y="152" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">arquitectura y modelos</text>
+            <text x="350" y="176" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">✅ tasks.md</text>
+            <text x="350" y="194" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">checklist atómica</text>
+            <line x1="350" y1="210" x2="490" y2="210" stroke="#313342" stroke-width="1"/>
+            <text x="420" y="232" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" letter-spacing="1">TOTAL PROYECTO</text>
+            <text x="420" y="258" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700">9</text>
+            <text x="420" y="278" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">changes</text>
+            <text x="420" y="306" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700">~27</text>
+            <text x="420" y="326" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">artefactos generados</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 11 -->
+      <article class="slide" data-index="11" data-module="3" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">12 · Changes y Orden</p>
+          <h2>Cómo saber qué change crear primero</h2>
+          <p>La pregunta que tiene que guiarte siempre es: <strong style="color:var(--fg)">"¿Qué necesita existir para que esto funcione?"</strong>. Si no podés responderla, el change está mal ordenado.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">El Sprint 0 no es opcional.</strong> Sin BaseRepository, sin UoW, sin stores de Zustand configurados, ninguna feature puede construirse correctamente. Es la fundación — si es débil, todo lo de arriba colapsa.
+          </div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:0.85rem">
+            <span>🔴 <strong>Auth primero</strong> — todo endpoint necesita autenticación</span>
+            <span>🟡 <strong>Catálogo segundo</strong> — pedidos necesitan productos</span>
+            <span>🔵 <strong>Pedidos tercero</strong> — pagos necesitan pedidos</span>
+            <span>🟠 <strong>Pagos cuarto</strong> — admin necesita todo lo anterior</span>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ÁRBOL DE DEPENDENCIAS</text>
+            <!-- us-000 top -->
+            <rect x="185" y="28" width="150" height="34" rx="10" fill="#1c212c" stroke="#7aa89f" stroke-width="2"/>
+            <text x="260" y="50" text-anchor="middle" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">us-000-setup</text>
+            <!-- flecha -->
+            <line x1="260" y1="62" x2="260" y2="82" stroke="#8394A3" stroke-width="1.5"/>
+            <polygon points="255,79 260,88 265,79" fill="#8394A3"/>
+            <!-- us-001 auth -->
+            <rect x="185" y="90" width="150" height="34" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="2"/>
+            <text x="260" y="112" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">us-001-auth</text>
+            <!-- flechas a 2 hijos -->
+            <line x1="220" y1="124" x2="110" y2="152" stroke="#8394A3" stroke-width="1.5"/>
+            <line x1="300" y1="124" x2="410" y2="152" stroke="#8394A3" stroke-width="1.5"/>
+            <polygon points="107,148 113,157 118,148" fill="#8394A3"/>
+            <polygon points="407,148 413,157 418,148" fill="#8394A3"/>
+            <!-- us-002 us-003 -->
+            <rect x="30" y="158" width="150" height="34" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="105" y="180" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-002-categorias</text>
+            <rect x="340" y="158" width="150" height="34" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="415" y="180" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">us-003-productos</text>
+            <!-- converge a pedidos -->
+            <line x1="105" y1="192" x2="185" y2="226" stroke="#8394A3" stroke-width="1.5"/>
+            <line x1="415" y1="192" x2="335" y2="226" stroke="#8394A3" stroke-width="1.5"/>
+            <polygon points="182,222 188,231 194,222" fill="#8394A3"/>
+            <polygon points="332,222 338,231 344,222" fill="#8394A3"/>
+            <!-- us-005 pedidos -->
+            <rect x="185" y="232" width="150" height="34" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="260" y="254" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">us-005-pedidos</text>
+            <!-- a pagos -->
+            <line x1="260" y1="266" x2="260" y2="286" stroke="#8394A3" stroke-width="1.5"/>
+            <polygon points="255,283 260,292 265,283" fill="#8394A3"/>
+            <!-- us-006 pagos -->
+            <rect x="185" y="293" width="150" height="34" rx="10" fill="#1c212c" stroke="#deba87" stroke-width="1.5"/>
+            <text x="260" y="315" text-anchor="middle" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">us-006-pagos</text>
+            <!-- label regla -->
+            <text x="260" y="348" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9">Si el nodo de arriba no está archivado, no proponés el de abajo</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 12 -->
+      <article class="slide" data-index="12" data-module="3" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker">13 · Changes y Orden</p>
+          <h2>El primer change en detalle: us-000-setup</h2>
+          <p>Antes de escribir una línea de feature, el Sprint 0 construye la base. Contiene todo lo que el resto necesita pero no pertenece a ninguna feature específica.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">El prompt exacto para proponer este change:</strong>
+          </div>
+          <div style="margin-top:10px;background:var(--gray0);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:0.8rem;color:var(--subtext1);line-height:1.6">
+            <span style="color:var(--green)">/opsx:propose</span> <span style="color:var(--accent)">us-000-setup</span><br/>
+            Contexto: @Descripcion.txt @Integrador.txt<br/>
+            Crear la infraestructura base del proyecto Food Store:<br/>
+            estructura de carpetas feature-first backend,<br/>
+            Feature-Sliced Design frontend, BaseRepository[T],<br/>
+            UoW, 4 stores Zustand, Alembic + seed data,<br/>
+            configuración CORS y rate limiting.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">QUÉ INCLUYE EL SPRINT 0</text>
+            <!-- backend col -->
+            <text x="130" y="38" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">BACKEND</text>
+            <rect x="24" y="46" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="64" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">Estructura feature-first (9 módulos)</text>
+            <rect x="24" y="78" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="96" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">FastAPI + CORS + rate limiting</text>
+            <rect x="24" y="110" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="128" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">SQLModel + Alembic + seed.py</text>
+            <rect x="24" y="142" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="160" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">BaseRepository[T] genérico</text>
+            <rect x="24" y="174" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="192" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">Unit of Work con context manager</text>
+            <rect x="24" y="206" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="130" y="224" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">get_current_user + require_role()</text>
+            <!-- frontend col -->
+            <text x="390" y="38" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">FRONTEND</text>
+            <rect x="284" y="46" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="64" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">Estructura FSD (6 capas)</text>
+            <rect x="284" y="78" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="96" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">Vite + React + TypeScript strict</text>
+            <rect x="284" y="110" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="128" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">TanStack Query + Axios interceptors</text>
+            <rect x="284" y="142" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="160" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">authStore + cartStore + paymentStore</text>
+            <rect x="284" y="174" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="192" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">uiStore + Tailwind + React Router</text>
+            <rect x="284" y="206" width="212" height="26" rx="7" fill="#1c212c" stroke="#313342" stroke-width="1"/>
+            <text x="390" y="224" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">ProtectedRoute HOC por rol</text>
+            <!-- resultado -->
+            <rect x="24" y="250" width="472" height="40" rx="10" fill="#232a36" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="260" y="268" text-anchor="middle" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Al terminar el Sprint 0:</text>
+            <text x="260" y="283" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">backend corre en :8000 · frontend en :5173 · BD con seed · docs en /docs</text>
+            <rect x="24" y="302" width="472" height="40" rx="10" fill="#232a36" stroke="#e0c15a" stroke-width="1"/>
+            <text x="260" y="320" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Commit en este punto antes de continuar con us-001-auth</text>
+            <text x="260" y="335" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">git commit -m "feat(setup): scaffold backend FFA + frontend FSD + UoW + stores"</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 4 · FLUJO COMPLETO (slides 13-16)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 13 -->
+      <article class="slide" data-index="13" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">14 · Flujo Completo</p>
+          <h2>Los 4 comandos que gobiernan cada change</h2>
+          <p>Todo change pasa por el mismo ciclo. Podés saltear explore si ya sabés qué hacer. Nunca saltees la revisión de artefactos antes de aplicar. Nunca.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">El flujo es fluido</strong> — no hay gates rígidos. Podés volver a propose si el diseño estaba mal. Podés re-aplicar si una tarea necesita corrección. Lo importante es que siempre haya artefactos que justifiquen el código.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-c"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">EL CICLO OPSX POR CHANGE</text>
+            <!-- 4 fases en círculo/línea vertical -->
+            <!-- explore -->
+            <rect x="130" y="30" width="260" height="58" rx="14" fill="#1c212c" stroke="#8394A3" stroke-width="1.5"/>
+            <text x="260" y="54" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">/opsx:explore</text>
+            <text x="260" y="72" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">opcional — pensar antes de comprometerse</text>
+            <text x="120" y="62" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" text-anchor="end">OPCIONAL</text>
+            <!-- propose -->
+            <line x1="260" y1="88" x2="260" y2="108" stroke="#e0c15a" stroke-width="1.5"/>
+            <polygon points="255,105 260,114 265,105" fill="#e0c15a"/>
+            <rect x="130" y="115" width="260" height="58" rx="14" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-c)"/>
+            <text x="260" y="139" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">/opsx:propose [nombre]</text>
+            <text x="260" y="157" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">genera proposal + design + tasks · VOS REVISÁS</text>
+            <!-- apply -->
+            <line x1="260" y1="173" x2="260" y2="193" stroke="#b7cc85" stroke-width="1.5"/>
+            <polygon points="255,190 260,199 265,190" fill="#b7cc85"/>
+            <rect x="130" y="200" width="260" height="58" rx="14" fill="#1c212c" stroke="#b7cc85" stroke-width="2"/>
+            <text x="260" y="224" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">/opsx:apply [nombre]</text>
+            <text x="260" y="242" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">implementa tarea por tarea · sigue el plan</text>
+            <!-- archive -->
+            <line x1="260" y1="258" x2="260" y2="278" stroke="#7aa89f" stroke-width="1.5"/>
+            <polygon points="255,275 260,284 265,275" fill="#7aa89f"/>
+            <rect x="130" y="285" width="260" height="58" rx="14" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="260" y="309" text-anchor="middle" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">/opsx:archive [nombre]</text>
+            <text x="260" y="327" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">sincroniza specs · cierra el change</text>
+            <!-- vuelta atrás -->
+            <path d="M 130 224 Q 60 224 60 139 Q 60 54 130 54" stroke="#cb7c94" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+            <text x="30" y="145" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="8" text-anchor="middle">si el</text>
+            <text x="30" y="157" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="8" text-anchor="middle">diseño</text>
+            <text x="30" y="169" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="8" text-anchor="middle">está mal</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 14 -->
+      <article class="slide" data-index="14" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">15 · Flujo Completo</p>
+          <h2>En vivo: proponiendo us-001-auth</h2>
+          <p>Este es el segundo change del proyecto — el más importante. Sin autenticación funcionando, no podés testear nada del resto del sistema correctamente.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Pasale los documentos correctos:</strong> Descripcion para los actores, Integrador para los endpoints y el ERD, Historias para US-001 a US-006 (las reglas de negocio de auth).
+          </div>
+          <div style="margin-top:10px;background:var(--gray0);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:0.79rem;color:var(--subtext1);line-height:1.7">
+            <span style="color:var(--green)">/opsx:propose</span> <span style="color:var(--accent)">us-001-auth</span><br/>
+            Contexto: @Integrador.txt @Historias_de_usuario.txt<br/>
+            US: US-001 (registro), US-002 (login), US-003 (refresh),<br/>
+            US-004 (logout), US-005 (RBAC), US-006 (guards)<br/>
+            Stack: FastAPI + SQLModel + bcrypt + python-jose<br/>
+            Reglas críticas: RN-AU01 a RN-AU10, RN-RB01 a RN-RB10
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">QUÉ GENERA EL AGENTE PARA AUTH</text>
+            <!-- proposal -->
+            <rect x="24" y="28" width="220" height="88" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="44" y="48" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">proposal.md</text>
+            <text x="44" y="66" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Problema: usuarios sin acceso seguro</text>
+            <text x="44" y="81" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Solución: JWT access 30min + refresh 7d</text>
+            <text x="44" y="96" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Scope: registro, login, refresh, logout, RBAC</text>
+            <text x="44" y="111" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">OUT: OAuth social, 2FA</text>
+            <!-- design -->
+            <rect x="276" y="28" width="220" height="88" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="296" y="48" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">design.md</text>
+            <text x="296" y="66" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Modelo: Usuario + Rol + UsuarioRol</text>
+            <text x="296" y="81" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">RefreshToken en BD con revoked_at</text>
+            <text x="296" y="96" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Deps: get_current_user, require_role([])</text>
+            <text x="296" y="111" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Rate limiting: slowapi 5/15min en login</text>
+            <!-- tasks -->
+            <rect x="24" y="128" width="472" height="170" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="148" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">tasks.md — checklist atómica generada</text>
+            <text x="44" y="168" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] Modelo Usuario (email UQ, password_hash CHAR60)</text>
+            <text x="44" y="184" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] Modelos Rol, UsuarioRol, RefreshToken</text>
+            <text x="44" y="200" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] AuthService.register() — hashear bcrypt cost≥12</text>
+            <text x="44" y="216" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] AuthService.login() — generar access + refresh token</text>
+            <text x="44" y="232" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] AuthService.refresh() — rotación + detección replay</text>
+            <text x="44" y="248" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] Router auth: POST /register /login /refresh /logout /me</text>
+            <text x="44" y="264" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] Dependency get_current_user() + require_role()</text>
+            <text x="44" y="280" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">- [ ] Rate limiting con slowapi en POST /login</text>
+            <text x="44" y="296" fill="#8394A3" font-family="Courier New,monospace" font-size="9">... (tests, migración Alembic, etc.)</text>
+            <!-- badge -->
+            <rect x="24" y="312" width="472" height="32" rx="8" fill="#232a36" stroke="#e0c15a" stroke-width="1"/>
+            <text x="260" y="333" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">Revisás los artefactos → si está bien → /opsx:apply us-001-auth</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 15 -->
+      <article class="slide" data-index="15" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">16 · Flujo Completo</p>
+          <h2>Aplicando: el agente implementa tarea por tarea</h2>
+          <p>Cuando ejecutás <span class="cmd">/opsx:apply us-001-auth</span>, el agente <strong style="color:var(--fg)">lee las specs primero, siempre</strong>. No improvisa. Sigue el plan. Cuando termina una tarea la marca como completada.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Tu rol durante el apply:</strong> revisás el código generado, corrés los tests, y si algo está mal le decís exactamente qué corregir y por qué. No es "generame todo y listo" — es una colaboración iterativa.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Si en el medio del apply encontrás que el diseño tenía un error → pausás, corregís design.md, y continuás. El flujo es fluido.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">EL AGENTE DURANTE /opsx:apply</text>
+            <!-- paso 1 -->
+            <rect x="24" y="30" width="472" height="38" rx="10" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="44" y="48" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">1. Lee specs antes de escribir código</text>
+            <text x="44" y="63" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">MCP filesystem → lee design.md y tasks.md del change actual</text>
+            <!-- paso 2 -->
+            <rect x="24" y="78" width="472" height="38" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="44" y="96" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">2. Toma la primera tarea no completada</text>
+            <text x="44" y="111" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">- [ ] Modelo Usuario → genera app/modules/auth/model.py</text>
+            <!-- paso 3 -->
+            <rect x="24" y="126" width="472" height="38" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="44" y="144" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">3. Implementa respetando la arquitectura</text>
+            <text x="44" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">modelo.py no importa de service.py — regla de capas respetada</text>
+            <!-- paso 4 -->
+            <rect x="24" y="174" width="472" height="38" rx="10" fill="#1c212c" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="44" y="192" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">4. Marca la tarea como completada</text>
+            <text x="44" y="207" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">- [x] Modelo Usuario (email UQ, password_hash CHAR60)  ✓</text>
+            <!-- paso 5 -->
+            <rect x="24" y="222" width="472" height="38" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="240" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">5. Repite hasta completar todas las tareas</text>
+            <text x="44" y="255" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">o hasta que vos le pidas que pause para revisar</text>
+            <!-- tu rol -->
+            <rect x="24" y="274" width="472" height="70" rx="12" fill="#232a36" stroke="#cb7c94" stroke-width="1.5"/>
+            <text x="260" y="294" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">TU ROL — no es pasivo</text>
+            <text x="260" y="312" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Leer el código generado · correr los tests · detectar si viola algún patrón</text>
+            <text x="260" y="328" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si algo está mal: "Esta función tiene lógica de negocio en el router — movela al service"</text>
+            <text x="260" y="337" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">con la justificación técnica</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 16 -->
+      <article class="slide" data-index="16" data-module="4" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker">17 · Flujo Completo</p>
+          <h2>Archivando: cerrar el ciclo correctamente</h2>
+          <p>Cuando todas las tareas están completadas y los tests pasan, archivás el change. Esto no es opcional — es lo que actualiza la documentación viva del sistema.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">¿Por qué importa archivar?</strong> Cuando empieces el siguiente change, el agente va a leer las specs actualizadas. Si no archivaste, el agente no sabe qué ya existe y puede proponer código duplicado o inconsistente.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Después de archivar: <span class="cmd">git add . && git commit -m "feat(auth): implement JWT auth with RBAC and refresh rotation"</span></p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">QUÉ HACE /opsx:archive</text>
+            <!-- antes -->
+            <text x="130" y="38" text-anchor="middle" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">ANTES</text>
+            <rect x="24" y="46" width="212" height="120" rx="12" fill="#1c212c" stroke="#cb7c94" stroke-width="1"/>
+            <text x="44" y="66" fill="#8394A3" font-family="Courier New,monospace" font-size="9">openspec/changes/</text>
+            <text x="44" y="82" fill="#8394A3" font-family="Courier New,monospace" font-size="9">  us-001-auth/</text>
+            <text x="44" y="98" fill="#7fb4ca" font-family="Courier New,monospace" font-size="9">    proposal.md</text>
+            <text x="44" y="114" fill="#7fb4ca" font-family="Courier New,monospace" font-size="9">    design.md</text>
+            <text x="44" y="130" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">    tasks.md (todas ✓)</text>
+            <text x="44" y="154" fill="#8394A3" font-family="Courier New,monospace" font-size="9">openspec/specs/  (vacío)</text>
+            <!-- flecha -->
+            <line x1="236" y1="106" x2="284" y2="106" stroke="#b7cc85" stroke-width="2"/>
+            <polygon points="280,102 290,106 280,110" fill="#b7cc85"/>
+            <text x="260" y="96" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9">/opsx:archive</text>
+            <!-- después -->
+            <text x="390" y="38" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">DESPUÉS</text>
+            <rect x="284" y="46" width="212" height="160" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="304" y="66" fill="#8394A3" font-family="Courier New,monospace" font-size="9">openspec/changes/</text>
+            <text x="304" y="82" fill="#8394A3" font-family="Courier New,monospace" font-size="9">  archive/</text>
+            <text x="304" y="98" fill="#8394A3" font-family="Courier New,monospace" font-size="9">    2026-04-07-us-001-auth/</text>
+            <text x="304" y="122" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">openspec/specs/</text>
+            <text x="304" y="138" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">  auth/</text>
+            <text x="304" y="154" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">    spec.md  ← NUEVO</text>
+            <text x="304" y="178" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9">spec.md = documentación viva</text>
+            <text x="304" y="194" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">el próximo change la lee</text>
+            <!-- beneficio -->
+            <rect x="24" y="220" width="472" height="60" rx="12" fill="#232a36" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="260" y="242" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">¿Por qué archivar?</text>
+            <text x="260" y="260" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">El agente usa openspec/specs/ como contexto para futuros changes</text>
+            <text x="260" y="274" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Sin archivar: el agente ignora lo que ya existe y propone código duplicado</text>
+            <!-- commit -->
+            <rect x="24" y="296" width="472" height="46" rx="10" fill="#06080f" stroke="#313342" stroke-width="1"/>
+            <text x="44" y="314" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">$ git add openspec/ backend/ frontend/</text>
+            <text x="44" y="330" fill="#b7cc85" font-family="Courier New,monospace" font-size="10">$ git commit -m "feat(auth): JWT auth + RBAC + refresh rotation"</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 5 · SUB-AGENTES (slides 17-18)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 17 -->
+      <article class="slide" data-index="17" data-module="5" data-tone="magenta">
+        <div class="slide-content">
+          <p class="slide-kicker">18 · Sub-Agentes</p>
+          <h2>El sdd-orchestrator no trabaja solo</h2>
+          <p>Cuando le escribís al agente, él no ejecuta todo directamente. Delega en sub-agentes especializados según la fase. Cada sub-agente tiene su propio contexto enfocado — sin ruido de otras tareas.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">¿Por qué sub-agentes?</strong> La ventana de contexto es finita. Un agente que hace todo al mismo tiempo contamina su contexto y pierde coherencia. Sub-agentes especializados trabajan con contexto limpio y enfocado.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">También pueden correr en <strong style="color:var(--fg)">paralelo</strong> — si dos features son independientes, dos sub-agentes pueden trabajar simultáneamente.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-m"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ARQUITECTURA DE SUB-AGENTES</text>
+            <!-- orquestador -->
+            <rect x="160" y="28" width="200" height="52" rx="14" fill="#1c212c" stroke="#ff8dd7" stroke-width="2" filter="url(#glow-m)"/>
+            <text x="260" y="50" text-anchor="middle" fill="#ff8dd7" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">sdd-orchestrator</text>
+            <text x="260" y="68" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">vos hablás con él · él coordina todo</text>
+            <!-- flechas -->
+            <line x1="200" y1="80" x2="100" y2="118" stroke="#ff8dd7" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="240" y1="80" x2="200" y2="118" stroke="#ff8dd7" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="280" y1="80" x2="320" y2="118" stroke="#ff8dd7" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="320" y1="80" x2="420" y2="118" stroke="#ff8dd7" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- sub-agentes -->
+            <rect x="24" y="120" width="140" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="94" y="142" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-explore</text>
+            <text x="94" y="158" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">investiga codebase</text>
+            <text x="94" y="172" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">no genera código</text>
+            <rect x="170" y="120" width="140" height="64" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="240" y="142" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-propose</text>
+            <text x="240" y="158" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">genera artefactos</text>
+            <text x="240" y="172" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">decisiones arquitectónicas</text>
+            <rect x="316" y="120" width="140" height="64" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="386" y="142" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-apply</text>
+            <text x="386" y="158" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">implementa código</text>
+            <text x="386" y="172" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">sigue el plan exacto</text>
+            <!-- sdd-archive abajo -->
+            <rect x="170" y="210" width="180" height="54" rx="12" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="260" y="232" text-anchor="middle" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-archive</text>
+            <text x="260" y="248" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">operaciones de archivo</text>
+            <text x="260" y="261" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">sincroniza specs · cierra change</text>
+            <line x1="240" y1="184" x2="240" y2="210" stroke="#7aa89f" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- ventajas -->
+            <rect x="24" y="282" width="472" height="62" rx="12" fill="#232a36" stroke="#ff8dd7" stroke-width="1"/>
+            <text x="260" y="302" text-anchor="middle" fill="#ff8dd7" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Ventajas del modelo multi-agente</text>
+            <text x="260" y="320" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Contexto limpio por fase · sin contaminación entre tareas · paralelismo posible</text>
+            <text x="260" y="336" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Especialización: cada agente tiene instrucciones optimizadas para su rol</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 18 -->
+      <article class="slide" data-index="18" data-module="5" data-tone="magenta">
+        <div class="slide-content">
+          <p class="slide-kicker">19 · Sub-Agentes</p>
+          <h2>Qué pasa internamente cuando escribís un comando</h2>
+          <p>Cuando escribís <span class="cmd">/opsx:propose us-002-categorias</span>, el orquestador no genera los artefactos él mismo — delega en sdd-propose con el contexto exacto necesario para esa tarea.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Esto es transparente para vos.</strong> No tenés que saber cuándo delega ni a quién. El orquestador maneja eso. Vos solo necesitás saber los 4 comandos del flujo OPSX.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Lo que sí tenés que entender: cada sub-agente <strong style="color:var(--fg)">tiene acceso a las specs ya archivadas</strong> — por eso el orden de archivado importa.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">FLUJO INTERNO AL ESCRIBIR UN COMANDO</text>
+            <!-- tu prompt -->
+            <rect x="24" y="28" width="472" height="36" rx="10" fill="#06080f" stroke="#313342" stroke-width="1"/>
+            <text x="44" y="50" fill="#b7cc85" font-family="Courier New,monospace" font-size="11">❯ /opsx:propose us-002-categorias</text>
+            <!-- paso 1 -->
+            <line x1="260" y1="64" x2="260" y2="84" stroke="#ff8dd7" stroke-width="1.5"/>
+            <rect x="80" y="85" width="320" height="42" rx="10" fill="#1c212c" stroke="#ff8dd7" stroke-width="1.5"/>
+            <text x="240" y="102" text-anchor="middle" fill="#ff8dd7" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-orchestrator recibe el comando</text>
+            <text x="240" y="118" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">consulta openspec status → detecta que no hay propuesta</text>
+            <!-- paso 2 -->
+            <line x1="260" y1="127" x2="260" y2="147" stroke="#e0c15a" stroke-width="1.5"/>
+            <rect x="80" y="148" width="320" height="42" rx="10" fill="#1c212c" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="240" y="165" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">delega en sdd-propose</text>
+            <text x="240" y="181" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">le pasa: nombre del change + specs existentes en openspec/specs/</text>
+            <!-- paso 3 -->
+            <line x1="260" y1="190" x2="260" y2="210" stroke="#7fb4ca" stroke-width="1.5"/>
+            <rect x="80" y="211" width="320" height="42" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="240" y="228" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">sdd-propose lee los 3 documentos via MCP</text>
+            <text x="240" y="244" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">+ las specs de auth ya archivadas (sabe qué existe)</text>
+            <!-- paso 4 -->
+            <line x1="260" y1="253" x2="260" y2="273" stroke="#b7cc85" stroke-width="1.5"/>
+            <rect x="80" y="274" width="320" height="42" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="240" y="291" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">genera proposal.md + design.md + tasks.md</text>
+            <text x="240" y="307" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">coherente con todo lo ya implementado</text>
+            <!-- resultado -->
+            <line x1="260" y1="316" x2="260" y2="332" stroke="#ff8dd7" stroke-width="1.5"/>
+            <rect x="80" y="333" width="320" height="20" rx="8" fill="#232a36" stroke="#ff8dd7" stroke-width="1"/>
+            <text x="240" y="348" text-anchor="middle" fill="#ff8dd7" font-family="Space Grotesk,sans-serif" font-size="9">orquestador te presenta los artefactos para revisión</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 6 · REGLAS DEL JUEGO (slides 19-20)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 19 -->
+      <article class="slide" data-index="19" data-module="6" data-tone="orange">
+        <div class="slide-content">
+          <p class="slide-kicker">20 · Reglas del Juego</p>
+          <h2>Las instrucciones que el agente necesita conocer</h2>
+          <p>El archivo <span class="cmd">CLAUDE.md</span> en la raíz del proyecto contiene las reglas que el agente lee antes de cada sesión. Son las convenciones de tu proyecto específico — el agente las respeta en cada implementación.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Estas reglas son código.</strong> Se versiona en git, se actualiza cuando el proyecto evoluciona, y el agente las lee via MCP filesystem en cada sesión nueva.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">CLAUDE.md — REGLAS PARA FOOD STORE</text>
+            <rect x="24" y="28" width="472" height="312" rx="14" fill="#06080f" stroke="#313342" stroke-width="1"/>
+            <text x="44" y="52" fill="#e0c15a" font-family="Courier New,monospace" font-size="10"># Reglas del Proyecto Food Store</text>
+            <text x="44" y="72" fill="#a3b5d6" font-family="Courier New,monospace" font-size="9">## Arquitectura</text>
+            <text x="44" y="88" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- SIEMPRE leer specs en openspec/ antes de escribir código</text>
+            <text x="44" y="104" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Flujo ÚNICO: Router → Service → UoW → Repository → Model</text>
+            <text x="44" y="120" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- NUNCA hacer session.commit() en el Service</text>
+            <text x="44" y="136" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- NUNCA poner lógica de negocio en el Router</text>
+            <text x="44" y="160" fill="#a3b5d6" font-family="Courier New,monospace" font-size="9">## Estado Frontend</text>
+            <text x="44" y="176" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Zustand SOLO para estado del cliente (carrito, auth, UI)</text>
+            <text x="44" y="192" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- TanStack Query SOLO para datos del servidor (productos, pedidos)</text>
+            <text x="44" y="208" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- NUNCA mezclar ambos para el mismo dato</text>
+            <text x="44" y="232" fill="#a3b5d6" font-family="Courier New,monospace" font-size="9">## Seguridad</text>
+            <text x="44" y="248" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Contraseñas: SIEMPRE bcrypt cost≥12, NUNCA texto plano</text>
+            <text x="44" y="264" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Precios: DECIMAL(10,2), NUNCA float</text>
+            <text x="44" y="280" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Secrets: SIEMPRE en .env, NUNCA hardcodeados</text>
+            <text x="44" y="304" fill="#a3b5d6" font-family="Courier New,monospace" font-size="9">## Commits</text>
+            <text x="44" y="320" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Conventional commits: feat/fix/refactor/test/docs</text>
+            <text x="44" y="336" fill="#8394A3" font-family="Courier New,monospace" font-size="9">- Un commit = un cambio lógico, no "todo junto al final"</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- SLIDE 20 -->
+      <article class="slide" data-index="20" data-module="6" data-tone="orange">
+        <div class="slide-content">
+          <p class="slide-kicker">21 · Reglas del Juego</p>
+          <h2>Checklist de entrega mapeado a changes</h2>
+          <p>Los 14 ítems de entrega del TP no son tareas separadas — cada uno corresponde a uno o varios changes ya implementados. Si seguiste el flujo OPSX, la entrega es automática.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">Si un ítem de la entrega no está cubierto</strong> por ningún change archivado, significa que falta proponer ese change. No improvises — proponé el change, revisá los artefactos, aplicá.
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ENTREGA → CHANGE</text>
+            <!-- tabla -->
+            <rect x="24" y="26" width="472" height="22" rx="6" fill="#232a36"/>
+            <text x="44" y="41" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">ÍTEM DE ENTREGA</text>
+            <text x="340" y="41" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">CHANGE QUE LO CUBRE</text>
+            <line x1="24" y1="48" x2="496" y2="48" stroke="#313342" stroke-width="1"/>
+            <text x="44" y="63" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-01 Repositorio GitHub público</text>
+            <text x="340" y="63" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="79" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-02 README con setup completo</text>
+            <text x="340" y="79" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="95" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-03 .env.example con variables MP</text>
+            <text x="340" y="95" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="111" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-04 alembic upgrade head sin errores</text>
+            <text x="340" y="111" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="127" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-05 seed.py ejecuta sin errores</text>
+            <text x="340" y="127" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="143" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-06 npm install + npm run dev</text>
+            <text x="340" y="143" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="159" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-08 Swagger /docs accesible</text>
+            <text x="340" y="159" fill="#cb7c94" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup + todos los changes</text>
+            <text x="44" y="175" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-09 Pago sandbox MP end-to-end</text>
+            <text x="340" y="175" fill="#deba87" font-family="Space Grotesk,sans-serif" font-size="9">us-006-pagos-mercadopago</text>
+            <text x="44" y="191" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-10 UoW correctamente implementado</text>
+            <text x="340" y="191" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup + us-005-pedidos</text>
+            <text x="44" y="207" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-11 4 Zustand stores tipados</text>
+            <text x="340" y="207" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9">us-000-setup</text>
+            <text x="44" y="223" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="9">CE-12 Screenshots 10 pantallas</text>
+            <text x="340" y="223" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9">todos los changes frontend</text>
+            <!-- divisor -->
+            <line x1="24" y1="236" x2="496" y2="236" stroke="#313342" stroke-width="1"/>
+            <rect x="24" y="248" width="472" height="50" rx="10" fill="#232a36" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="260" y="268" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700">Clave: un change bien archivado = múltiples ítems cubiertos</text>
+            <text x="260" y="286" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Si seguiste el flujo OPSX correctamente, la entrega es revisar el checklist y confirmar</text>
+            <rect x="24" y="310" width="472" height="34" rx="10" fill="#1c212c" stroke="#e0c15a" stroke-width="1"/>
+            <text x="260" y="332" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="10">openspec/specs/ es la documentación de todo lo que construiste</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════
+           MÓDULO 7 · ARRANCAR AHORA (slides 21)
+      ════════════════════════════════════════════════ -->
+
+      <!-- SLIDE 21 -->
+      <article class="slide" data-index="21" data-module="7" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker">22 · Arrancar Ahora</p>
+          <h2>Los primeros 5 comandos que ejecutás hoy</h2>
+          <p>La clase termina. El proyecto empieza. Estos son los comandos en orden exacto para tener el entorno listo y el primer change propuesto antes de que salgas de acá.</p>
+          <div class="note">
+            <strong style="color:var(--accent)">No saltees el paso 3</strong> (revisar los artefactos). Es el momento donde pensás si el diseño tiene sentido antes de que el agente escriba una sola línea de código.
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem">Si algo falla: preguntale al agente qué salió mal. Él tiene acceso a los logs y puede diagnosticar.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-final"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <text x="260" y="18" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">SECUENCIA DE ARRANQUE</text>
+            <!-- pasos -->
+            <rect x="24" y="28" width="472" height="44" rx="10" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
+            <text x="44" y="46" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">PASO 1 — Instalar Claude Code y clonar el repo</text>
+            <text x="44" y="64" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">npm install -g @anthropic-ai/claude-code &amp;&amp; git clone &lt;tu-repo&gt; food-store &amp;&amp; cd food-store</text>
+            <rect x="24" y="82" width="472" height="44" rx="10" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
+            <text x="44" y="100" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">PASO 2 — Configurar MCPs e inicializar OpenSpec</text>
+            <text x="44" y="118" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">npx @fission-ai/openspec@latest init  →  agregar MCPs al .claude/config.json</text>
+            <rect x="24" y="136" width="472" height="44" rx="10" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-final)"/>
+            <text x="44" y="154" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">PASO 3 — Proponer el primer change con contexto completo</text>
+            <text x="44" y="172" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">claude  →  /opsx:propose us-000-setup  (pasá los 3 docs como contexto)</text>
+            <rect x="24" y="190" width="472" height="44" rx="10" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
+            <text x="44" y="208" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">PASO 4 — Revisar los artefactos generados</text>
+            <text x="44" y="226" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Abrir proposal.md, design.md y tasks.md · verificar los 5 síntomas de diseño malo</text>
+            <rect x="24" y="244" width="472" height="44" rx="10" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="44" y="262" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="700">PASO 5 — Aplicar e implementar</text>
+            <text x="44" y="280" fill="#b7cc85" font-family="Courier New,monospace" font-size="9">/opsx:apply us-000-setup  →  verificar  →  /opsx:archive us-000-setup</text>
+            <!-- mensaje final -->
+            <rect x="24" y="302" width="472" height="44" rx="12" fill="#232a36" stroke="#e0c15a" stroke-width="1.5"/>
+            <text x="260" y="320" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">De estos 3 documentos sale un sistema completo y profesional.</text>
+            <text x="260" y="338" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">La diferencia entre vibe coding y SDD es el proceso — no la herramienta.</text>
+          </svg>
+        </figure>
+      </article>
+
+    </main>
+  </div>
+
+  <footer class="deck-controls">
+    <button id="prev" class="ghost" disabled>← Anterior</button>
+    <button id="next" class="solid">Siguiente →</button>
+  </footer>
+
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="g12"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <text x="260" y="20" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">VERIFICACION FINAL</text>
+  <!-- Terminal -->
+  <rect x="30" y="35" width="460" height="290" rx="14" fill="#0d1117" stroke="#b7cc85" stroke-width="1.5" filter="url(#g12)"/>
+  <circle cx="52" cy="52" r="5" fill="#cb7c94"/>
+  <circle cx="68" cy="52" r="5" fill="#dfbd76"/>
+  <circle cx="84" cy="52" r="5" fill="#b7cc85"/>
+  <text x="260" y="54" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Verificacion</text>
+  <!-- User prompt -->
+  <text x="50" y="82" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">Tu:</text>
+  <text x="80" y="82" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="11">¿Quien sos y que podes hacer?</text>
+  <text x="80" y="97" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="11">Explicame tu flujo de trabajo completo.</text>
+  <!-- Divider -->
+  <line x1="50" y1="108" x2="470" y2="108" stroke="#313342" stroke-width="0.5"/>
+  <!-- Agent response -->
+  <text x="50" y="128" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">Agente:</text>
+  <text x="50" y="148" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">Soy el OPSX Orchestrator. Mi rol es coordinar</text>
+  <text x="50" y="165" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">el flujo de desarrollo guiado por especificaciones.</text>
+  <text x="50" y="188" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10">Trabajo con el CLI openspec y mi flujo es:</text>
+  <!-- Flow items -->
+  <rect x="60" y="200" width="180" height="22" rx="6" fill="#232a36" stroke="#7fb4ca" stroke-width="1"/>
+  <text x="150" y="216" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">/opsx:explore → pensar</text>
+  <rect x="60" y="228" width="180" height="22" rx="6" fill="#232a36" stroke="#dfbd76" stroke-width="1"/>
+  <text x="150" y="244" text-anchor="middle" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10">/opsx:propose → planificar</text>
+  <rect x="260" y="200" width="200" height="22" rx="6" fill="#232a36" stroke="#b7cc85" stroke-width="1"/>
+  <text x="360" y="216" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">/opsx:apply → implementar</text>
+  <rect x="260" y="228" width="200" height="22" rx="6" fill="#232a36" stroke="#a3b5d6" stroke-width="1"/>
+  <text x="360" y="244" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10">/opsx:archive → cerrar</text>
+  <!-- Delegación -->
+  <text x="50" y="272" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10">Delego a sub-agentes. No ejecuto yo, coordino.</text>
+  <text x="50" y="290" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10">Uso Engram para memoria persistente y Context7 para docs.</text>
+  <!-- Checkmark -->
+  <rect x="150" y="302" width="220" height="24" rx="8" fill="#263356" stroke="#b7cc85" stroke-width="1.5"/>
+  <text x="260" y="319" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">✓ Entorno configurado correctamente</text>
+</svg>

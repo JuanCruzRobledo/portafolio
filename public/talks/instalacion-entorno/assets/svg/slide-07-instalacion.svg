@@ -1,0 +1,31 @@
+<svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="260" y="20" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">INSTALACION PASO A PASO</text>
+  <!-- Terminal window -->
+  <rect x="30" y="35" width="460" height="290" rx="14" fill="#0d1117" stroke="#313342" stroke-width="1.5"/>
+  <!-- Terminal dots -->
+  <circle cx="52" cy="52" r="5" fill="#cb7c94"/>
+  <circle cx="68" cy="52" r="5" fill="#dfbd76"/>
+  <circle cx="84" cy="52" r="5" fill="#b7cc85"/>
+  <text x="260" y="54" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Terminal</text>
+  <!-- Step 1 -->
+  <text x="50" y="85" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500"># 1. Instalar Go desde go.dev/dl</text>
+  <text x="50" y="102" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">$ go version</text>
+  <text x="50" y="117" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">go version go1.24.2 ...</text>
+  <!-- Step 2 -->
+  <text x="50" y="145" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500"># 2. Instalar JR-Stack</text>
+  <text x="50" y="162" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">Linux/Mac:</text>
+  <text x="50" y="178" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">$ curl -fsSL https://raw.githubusercontent.com/</text>
+  <text x="50" y="192" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">  JuanCruzRobledo/jr-stack/.../install-opsx.sh | bash</text>
+  <text x="50" y="210" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="10">Windows:</text>
+  <text x="50" y="226" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10">PS&gt; irm .../install-opsx.ps1 | iex</text>
+  <!-- Step 3 -->
+  <text x="50" y="254" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500"># 3. Lanzar y configurar</text>
+  <text x="50" y="271" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">$ jr-stack</text>
+  <text x="50" y="286" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10">→ Elegir modo: [Lite] Full Custom</text>
+  <text x="50" y="301" fill="#dfbd76" font-family="Space Grotesk,sans-serif" font-size="10">→ Seleccionar agente: OpenCode / Claude Code / ...</text>
+  <!-- Step 4 -->
+  <text x="300" y="254" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="500"># 4. OpenSpec CLI</text>
+  <text x="300" y="271" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">$ npm i -g @fission-ai/openspec</text>
+  <text x="300" y="286" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11">$ openspec --help</text>
+  <text x="300" y="301" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">✓ OpenSpec CLI v...</text>
+</svg>
