@@ -43,6 +43,10 @@ export const ui: Record<Lang, Dict> = {
       'Desarrollador backend.<br/><span style="color: var(--fg-3);">La IA es mi metodología,</span><br/>no mi atajo.',
     "hero.sub":
       "Construyo APIs en Java y Spring Boot. Trabajo con un pipeline de sub-agentes, especificaciones y memoria persistente. La IA acelera el flujo; las decisiones técnicas siguen siendo mías.",
+    "hero.credentials.label": "Roles y formación",
+    "hero.credentials.profesor": "Profesor — UTN FRM",
+    "hero.credentials.tutor": "Tutor — TUPSIeD UTN San Nicolás",
+    "hero.credentials.tsu": "TSU en Programación — UTN",
 
     // ───────────────────────── ABOUT ─────────────────────────
     "about.eyebrow": "Sobre mí",
@@ -188,6 +192,10 @@ export const ui: Record<Lang, Dict> = {
       'Backend engineer.<br/><span style="color: var(--fg-3);">Agentic by methodology,</span><br/>not by shortcut.',
     "hero.sub":
       "I build production APIs in Java and Spring Boot. My workflow runs on sub-agents, written specs, and persistent memory. AI moves the pipeline; the engineering decisions stay mine.",
+    "hero.credentials.label": "Roles and education",
+    "hero.credentials.profesor": "Lecturer — UTN FRM",
+    "hero.credentials.tutor": "Tutor — TUPSIeD UTN San Nicolás",
+    "hero.credentials.tsu": "Programming Technician — UTN",
 
     // ───────────────────────── ABOUT ─────────────────────────
     "about.eyebrow": "About",

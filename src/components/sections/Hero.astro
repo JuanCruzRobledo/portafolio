@@ -23,6 +23,11 @@ const stack = [
   "MCP",
   "RAG (en curso)",
 ];
+
+const credentialKeys = ["profesor", "tutor", "tsu"] as const;
+const credentials = credentialKeys.map((key) =>
+  t(`hero.credentials.${key}` as Parameters<typeof t>[0]),
+);
 ---
 
 <Section id="hero" spacing="lg" class="relative overflow-hidden">
@@ -91,6 +96,19 @@ const stack = [
 
     <ul class="mt-12 flex flex-wrap gap-2">
       {stack.map((item) => <li><Tag>{item}</Tag></li>)}
+    </ul>
+
+    <ul
+      class="mt-5 flex flex-wrap gap-2"
+      aria-label={t("hero.credentials.label")}
+    >
+      {
+        credentials.map((item) => (
+          <li>
+            <Tag tone="brand">{item}</Tag>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </Section>
