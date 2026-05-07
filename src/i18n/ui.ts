@@ -88,54 +88,29 @@ export const ui: Record<Lang, Dict> = {
     "about.closing":
       "Si te interesa combinar ingeniería sólida con metodología agéntica sin perder rigor técnico, hablemos.",
 
-    // ───────────────────────── METHODOLOGY ─────────────────────────
-    "methodology.eyebrow": "Metodología",
-    "methodology.title": "Un pipeline en lugar de un prompt.",
-    "methodology.lede":
-      "Tratar a la IA como un motor dentro de una pipeline de ingeniería —no como un autocomplete— cambia los resultados. Cada cambio pasa por exploración, especificaciones versionadas y sub-agentes con contexto fresco. El código sale auditado, no improvisado.",
+    // ───────────────────────── SKILLS ─────────────────────────
+    "skills.eyebrow": "Habilidades",
+    "skills.title": "Ingeniería con IA. Sin atajos.",
+    "skills.lede":
+      "Trabajo con IA como motor de un pipeline de ingeniería, no como autocomplete. Las decisiones técnicas las tomo yo; la IA acelera el flujo. Stack actual y dirección de crecimiento, sin venderte lo que no soy todavía.",
 
-    "methodology.pipeline.eyebrow": "Pipeline (SDD / OPSX)",
-    "methodology.pipeline.explore.title": "Explore",
-    "methodology.pipeline.explore.body":
-      "Investigar el problema y el código existente antes de escribir nada.",
-    "methodology.pipeline.propose.title": "Propose",
-    "methodology.pipeline.propose.body":
-      "Proponer el cambio en una página: qué, por qué, alcance.",
-    "methodology.pipeline.specs.title": "Specs",
-    "methodology.pipeline.specs.body":
-      "Escribir las especificaciones formales del comportamiento esperado.",
-    "methodology.pipeline.design.title": "Design",
-    "methodology.pipeline.design.body":
-      "Diseñar la solución técnica y los puntos de extensión.",
-    "methodology.pipeline.tasks.title": "Tasks",
-    "methodology.pipeline.tasks.body":
-      "Descomponer el cambio en tareas accionables y verificables.",
-    "methodology.pipeline.apply.title": "Apply",
-    "methodology.pipeline.apply.body":
-      "Implementar siguiendo las tareas, sin desvíos no documentados.",
-    "methodology.pipeline.verify.title": "Verify",
-    "methodology.pipeline.verify.body":
-      "Validar contra specs, tests y revisión humana antes del merge.",
+    "skills.groups.backend.title": "Backend",
+    "skills.groups.frontend.title": "Frontend",
+    "skills.groups.ai.title": "IA aplicada",
+    "skills.groups.practices.title": "Prácticas",
 
-    "methodology.layers.eyebrow": "Capas que potencian el pipeline",
-    "methodology.layers.subagents.tag": "PARALELISMO",
-    "methodology.layers.subagents.title": "Sub-agentes paralelos",
-    "methodology.layers.subagents.body":
-      "El orquestador delega exploraciones e implementaciones a sub-agentes con contexto fresco. Vuelven con un resumen acotado, sin contaminar el contexto principal.",
-    "methodology.layers.opsx.tag": "ESPECIFICACIONES",
-    "methodology.layers.opsx.title": "OpenSpec (OPSX)",
-    "methodology.layers.opsx.body":
-      "Las especificaciones viven versionadas en el repo. Son el contrato de qué tiene que hacer el sistema antes de tocar el código. Cero ambigüedad cuando hay que revertir.",
-    "methodology.layers.engram.tag": "MEMORIA",
-    "methodology.layers.engram.title": "Engram",
-    "methodology.layers.engram.body":
-      "Memoria persistente entre sesiones y compactaciones. Decisiones, bugs y convenciones quedan disponibles en la próxima sesión sin re-explicar contexto.",
-    "methodology.layers.skills.tag": "CONTEXTO ON-DEMAND",
-    "methodology.layers.skills.title": "Skills + MCP",
-    "methodology.layers.skills.body":
-      "Módulos que se cargan por contexto detectado (lenguaje, framework, tarea). Reemplazan el monolito de 2400 líneas de instrucciones que contamina cada sesión.",
-
-    "methodology.cta": "Ver metodología completa",
+    "skills.pivot.eyebrow": "Hacia dónde voy",
+    "skills.pivot.title": "AI Engineer — formación en curso",
+    "skills.pivot.body":
+      "Mi base es backend Java + Spring Boot llevado a producción. Sumo formación enfocada en ingeniería de aplicaciones LLM: sistemas con recuperación de información, evaluación automática de calidad y operación multi-proveedor. La meta no es reemplazar el rigor de backend; es extenderlo a sistemas con modelos en el flujo crítico.",
+    "skills.pivot.point.rag":
+      "RAG productivo: chunking, embeddings, reranking, pgvector.",
+    "skills.pivot.point.evals":
+      "Evaluación automática: eval harnesses, ground truth, calidad medible.",
+    "skills.pivot.point.multillm":
+      "Multi-proveedor: OpenAI, Anthropic, Azure — abstracción, costo, latencia.",
+    "skills.pivot.point.observability":
+      "Observabilidad y costo: trazas, dashboards, cost tracking por query.",
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Trabajos",
@@ -257,54 +232,29 @@ export const ui: Record<Lang, Dict> = {
     "about.closing":
       "If you are looking for engineering rigor combined with an agentic methodology, let's talk.",
 
-    // ───────────────────────── METHODOLOGY ─────────────────────────
-    "methodology.eyebrow": "Methodology",
-    "methodology.title": "A pipeline, not a prompt.",
-    "methodology.lede":
-      "Treating AI as an engine inside an engineering pipeline — not as an autocomplete — changes the outcome. Every change goes through exploration, versioned specs, and sub-agents with fresh context. Code ships audited, not improvised.",
+    // ───────────────────────── SKILLS ─────────────────────────
+    "skills.eyebrow": "Skills",
+    "skills.title": "Engineering with AI. No shortcuts.",
+    "skills.lede":
+      "I work with AI as the engine of an engineering pipeline, not as an autocomplete. The technical decisions stay mine; AI moves the flow. Current stack and growth direction, without selling you what I'm not yet.",
 
-    "methodology.pipeline.eyebrow": "Pipeline (SDD / OPSX)",
-    "methodology.pipeline.explore.title": "Explore",
-    "methodology.pipeline.explore.body":
-      "Investigate the problem and the existing code before writing anything.",
-    "methodology.pipeline.propose.title": "Propose",
-    "methodology.pipeline.propose.body":
-      "Propose the change in one page: what, why, scope.",
-    "methodology.pipeline.specs.title": "Specs",
-    "methodology.pipeline.specs.body":
-      "Write the formal specifications of expected behavior.",
-    "methodology.pipeline.design.title": "Design",
-    "methodology.pipeline.design.body":
-      "Design the technical solution and extension points.",
-    "methodology.pipeline.tasks.title": "Tasks",
-    "methodology.pipeline.tasks.body":
-      "Break the change into actionable, verifiable tasks.",
-    "methodology.pipeline.apply.title": "Apply",
-    "methodology.pipeline.apply.body":
-      "Implement following the tasks, without undocumented detours.",
-    "methodology.pipeline.verify.title": "Verify",
-    "methodology.pipeline.verify.body":
-      "Validate against specs, tests, and human review before merge.",
+    "skills.groups.backend.title": "Backend",
+    "skills.groups.frontend.title": "Frontend",
+    "skills.groups.ai.title": "Applied AI",
+    "skills.groups.practices.title": "Practices",
 
-    "methodology.layers.eyebrow": "Layers that power the pipeline",
-    "methodology.layers.subagents.tag": "PARALLELISM",
-    "methodology.layers.subagents.title": "Parallel sub-agents",
-    "methodology.layers.subagents.body":
-      "The orchestrator delegates exploration and implementation to sub-agents with fresh context. They return with a tight summary, never polluting the main context.",
-    "methodology.layers.opsx.tag": "SPECIFICATIONS",
-    "methodology.layers.opsx.title": "OpenSpec (OPSX)",
-    "methodology.layers.opsx.body":
-      "Specifications live versioned in the repo. They are the contract of what the system must do before any code is touched. Zero ambiguity when reverting.",
-    "methodology.layers.engram.tag": "MEMORY",
-    "methodology.layers.engram.title": "Engram",
-    "methodology.layers.engram.body":
-      "Persistent memory across sessions and compactions. Decisions, bugs, and conventions stay available in the next session without re-explaining context.",
-    "methodology.layers.skills.tag": "ON-DEMAND CONTEXT",
-    "methodology.layers.skills.title": "Skills + MCP",
-    "methodology.layers.skills.body":
-      "Modules loaded by detected context (language, framework, task). They replace the 2,400-line monolith of instructions that pollutes every session.",
-
-    "methodology.cta": "Read the full methodology",
+    "skills.pivot.eyebrow": "Where I'm heading",
+    "skills.pivot.title": "AI Engineer — training in progress",
+    "skills.pivot.body":
+      "My base is backend Java + Spring Boot in production. On top of that I'm focused on LLM application engineering: retrieval systems, automated quality evaluation, and multi-provider operation. The goal isn't to replace backend rigor; it's to extend it to systems with models in the critical path.",
+    "skills.pivot.point.rag":
+      "Production RAG: chunking, embeddings, reranking, pgvector.",
+    "skills.pivot.point.evals":
+      "Automated evaluation: eval harnesses, ground truth, measurable quality.",
+    "skills.pivot.point.multillm":
+      "Multi-provider: OpenAI, Anthropic, Azure — abstraction, cost, latency.",
+    "skills.pivot.point.observability":
+      "Observability and cost: traces, dashboards, per-query cost tracking.",
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Work",
