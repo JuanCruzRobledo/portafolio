@@ -1,0 +1,50 @@
+---
+title: "MetalLiniers — Landing page with interactive 3D"
+slug: "metalliniers"
+lang: "en"
+year: 2024
+role: "Frontend developer"
+summary: "Responsive bilingual (ES/EN) landing for a metallurgical company, featuring an interactive 3D model built in React Three Fiber."
+stack:
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "React Three Fiber"
+  - "Firebase"
+  - "Vercel"
+tags:
+  - "Frontend"
+  - "3D"
+links:
+  demo: "https://metal-liniers.vercel.app"
+cover: "/posters/metalliniers.jpg"
+videos:
+  - src: "/videos/metalliniers.mp4"
+    poster: "/posters/metalliniers.jpg"
+featured: true
+order: 4
+---
+
+## The problem
+
+A metallurgical company needed a landing page that communicated industrial solidity and modernity at the same time. A product photo alone did not convey the craftsmanship. They asked for something "that hooks from the first scroll" without falling into the typical B2B template.
+
+## Technical decisions
+
+**Real 3D, not parallax.** Instead of faking depth with parallax, I integrated an interactive 3D model with React Three Fiber. The user can rotate the piece freely and inspect it from every angle. The scene uses warm lighting with soft shadows so it feels industrial, not cartoonish.
+
+**Bilingual without heavy libraries.** I implemented the ES/EN toggle with a simple React context and a JSON dictionary. There was no need for i18next or react-intl on a five-section landing.
+
+**Mobile performance.** The 3D model is loaded lazily and drops to a lower LOD on mobile. Without that, the first paint was catastrophic on older phones.
+
+**Tailwind for speed.** I used Tailwind to iterate fast with the client. Every color or spacing change took seconds, not minutes.
+
+## Outcome
+
+The landing is deployed at `metal-liniers.vercel.app`. Lighthouse scores well on desktop despite the 3D and remains reasonable on mobile thanks to lazy loading. The client was happy with the differentiation against local competitors.
+
+## What I learned
+
+- **React Three Fiber** is wonderful but demands performance thinking from day one. An unoptimized model kills the frame rate without warning.
+- **The Suspense + lazy trick** to load the 3D scene after the first paint dramatically improved LCP.
+- For bilingual landings with limited copy, **a full i18n library is overkill** — context plus JSON is enough.

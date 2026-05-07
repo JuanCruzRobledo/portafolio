@@ -1,0 +1,60 @@
+---
+interface Props {
+  src: string;
+  poster?: string;
+  alt?: string;
+  label?: string;
+}
+
+const { src, poster, alt = "", label } = Astro.props;
+---
+
+<figure class="project-media">
+  {
+    label && (
+      <figcaption
+        class="caption mb-2 uppercase"
+        style="color: var(--fg-3); letter-spacing: var(--tracking-wide);"
+      >
+        {label}
+      </figcaption>
+    )
+  }
+  <div
+    class="rounded-xl overflow-hidden"
+    style="background: var(--glass-1); border: 1px solid var(--hairline-soft); box-shadow: var(--shadow-sm);"
+  >
+    <video
+      class="block w-full h-auto"
+      src={src}
+      poster={poster}
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      aria-label={alt || label || ""}
+      data-autoplay
+    ></video>
+  </div>
+</figure>
+
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach((video) => {
+    if (reduced) {
+      video.removeAttribute("loop");
+      return;
+    }
+    video.muted = true;
+    video.play().catch(() => {
+      // autoplay blocked — leave the poster as the static frame
+    });
+  });
+</script>
+
+<style>
+  .project-media {
+    margin: 0 0 2rem;
+  }
+</style>

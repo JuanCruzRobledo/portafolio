@@ -1,0 +1,56 @@
+---
+title: "Active IA — Sistema de corrección automática de TPs"
+slug: "active-ia"
+lang: "es"
+year: 2026
+role: "Diseño + backend + integración con agentes"
+summary: "Pipeline que descarga entregas de Moodle, las corrige con un agente LLM, sube los PDFs de devolución a Drive y publica las notas en Moodle. Reduce horas de corrección manual a minutos por entrega."
+stack:
+  - "FastAPI"
+  - "PostgreSQL"
+  - "Docker"
+  - "Claude (LLM provider)"
+  - "Browser automation"
+  - "Moodle API"
+  - "Google Drive API"
+tags:
+  - "AI agentic"
+  - "Tooling interno"
+links:
+  demo: "https://active-ia-correcion-automatica.vercel.app/"
+cover: "/posters/active-ia.jpg"
+videos:
+  - src: "/videos/active-ia.mp4"
+    poster: "/posters/active-ia.jpg"
+featured: true
+order: 3
+---
+
+## El problema
+
+Como tutor universitario, corregir TPs de Programación II y III implica leer entre 30 y 100 entregas por unidad, evaluar contra una rúbrica, dejar feedback útil, generar un PDF y subirlo a Moodle. Hacerlo bien lleva 5-10 minutos por entrega. Hacerlo en escala lleva todo el fin de semana.
+
+La pregunta concreta no era "que la IA corrija por mí" — eso es inaceptable pedagógicamente. Era: ¿puedo automatizar todo lo mecánico (descargar, parsear, generar PDF, subir, publicar nota) y dejar que la IA me proponga una corrección que yo reviso y ajusto antes de publicar?
+
+## Decisiones técnicas
+
+**Browser automation para Moodle.** Moodle no expone una API limpia para entregas. Implementé browser automation que descarga los ZIPs por comisión, los descomprime, identifica al alumno y prepara el material para el corrector.
+
+**Backend FastAPI con queue de correcciones.** Cada entrega entra a una cola; un worker la pasa por el agente LLM con la rúbrica del TP como contexto. La respuesta es estructurada (puntaje + feedback por criterio), no texto libre, para que el resultado sea procesable.
+
+**Proveedor LLM intercambiable.** El backend habla con un adapter que abstrae el proveedor (Claude CLI, API directa, OpenAI). En desarrollo uso Claude CLI local; en producción usaría API directa para latencia y costos predecibles.
+
+**Generación de PDF de devolución.** El feedback estructurado se renderiza a PDF con el formato institucional. El PDF se sube a una carpeta de Drive del alumno y el link se publica como devolución en Moodle.
+
+**Verificación humana obligatoria.** Toda corrección queda en estado `pendiente_revision` hasta que yo la apruebo desde una UI simple. Solo entonces se publica en Moodle. La IA propone, el docente decide.
+
+## Resultado
+
+El flujo completo de una unidad (descargar, correr correcciones, revisar, subir devoluciones, publicar notas) pasó de un fin de semana entero a una tarde. El tiempo que antes se iba en mecánica ahora se invierte en revisar la calidad de la corrección sugerida y ajustarla cuando hace falta.
+
+## Lo que aprendí
+
+- **Browser automation contra plataformas como Moodle** se rompe con cualquier rediseño. Vale la pena escribir tests E2E que detecten el quiebre antes que el usuario.
+- **Salida estructurada del LLM > texto libre.** Pedirle al modelo que devuelva JSON con un schema de criterios + puntaje + feedback hace que el resto del pipeline sea trivial.
+- **PowerShell + Windows + APIs REST con trailing slash** es una pesadilla de encoding y redirección. Hay que cerrar variables de entorno y comportamiento de `Invoke-RestMethod` con paciencia.
+- **Mantener al humano en el loop** no es solo ético — también atrapa ediciones del modelo que son técnicamente correctas pero pedagógicamente flojas.

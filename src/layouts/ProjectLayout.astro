@@ -1,0 +1,223 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Container from "../components/astro/Container.astro";
+import Eyebrow from "../components/astro/Eyebrow.astro";
+import Tag from "../components/astro/Tag.astro";
+import Button from "../components/astro/Button.astro";
+import ProjectMedia from "../components/astro/ProjectMedia.astro";
+import { useTranslations, localizedPath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  summary: string;
+  year: number;
+  role: string;
+  stack: string[];
+  tags: string[];
+  links?: {
+    repo?: string;
+    demo?: string;
+    case?: string;
+  };
+  videos?: Array<{
+    src: string;
+    poster?: string;
+    label?: string;
+  }>;
+}
+
+const { lang, title, summary, year, role, stack, tags, links, videos } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${title} — Juan Cruz Robledo`} description={summary}>
+  <Container as="article" size="md" class="py-16 md:py-20">
+    <a
+      href={localizedPath(lang, "projects")}
+      class="inline-flex items-center gap-1.5 text-sm text-fg-3 hover:text-fg transition-colors mb-10"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+      </svg>
+      {lang === "es" ? "Volver a trabajos" : "Back to work"}
+    </a>
+
+    <header class="mb-12">
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <Eyebrow as="span">{lang === "es" ? "Caso de estudio" : "Case study"}</Eyebrow>
+        <span
+          class="font-mono text-xs"
+          style="color: var(--brand-300);"
+        >
+          {year}
+        </span>
+        <span class="caption text-fg-3">·</span>
+        <span class="caption text-fg-3">{role}</span>
+        {tags.map((tag) => <Tag>{tag}</Tag>)}
+      </div>
+
+      <h1
+        class="text-4xl md:text-5xl font-semibold text-fg mb-5"
+        style="letter-spacing: var(--tracking-tight); line-height: 1.1;"
+      >
+        {title}
+      </h1>
+
+      <p class="text-lg md:text-xl text-fg-2 leading-relaxed max-w-2xl">
+        {summary}
+      </p>
+
+      {
+        (links?.repo || links?.demo || links?.case) && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {links?.demo && (
+              <Button href={links.demo} variant="primary" size="sm" external>
+                {lang === "es" ? "Ver demo" : "View demo"}
+              </Button>
+            )}
+            {links?.repo && (
+              <Button href={links.repo} variant="secondary" size="sm" external>
+                {lang === "es" ? "Repositorio" : "Repository"}
+              </Button>
+            )}
+            {links?.case && (
+              <Button href={links.case} variant="ghost" size="sm" external>
+                {lang === "es" ? "Caso completo" : "Full case"}
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div
+      class="mb-10 rounded-xl p-5 flex flex-wrap items-center gap-x-6 gap-y-2"
+      style="background: var(--glass-1); border: 1px solid var(--hairline-soft);"
+    >
+      <div>
+        <p class="caption text-fg-3 mb-1">
+          {lang === "es" ? "Stack" : "Stack"}
+        </p>
+        <div class="flex flex-wrap gap-1.5">
+          {stack.map((s) => <Tag>{s}</Tag>)}
+        </div>
+      </div>
+    </div>
+
+    {
+      videos && videos.length > 0 && (
+        <div class="mb-10 space-y-8">
+          {videos.map((v) => (
+            <ProjectMedia src={v.src} poster={v.poster} label={v.label} alt={title} />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="prose-portfolio">
+      <slot />
+    </div>
+  </Container>
+</BaseLayout>
+
+<style is:global>
+  .prose-portfolio {
+    color: var(--fg-2);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .prose-portfolio > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-portfolio h2 {
+    color: var(--fg-1);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-top: 2.5em;
+    margin-bottom: 0.75em;
+  }
+  .prose-portfolio h3 {
+    color: var(--fg-1);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+  }
+  .prose-portfolio p {
+    color: var(--fg-2);
+  }
+  .prose-portfolio a {
+    color: var(--brand-300);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(110, 151, 209, 0.4);
+    transition: text-decoration-color 200ms ease;
+  }
+  .prose-portfolio a:hover {
+    text-decoration-color: var(--brand-300);
+  }
+  .prose-portfolio strong {
+    color: var(--fg-1);
+    font-weight: 600;
+  }
+  .prose-portfolio ul,
+  .prose-portfolio ol {
+    padding-left: 1.25em;
+  }
+  .prose-portfolio li {
+    margin-top: 0.4em;
+  }
+  .prose-portfolio li::marker {
+    color: var(--brand-400);
+  }
+  .prose-portfolio code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--glass-1);
+    border: 1px solid var(--hairline-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: var(--fg-1);
+  }
+  .prose-portfolio pre {
+    background: var(--glass-1);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .prose-portfolio pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .prose-portfolio blockquote {
+    border-left: 2px solid var(--brand-400);
+    padding-left: 16px;
+    color: var(--fg-2);
+    font-style: italic;
+  }
+  .prose-portfolio hr {
+    border: none;
+    border-top: 1px solid var(--hairline-soft);
+    margin: 2.5em 0;
+  }
+</style>

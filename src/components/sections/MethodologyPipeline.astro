@@ -1,0 +1,143 @@
+---
+import Section from "../astro/Section.astro";
+import Eyebrow from "../astro/Eyebrow.astro";
+import GlassPanel from "../astro/GlassPanel.astro";
+import { useTranslations, localizedPath } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const stepKeys = [
+  "explore",
+  "propose",
+  "specs",
+  "design",
+  "tasks",
+  "apply",
+  "verify",
+] as const;
+
+const layerKeys = ["subagents", "opsx", "engram", "skills"] as const;
+
+// Pre-compute translations in the frontmatter so the template stays free of
+// generic TS expressions that confuse the JSX parser (e.g. `<typeof t>`).
+const steps = stepKeys.map((key, i) => ({
+  index: i + 1,
+  title: t(`methodology.pipeline.${key}.title` as keyof typeof t extends never
+    ? never
+    : Parameters<typeof t>[0]),
+  body: t(`methodology.pipeline.${key}.body` as Parameters<typeof t>[0]),
+}));
+
+const layers = layerKeys.map((key) => ({
+  tag: t(`methodology.layers.${key}.tag` as Parameters<typeof t>[0]),
+  title: t(`methodology.layers.${key}.title` as Parameters<typeof t>[0]),
+  body: t(`methodology.layers.${key}.body` as Parameters<typeof t>[0]),
+}));
+---
+
+<Section id="methodology" spacing="md">
+  <Eyebrow class="mb-4">{t("methodology.eyebrow")}</Eyebrow>
+
+  <h2
+    class="text-3xl md:text-4xl font-semibold text-fg max-w-3xl mb-5"
+    style="letter-spacing: var(--tracking-snug);"
+  >
+    {t("methodology.title")}
+  </h2>
+
+  <p class="text-base md:text-lg text-fg-2 max-w-3xl leading-relaxed mb-12">
+    {t("methodology.lede")}
+  </p>
+
+  {/* Pipeline rail */}
+  <div class="mb-16">
+    <div class="flex items-center gap-3 mb-6">
+      <Eyebrow as="span">{t("methodology.pipeline.eyebrow")}</Eyebrow>
+      <span
+        class="flex-1"
+        style="border-top: 1px solid var(--hairline-soft);"
+      ></span>
+    </div>
+
+    <ol
+      class="grid gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7"
+      role="list"
+    >
+      {
+        steps.map((step) => (
+          <li>
+            <div
+              class="rounded-xl p-4 h-full flex flex-col gap-2"
+              style="background: var(--glass-1); border: 1px solid var(--hairline-soft);"
+            >
+              <span
+                class="font-mono text-xs"
+                style="color: var(--brand-300);"
+              >
+                {String(step.index).padStart(2, "0")}
+              </span>
+              <p class="text-sm font-semibold text-fg">{step.title}</p>
+              <p class="text-xs text-fg-3 leading-snug">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  {/* Layers */}
+  <div>
+    <div class="flex items-center gap-3 mb-6">
+      <Eyebrow as="span">{t("methodology.layers.eyebrow")}</Eyebrow>
+      <span
+        class="flex-1"
+        style="border-top: 1px solid var(--hairline-soft);"
+      ></span>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {
+        layers.map((layer) => (
+          <GlassPanel padding="lg">
+            <p
+              class="font-mono text-xs mb-3"
+              style="color: var(--brand-300);"
+            >
+              {layer.tag}
+            </p>
+            <h3 class="text-lg font-semibold text-fg mb-2">{layer.title}</h3>
+            <p class="text-sm text-fg-2 leading-relaxed">{layer.body}</p>
+          </GlassPanel>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mt-12">
+    <a
+      href={localizedPath(lang, "methodology")}
+      class="inline-flex items-center gap-2 text-sm font-medium text-brand hover:opacity-80 transition-opacity"
+    >
+      {t("methodology.cta")}
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M13 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+</Section>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  tone?: "neutral" | "brand";
+  class?: string;
+}
+
+const { tone = "neutral", class: className = "" } = Astro.props;
+
+const toneStyle =
+  tone === "brand"
+    ? "background: var(--glass-tint); border: 1px solid var(--brand-glow); color: var(--fg-1);"
+    : "background: var(--glass-1); border: 1px solid var(--hairline); color: var(--fg-2);";
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
+    className,
+  ]}
+  style={toneStyle}
+>
+  <slot />
+</span>

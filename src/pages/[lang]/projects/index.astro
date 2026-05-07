@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Container from "../../../components/astro/Container.astro";
+import Eyebrow from "../../../components/astro/Eyebrow.astro";
+import ProjectCard from "../../../components/astro/ProjectCard.astro";
+import { useTranslations } from "../../../i18n/utils";
+import { locales, type Lang } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const all = await getCollection("projects", (entry) => entry.data.lang === lang);
+all.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout lang={lang} title={`${t("nav.projects")} — Juan Cruz Robledo`}>
+  <Container as="main" class="py-16 md:py-20">
+    <Eyebrow class="mb-4">{t("projects.eyebrow")}</Eyebrow>
+    <h1
+      class="text-4xl md:text-5xl font-semibold text-fg mb-5"
+      style="letter-spacing: var(--tracking-tight);"
+    >
+      {t("projects.pageTitle")}
+    </h1>
+    <p class="text-base md:text-lg text-fg-2 max-w-2xl leading-relaxed mb-12">
+      {t("projects.pageLede")}
+    </p>
+
+    {
+      all.length > 0 ? (
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {all.map((entry) => (
+            <ProjectCard
+              lang={lang}
+              slug={entry.data.slug}
+              title={entry.data.title}
+              year={entry.data.year}
+              role={entry.data.role}
+              summary={entry.data.summary}
+              stack={entry.data.stack}
+              cover={entry.data.cover}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="text-fg-3">{t("projects.empty")}</p>
+      )
+    }
+  </Container>
+</BaseLayout>

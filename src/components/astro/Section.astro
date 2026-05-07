@@ -1,0 +1,24 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+  id?: string;
+  size?: "sm" | "md" | "lg";
+  spacing?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { id, size = "lg", spacing = "lg", class: className = "" } = Astro.props;
+
+const spacingClass = {
+  sm: "py-12 md:py-16",
+  md: "py-16 md:py-24",
+  lg: "py-20 md:py-32",
+}[spacing];
+---
+
+<section id={id} class:list={[spacingClass, className]}>
+  <Container size={size}>
+    <slot />
+  </Container>
+</section>

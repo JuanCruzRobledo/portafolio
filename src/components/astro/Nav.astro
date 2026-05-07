@@ -1,0 +1,108 @@
+---
+import Container from "./Container.astro";
+import ThemeToggle from "../islands/ThemeToggle.tsx";
+import LangSwitcher from "../islands/LangSwitcher.tsx";
+import MobileNav from "../islands/MobileNav.tsx";
+import { useTranslations, localizedPath } from "../../i18n/utils";
+import { navItems, type Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const items = navItems.map((item) => ({
+  key: item.key,
+  href: localizedPath(lang, item.path),
+  label: t(`nav.${item.key}` as Parameters<typeof t>[0]),
+  active: currentPath === localizedPath(lang, item.path),
+}));
+---
+
+<header
+  class="sticky top-0 z-30 backdrop-blur-md"
+  style="background: color-mix(in srgb, var(--bg-canvas) 70%, transparent); border-bottom: 1px solid var(--hairline-soft);"
+>
+  <Container as="nav" class="flex items-center justify-between py-4">
+    {/* Wordmark */}
+    <a
+      href={localizedPath(lang)}
+      class="flex items-center gap-2 group"
+      aria-label="Juan Cruz Robledo"
+    >
+      <span
+        class="font-bold text-fg text-lg tracking-tight"
+        style="font-family: var(--font-sans);"
+      >
+        jcr
+      </span>
+      <span
+        class="inline-block w-1.5 h-1.5 rounded-full bg-brand transition-transform duration-200 group-hover:scale-125"
+      ></span>
+    </a>
+
+    {/* Desktop nav */}
+    <ul class="hidden md:flex items-center gap-1">
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="px-3 py-2 rounded-md text-sm text-fg-2 hover:text-fg transition-colors duration-160"
+              style={
+                item.active
+                  ? "color: var(--fg-1); background: var(--glass-1);"
+                  : ""
+              }
+              aria-current={item.active ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Right cluster */}
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-2">
+        <LangSwitcher
+          client:load
+          lang={lang}
+          labels={{
+            switch: t("lang.switch"),
+            es: t("lang.es"),
+            en: t("lang.en"),
+          }}
+        />
+        <ThemeToggle
+          client:load
+          labels={{
+            toggle: t("theme.toggle"),
+            dark: t("theme.dark"),
+            light: t("theme.light"),
+          }}
+        />
+      </div>
+      <MobileNav
+        client:load
+        lang={lang}
+        currentPath={currentPath}
+        items={items.map((i) => ({ href: i.href, label: i.label, active: i.active }))}
+        labels={{
+          open: t("menu.open"),
+          close: t("menu.close"),
+          themeToggle: t("theme.toggle"),
+          themeDark: t("theme.dark"),
+          themeLight: t("theme.light"),
+          langSwitch: t("lang.switch"),
+          langEs: t("lang.es"),
+          langEn: t("lang.en"),
+        }}
+      />
+    </div>
+  </Container>
+</header>

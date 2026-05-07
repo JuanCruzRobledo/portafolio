@@ -1,0 +1,87 @@
+---
+import Tag from "./Tag.astro";
+import { localizedPath } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  year: number;
+  role: string;
+  summary: string;
+  stack: string[];
+  cover?: string;
+}
+
+const { lang, slug, title, year, role, summary, stack, cover } = Astro.props;
+const href = localizedPath(lang, `projects/${slug}`);
+---
+
+<a
+  href={href}
+  class="group block rounded-xl p-6 transition-all duration-200 ease-out hover:-translate-y-0.5"
+  style="background: var(--glass-2); border: 1px solid var(--hairline); backdrop-filter: blur(var(--blur-md)) saturate(140%); -webkit-backdrop-filter: blur(var(--blur-md)) saturate(140%); box-shadow: var(--shadow-sm);"
+>
+  {
+    cover && (
+      <div
+        class="mb-5 h-44 w-full rounded-md overflow-hidden"
+        style="background: var(--glass-1); border: 1px solid var(--hairline-soft);"
+      >
+        <img
+          src={cover}
+          alt=""
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    )
+  }
+
+  <div class="flex items-center gap-2 mb-3">
+    <span
+      class="font-mono text-xs"
+      style="color: var(--brand-300);"
+    >
+      {year}
+    </span>
+    <span class="caption text-fg-3">·</span>
+    <span class="caption text-fg-3">{role}</span>
+  </div>
+
+  <h3
+    class="text-xl font-semibold text-fg mb-2 transition-colors duration-200 group-hover:text-fg"
+    style="letter-spacing: var(--tracking-snug);"
+  >
+    {title}
+  </h3>
+
+  <p class="text-sm text-fg-2 leading-relaxed mb-5 line-clamp-3">
+    {summary}
+  </p>
+
+  <ul class="flex flex-wrap gap-1.5">
+    {stack.slice(0, 5).map((s) => <li><Tag>{s}</Tag></li>)}
+    {stack.length > 5 && <li><Tag>+{stack.length - 5}</Tag></li>}
+  </ul>
+
+  <div
+    class="mt-5 flex items-center gap-1.5 text-xs font-medium text-fg-3 group-hover:text-brand transition-colors"
+  >
+    <span>{lang === "es" ? "Ver caso" : "View case"}</span>
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M13 5l7 7-7 7"></path>
+    </svg>
+  </div>
+</a>

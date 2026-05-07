@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import ProjectLayout from "../../../layouts/ProjectLayout.astro";
+import { locales, type Lang } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const all = await getCollection("projects");
+  return all.map((entry) => ({
+    params: { lang: entry.data.lang, slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: Awaited<ReturnType<typeof getCollection<"projects">>>[number] };
+const lang = Astro.params.lang as Lang;
+const { Content } = await render(entry);
+---
+
+<ProjectLayout
+  lang={lang}
+  title={entry.data.title}
+  summary={entry.data.summary}
+  year={entry.data.year}
+  role={entry.data.role}
+  stack={entry.data.stack}
+  tags={entry.data.tags}
+  links={entry.data.links}
+  videos={entry.data.videos}
+>
+  <Content />
+</ProjectLayout>

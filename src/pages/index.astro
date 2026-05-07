@@ -1,0 +1,45 @@
+---
+/**
+ * Root entry point.
+ * Static deploys can't read Accept-Language at request time, so:
+ *   1. Fallback HTML redirects everyone to /es/ (default locale).
+ *   2. Inline script reads the browser language and rewrites to /en/ if appropriate.
+ *
+ * The cookie set by LangSwitcher wins over the browser preference once present.
+ */
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <link rel="canonical" href="https://juancruzrobledo.dev/es/" />
+    <title>Juan Cruz Robledo</title>
+    <script is:inline>
+      (function () {
+        try {
+          var cookieMatch = document.cookie.match(/(?:^|;\s*)lang=(es|en)/);
+          var stored = cookieMatch ? cookieMatch[1] : null;
+          var preferred = (
+            navigator.language || navigator.userLanguage || "es"
+          )
+            .toLowerCase()
+            .slice(0, 2);
+          var lang = stored || (preferred === "en" ? "en" : "es");
+          window.location.replace("/" + lang + "/");
+        } catch (_) {
+          window.location.replace("/es/");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>
+        <a href="/es/">Continuar en español</a> ·
+        <a href="/en/">Continue in English</a>
+      </p>
+    </noscript>
+  </body>
+</html>

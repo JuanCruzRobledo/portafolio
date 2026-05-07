@@ -1,0 +1,96 @@
+---
+import Section from "../astro/Section.astro";
+import Eyebrow from "../astro/Eyebrow.astro";
+import Button from "../astro/Button.astro";
+import Tag from "../astro/Tag.astro";
+import { useTranslations, localizedPath } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const stack = [
+  "Java",
+  "Spring Boot",
+  "Hexagonal",
+  "TypeScript",
+  "React",
+  "Claude Code",
+  "OPSX / SDD",
+  "Engram",
+];
+---
+
+<Section id="hero" spacing="lg" class="relative overflow-hidden">
+  {/* Ambient glow accent — subtle, behind the content */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-40 right-[-15%] h-[500px] w-[500px] rounded-full"
+    style="background: radial-gradient(closest-side, rgba(74,120,189,0.18), transparent 70%); filter: blur(20px);"
+  >
+  </div>
+
+  <div class="relative max-w-3xl">
+    <Eyebrow class="mb-5">{t("hero.eyebrow")}</Eyebrow>
+
+    <h1
+      class="text-4xl md:text-6xl font-semibold text-fg leading-[1.05]"
+      style="letter-spacing: var(--tracking-tight);"
+    >
+      <span set:html={t("hero.headline")} />
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-fg-2 max-w-2xl leading-relaxed">
+      {t("hero.sub")}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <Button href={localizedPath(lang, "contact")} variant="primary">
+        {t("cta.contact")}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 5l7 7-7 7"></path>
+        </svg>
+      </Button>
+      <Button
+        href="/cv/JuanCruzRobledo-2026.pdf"
+        variant="secondary"
+        download
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        {t("cta.cv")}
+      </Button>
+    </div>
+
+    <ul class="mt-12 flex flex-wrap gap-2">
+      {stack.map((item) => <li><Tag>{item}</Tag></li>)}
+    </ul>
+  </div>
+</Section>

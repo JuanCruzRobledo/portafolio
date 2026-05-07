@@ -1,0 +1,56 @@
+---
+title: "Active IA — Automated assignment grading system"
+slug: "active-ia"
+lang: "en"
+year: 2026
+role: "Design + backend + agent integration"
+summary: "Pipeline that downloads submissions from Moodle, grades them with an LLM agent, uploads feedback PDFs to Drive, and publishes scores back to Moodle. Cuts manual grading from hours to minutes per submission."
+stack:
+  - "FastAPI"
+  - "PostgreSQL"
+  - "Docker"
+  - "Claude (LLM provider)"
+  - "Browser automation"
+  - "Moodle API"
+  - "Google Drive API"
+tags:
+  - "AI agentic"
+  - "Internal tooling"
+links:
+  demo: "https://active-ia-correcion-automatica.vercel.app/"
+cover: "/posters/active-ia.jpg"
+videos:
+  - src: "/videos/active-ia.mp4"
+    poster: "/posters/active-ia.jpg"
+featured: true
+order: 3
+---
+
+## The problem
+
+As a university tutor, grading Programming II and III assignments means reading 30 to 100 submissions per unit, evaluating against a rubric, leaving useful feedback, generating a PDF and uploading it to Moodle. Doing it well takes 5-10 minutes per submission. Doing it at scale takes the whole weekend.
+
+The real question was not "have the AI grade for me" — that is pedagogically unacceptable. It was: can I automate everything mechanical (download, parse, generate PDF, upload, publish score) and let the AI propose a grade that I review and adjust before publishing?
+
+## Technical decisions
+
+**Browser automation for Moodle.** Moodle does not expose a clean API for submissions. I built browser automation that downloads ZIPs per cohort, unpacks them, identifies the student, and stages the material for the grader.
+
+**FastAPI backend with a grading queue.** Each submission enters a queue; a worker passes it through the LLM agent with the assignment rubric as context. The response is structured (score + feedback per criterion), not free text, so the rest of the pipeline can process it.
+
+**Swappable LLM provider.** The backend talks to an adapter that abstracts the provider (Claude CLI, direct API, OpenAI). In development I use Claude CLI locally; in production I would use the direct API for predictable latency and cost.
+
+**Feedback PDF generation.** The structured feedback is rendered to PDF in the institutional format. The PDF is uploaded to the student's Drive folder, and the link is published as feedback on Moodle.
+
+**Mandatory human verification.** Every grade stays in `pending_review` status until I approve it from a small UI. Only then it is published to Moodle. The AI proposes, the instructor decides.
+
+## Outcome
+
+The full cycle of a unit (download, run grading, review, upload feedback, publish scores) went from a full weekend to a single afternoon. The time previously spent on mechanics is now invested in reviewing the quality of the suggested grade and adjusting where needed.
+
+## What I learned
+
+- **Browser automation against platforms like Moodle** breaks with any redesign. It is worth writing E2E tests that catch the breakage before users do.
+- **Structured LLM output beats free text.** Asking the model to return JSON with a schema of criteria + score + feedback makes the rest of the pipeline trivial.
+- **PowerShell + Windows + REST APIs with trailing slashes** is a nightmare of encoding and redirect behavior. Locking down environment variables and `Invoke-RestMethod` quirks takes patience.
+- **Keeping the human in the loop** is not just ethical — it also catches model edits that are technically correct but pedagogically weak.
