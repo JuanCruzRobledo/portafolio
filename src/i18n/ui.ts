@@ -56,13 +56,13 @@ export const ui: Record<Lang, Dict> = {
       "Soy Técnico Universitario en Programación por la UTN. Como tutor acompaño a estudiantes de Programación II (Java) y Programación III (React); en clase también dicto contenido propio sobre metodología SDD y uso profesional de IA. En paralelo construyo backends para producción con Java + Spring Boot y trabajo con un pipeline agéntico de sub-agentes, OpenSpec y memoria persistente. Cada práctica le pone presión a la otra.",
 
     "about.teach.eyebrow": "Enseño",
-    "about.teach.programming.title": "Tutor de Programación II y III",
+    "about.teach.programming.title": "Profesor y tutor en la UTN",
     "about.teach.programming.body":
-      "Acompaño a estudiantes de la TUPSIeD UTN (modalidad a distancia, San Nicolás) y dicto clases en la TUP UTN regional Mendoza. Sigo el plan de estudios: fundamentos, Java en Programación II, React en Programación III, hasta llegar a arquitectura y buenas prácticas.",
+      "Doy clases presenciales en la UTN Facultad Regional Mendoza y acompaño en línea a estudiantes de la TUPSIeD UTN San Nicolás. Sigo el plan de estudios: fundamentos, Java en Programación II, React en Programación III, hasta arquitectura y buenas prácticas.",
     "about.teach.programming.point1":
-      "TUPSIeD UTN San Nicolás · tutor virtual.",
+      "Profesor — UTN FRM Mendoza · clases presenciales.",
     "about.teach.programming.point2":
-      "TUP UTN Mendoza · clases presenciales.",
+      "Tutor — TUPSIeD UTN San Nicolás · modalidad virtual (Ago 2025 — actualidad).",
 
     "about.teach.methodology.title": "Metodología y IA en el aula",
     "about.teach.methodology.body":
@@ -88,6 +88,14 @@ export const ui: Record<Lang, Dict> = {
       "Herramientas: Claude Code, sub-agentes, OPSX, Engram, Skills, MCP, Stitch.",
     "about.build.agentic.point2":
       "Cada decisión queda documentada y auditable, no improvisada.",
+
+    "about.education.eyebrow": "Formación",
+    "about.education.tsu.title": "Tecnicatura Universitaria en Programación",
+    "about.education.tsu.body":
+      "Universidad Tecnológica Nacional (UTN). Carrera finalizada — título de Técnico Universitario en Programación.",
+    "about.education.bachiller.title": "Bachiller en Economía y Administración",
+    "about.education.bachiller.body":
+      "Instituto Augusto Salinas. Egresado en 2022.",
 
     "about.closing":
       "Si te interesa combinar ingeniería sólida con metodología agéntica sin perder rigor técnico, hablemos.",
@@ -204,13 +212,13 @@ export const ui: Record<Lang, Dict> = {
       "I hold the Programming Technician degree from UTN (Universidad Tecnológica Nacional, Argentina). As a tutor I support students through Programming II (Java) and Programming III (React); I also teach my own modules on SDD methodology and professional AI use. In parallel I ship production backends in Java + Spring Boot and run my own agentic pipeline with sub-agents, OpenSpec, and persistent memory. Each practice keeps the other honest.",
 
     "about.teach.eyebrow": "Teach",
-    "about.teach.programming.title": "Tutor for Programming II and III",
+    "about.teach.programming.title": "Lecturer and tutor at UTN",
     "about.teach.programming.body":
-      "I support students at TUPSIeD UTN (distance program, San Nicolás) and teach at TUP UTN Mendoza. I follow the official curriculum: fundamentals, Java in Programming II, React in Programming III, all the way to architecture and best practices.",
+      "I teach in person at UTN Facultad Regional Mendoza and support distance students at TUPSIeD UTN San Nicolás online. I follow the official curriculum: fundamentals, Java in Programming II, React in Programming III, all the way to architecture and best practices.",
     "about.teach.programming.point1":
-      "TUPSIeD UTN San Nicolás — virtual tutor.",
+      "Lecturer — UTN FRM Mendoza · in person.",
     "about.teach.programming.point2":
-      "TUP UTN Mendoza — on-site instructor.",
+      "Tutor — TUPSIeD UTN San Nicolás · online (Aug 2025 — present).",
 
     "about.teach.methodology.title": "Methodology and AI in the classroom",
     "about.teach.methodology.body":
@@ -236,6 +244,14 @@ export const ui: Record<Lang, Dict> = {
       "Tooling: Claude Code, sub-agents, OPSX, Engram, Skills, MCP, Stitch.",
     "about.build.agentic.point2":
       "Every decision stays documented and auditable, not improvised.",
+
+    "about.education.eyebrow": "Education",
+    "about.education.tsu.title": "Programming Technician (TSU)",
+    "about.education.tsu.body":
+      "Universidad Tecnológica Nacional (UTN). Degree completed — Programming Technician.",
+    "about.education.bachiller.title": "High-School Diploma — Economics and Administration",
+    "about.education.bachiller.body":
+      "Instituto Augusto Salinas. Graduated in 2022.",
 
     "about.closing":
       "If you are looking for engineering rigor combined with an agentic methodology, let's talk.",

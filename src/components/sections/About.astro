@@ -48,6 +48,17 @@ const buildCards: Card[] = [
     point2: t("about.build.agentic.point2"),
   },
 ];
+
+const educationCards = [
+  {
+    title: t("about.education.tsu.title"),
+    body: t("about.education.tsu.body"),
+  },
+  {
+    title: t("about.education.bachiller.title"),
+    body: t("about.education.bachiller.body"),
+  },
+];
 ---
 
 <Section id="about" spacing="md">
@@ -147,6 +158,28 @@ const buildCards: Card[] = [
           ))
         }
       </div>
+    </div>
+  </div>
+
+  {/* FORMACIÓN */}
+  <div class="mt-12">
+    <div class="flex items-center gap-3 mb-5">
+      <Eyebrow as="span">{t("about.education.eyebrow")}</Eyebrow>
+      <span
+        class="flex-1"
+        style="border-top: 1px solid var(--hairline-soft);"
+      ></span>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        educationCards.map((card) => (
+          <GlassPanel padding="lg">
+            <h3 class="text-lg font-semibold text-fg mb-2">{card.title}</h3>
+            <p class="text-fg-2 leading-relaxed text-sm">{card.body}</p>
+          </GlassPanel>
+        ))
+      }
     </div>
   </div>
 
