@@ -7,9 +7,9 @@ type Dict = Record<string, string>;
 export const ui: Record<Lang, Dict> = {
   es: {
     "site.title": "Juan Cruz Robledo",
-    "site.role": "Desarrollador backend. Metodología agéntica.",
+    "site.role": "Desarrollador. Soluciones a medida con backend, frontend, automatizaciones e IA.",
     "site.description":
-      "Backend Java + Spring Boot. Diseño y construyo flujos de desarrollo con sub-agentes, memoria persistente y especificaciones (SDD, OPSX).",
+      "Diseño y construyo soluciones a medida: aplicaciones web, sistemas de gestión, automatizaciones e integraciones con IA. Para empresas que necesitan ingeniería sólida y para personas que necesitan que su idea se vuelva un producto que funciona.",
 
     "nav.home": "Inicio",
     "nav.projects": "Trabajos",
@@ -42,7 +42,7 @@ export const ui: Record<Lang, Dict> = {
     "hero.headline":
       'Desarrollador backend.<br/><span style="color: var(--fg-3);">La IA es mi metodología,</span><br/>no mi atajo.',
     "hero.sub":
-      "Construyo APIs en Java y Spring Boot. Trabajo con un pipeline de sub-agentes, especificaciones y memoria persistente. La IA acelera el flujo; las decisiones técnicas siguen siendo mías.",
+      "Diseño y construyo soluciones a medida: aplicaciones web, sistemas de gestión, automatizaciones e integraciones con IA. Trabajo con empresas que necesitan ingeniería sólida y con personas que necesitan que su idea se vuelva un producto que funciona.",
     "hero.credentials.label": "Roles y formación",
     "hero.credentials.profesor": "Profesor — UTN FRM",
     "hero.credentials.tutor": "Tutor — TUPSIeD UTN San Nicolás",
@@ -164,9 +164,9 @@ export const ui: Record<Lang, Dict> = {
   },
   en: {
     "site.title": "Juan Cruz Robledo",
-    "site.role": "Backend engineer. Agentic by methodology.",
+    "site.role": "Developer. Custom solutions across backend, frontend, automation, and AI.",
     "site.description":
-      "Backend Java + Spring Boot. I design and ship development workflows powered by sub-agents, persistent memory, and specs (SDD, OPSX).",
+      "I design and build custom solutions: web apps, management systems, automations, and AI integrations. For companies that need solid engineering and for people who need their idea to become a product that works.",
 
     "nav.home": "Home",
     "nav.projects": "Work",
@@ -199,7 +199,7 @@ export const ui: Record<Lang, Dict> = {
     "hero.headline":
       'Backend engineer.<br/><span style="color: var(--fg-3);">Agentic by methodology,</span><br/>not by shortcut.',
     "hero.sub":
-      "I build production APIs in Java and Spring Boot. My workflow runs on sub-agents, written specs, and persistent memory. AI moves the pipeline; the engineering decisions stay mine.",
+      "I design and build custom solutions: web apps, management systems, automations, and AI integrations. I work with companies that need solid engineering and with people who need their idea to become a product that works.",
     "hero.credentials.label": "Roles and education",
     "hero.credentials.profesor": "Lecturer — UTN FRM",
     "hero.credentials.tutor": "Tutor — TUPSIeD UTN San Nicolás",
