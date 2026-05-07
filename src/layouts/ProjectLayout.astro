@@ -10,6 +10,7 @@ import type { Lang } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
+  slug: string;
   title: string;
   summary: string;
   year: number;
@@ -28,7 +29,7 @@ interface Props {
   }>;
 }
 
-const { lang, title, summary, year, role, stack, tags, links, videos } = Astro.props;
+const { lang, slug, title, summary, year, role, stack, tags, links, videos } = Astro.props;
 const t = useTranslations(lang);
 ---
 
@@ -71,6 +72,7 @@ const t = useTranslations(lang);
       <h1
         class="text-4xl md:text-5xl font-semibold text-fg mb-5"
         style="letter-spacing: var(--tracking-tight); line-height: 1.1;"
+        transition:name={`project-title-${slug}`}
       >
         {title}
       </h1>
