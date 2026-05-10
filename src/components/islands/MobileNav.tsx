@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Lang = "es" | "en";
 
@@ -37,7 +38,12 @@ function swapLocale(pathname: string, target: Lang): string {
 
 export default function MobileNav({ lang, currentPath, items, labels }: Props) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -102,7 +108,7 @@ export default function MobileNav({ lang, currentPath, items, labels }: Props) {
         </svg>
       </button>
 
-      {open && (
+      {open && mounted && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -262,7 +268,8 @@ export default function MobileNav({ lang, currentPath, items, labels }: Props) {
               to   { opacity: 1; transform: translateY(0) scale(1); }
             }
           `}</style>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
