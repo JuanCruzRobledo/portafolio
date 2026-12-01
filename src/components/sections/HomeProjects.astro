@@ -20,6 +20,12 @@ const linkLabels = lang === "es"
   ? { demo: "Demo ↗", repo: "Repositorio ↗", guide: "Guía ↗", site: "Sitio ↗", case: "Más ↗" }
   : { demo: "Demo ↗", repo: "Repository ↗", guide: "Guide ↗", site: "Website ↗", case: "More ↗" };
 const linkOrder = ["repo", "demo", "guide", "site", "case"] as const;
+// Same order as record.versions.
+const versionImages = [
+  { src: "/portfolio/antes.jpg", height: 715 },
+  { src: "/portfolio/despues.jpg", height: 900 },
+  { src: "/portfolio/publicada.jpg", height: 900 },
+];
 ---
 
 <section class="section" id="proyectos">
@@ -32,7 +38,9 @@ const linkOrder = ["repo", "demo", "guide", "site", "case"] as const;
     const videos = data.videos ?? [];
     return (
       <article class="row work">
-        <h3 transition:name={`project-title-${data.slug}`}>{data.title.split(" — ")[0]}</h3>
+        <h3 transition:name={`project-title-${data.slug}`}>
+          <a href={localizedPath(lang, `projects/${data.slug}`)}>{data.title.split(" — ")[0]}</a>
+        </h3>
         <div class="body">
           <p>{data.summary}</p>
           <p class="mono"><b>{c.role}</b> {data.role} · {data.year}</p>
@@ -70,25 +78,25 @@ const linkOrder = ["repo", "demo", "guide", "site", "case"] as const;
       <p class="mono stack">Astro · Three.js · Tailwind CSS</p>
     </div>
     <div class="actions">
-      <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/3" target="_blank" rel="noopener">{record.changes}</a>
+      <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/4" target="_blank" rel="noopener">{record.changes}</a>
       <a class="link" href="https://github.com/JuanCruzRobledo/portafolio" target="_blank" rel="noopener">{record.repo}</a>
     </div>
     <details class="work-more proof-case" data-fold>
       <summary>{record.how}</summary>
       <div>
-        <div class="compare media">
-          <figure>
-            <figcaption class="mono">{record.before}</figcaption>
-            <img src="/portfolio/antes.jpg" alt={record.beforeAlt} width="1440" height="715" loading="lazy" />
-          </figure>
-          <figure>
-            <figcaption class="mono">{record.after}</figcaption>
-            <img src="/portfolio/despues.jpg" alt={record.afterAlt} width="1440" height="900" loading="lazy" />
-          </figure>
+        <ol class="steps">
+          {record.steps.map((step) => <li><h4>{step.name}</h4><p>{step.text}</p></li>)}
+        </ol>
+        <div class="evolution media">
+          <h4>{record.evolution}</h4>
+          {versionImages.map((image, i) => (
+            <figure>
+              <figcaption class="mono">{record.versions[i].caption}</figcaption>
+              <img src={image.src} alt={record.versions[i].alt} width="1440" height={image.height} loading="lazy" />
+            </figure>
+          ))}
         </div>
-        <dl class="record">
-          {record.rows.map((row) => <div><dt>{row.term}</dt><dd>{row.text}</dd></div>)}
-        </dl>
+        <p class="next mono"><b>{record.nextTerm}</b> {record.next}</p>
       </div>
     </details>
   </article>

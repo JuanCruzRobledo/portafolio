@@ -154,6 +154,14 @@ const personSchema = {
         document.addEventListener("astro:after-swap", applyTheme);
       })();
     </script>
+
+    {/* Videos brought in by a view transition keep a rejected source until
+        they load again, so their play button stays disabled. */}
+    <script>
+      document.addEventListener("astro:after-swap", () => {
+        document.querySelectorAll("video").forEach((video) => video.load());
+      });
+    </script>
   </head>
   <body class="min-h-screen">
     <div class="min-h-screen flex flex-col">

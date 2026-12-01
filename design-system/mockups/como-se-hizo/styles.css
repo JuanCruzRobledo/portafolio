@@ -1,0 +1,24 @@
+/* Only what is new; the rest comes from the published src/styles/site.css. */
+/* The published tokens point at /fonts/; the preview is served from the repository root. */
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url("../../../public/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Doto"; font-weight: 100 900; src: url("../../../public/fonts/doto-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("../../../public/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; src: url("../../../public/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; }
+
+.steps { display: grid; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); align-content: start; padding: var(--space-4) 0; border-top: 1px solid var(--ink); }
+.steps li::before { content: counter(step, decimal-leading-zero); grid-row: span 2; font: 900 var(--type-xl)/1 var(--font-dot); color: var(--accent); }
+.steps p { font-size: var(--type-sm); }
+
+.evolution h4 { padding-top: var(--space-4); border-top: var(--border-strong); }
+.evolution img { display: block; }
+.home .next { max-width: none; padding-top: var(--space-3); border-top: var(--border); color: var(--ink-muted); }
+
+@media (min-width: 62rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); column-gap: var(--space-5); }
+  .steps li { grid-template-columns: 1fr; gap: var(--space-2); }
+  .steps li::before { grid-row: auto; }
+  .proof-case .evolution { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .evolution > h4 { grid-column: 1 / -1; }
+}

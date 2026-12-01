@@ -218,6 +218,7 @@ html { scroll-padding-top: var(--header-h); }
 .row > * { min-width: 0; }
 .row h3 { font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem); }
 .row h4 { margin: 0; font-size: var(--type-lg); line-height: 1.2; }
+.work h3 a { text-decoration: none; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
 .body { display: grid; gap: var(--space-2); align-content: start; }
 .stack { color: var(--ink-muted); }
 .after-rows { margin-top: var(--space-4); }
@@ -230,10 +231,14 @@ html { scroll-padding-top: var(--header-h); }
 .media video, .media img { width: 100%; height: auto; border: var(--border); }
 .media figure { margin: 0; }
 .media figcaption { margin-bottom: var(--space-2); }
-.record { margin: 0; }
-.record div { padding: var(--space-3) 0; border-top: var(--border); }
-.record dt { font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; color: var(--ink-muted); }
-.record dd { margin: var(--space-1) 0 0; max-width: var(--measure); }
+/* How this portfolio was made: four numbered steps, then the design versions. */
+.steps { display: grid; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); align-content: start; padding: var(--space-4) 0; border-top: 1px solid var(--ink); }
+.steps li::before { content: counter(step, decimal-leading-zero); grid-row: span 2; font: 900 var(--type-xl)/1 var(--font-dot); color: var(--accent); }
+.steps p { font-size: var(--type-sm); }
+.evolution h4 { padding-top: var(--space-4); border-top: var(--border-strong); }
+.evolution img { display: block; }
+.home .next { max-width: none; padding-top: var(--space-3); border-top: var(--border); color: var(--ink-muted); }
 
 .pivot { margin-top: var(--space-7); padding-left: var(--space-4); border-left: 3px solid var(--accent); display: grid; gap: var(--space-3); }
 .pivot h3 { font-size: var(--type-lg); }
@@ -267,8 +272,11 @@ html { scroll-padding-top: var(--header-h); }
   .work-more > div { grid-template-columns: 7fr 5fr; }
   .work-more > div > .wide { grid-column: 1 / -1; }
   .proof-case > div { grid-template-columns: 1fr; }
-  .compare { grid-template-columns: 1fr 1fr; }
-  .proof-case .record { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .steps { grid-template-columns: repeat(4, 1fr); column-gap: var(--space-5); }
+  .steps li { grid-template-columns: 1fr; gap: var(--space-2); }
+  .steps li::before { grid-row: auto; }
+  .proof-case .evolution { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .evolution > h4 { grid-column: 1 / -1; }
   .fold[open] > summary { display: none; }
   .pivot { max-width: 56rem; }
 }
@@ -282,5 +290,6 @@ html { scroll-padding-top: var(--header-h); }
 }
 @media (hover: hover) and (pointer: fine) {
   .nav a:hover { background: var(--ink); color: var(--paper); }
+  .work h3 a:hover { text-decoration-line: underline; text-decoration-color: var(--accent); }
   .btn:not(.btn-primary):hover { background: var(--ink); color: var(--paper); }
 }

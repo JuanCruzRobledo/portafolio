@@ -1,6 +1,7 @@
 # Generated previews and bundles; rebuild with the scripts in this folder.
 previews/
 mockups/*/previews/
+mockups/*/verify/
 mockups/*/scene.js
 *autonom*.html
 
