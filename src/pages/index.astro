@@ -14,8 +14,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="refresh" content="0; url=/es/" />
-    <link rel="canonical" href="https://juancruzrobledo.dev/es/" />
+    <link rel="canonical" href={new URL("/es/", Astro.site).toString()} />
     <title>Juan Cruz Robledo</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Juan Cruz Robledo" />
+    <meta property="og:url" content={new URL("/es/", Astro.site).toString()} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (function () {
         try {

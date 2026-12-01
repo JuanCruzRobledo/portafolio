@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://juancruzrobledo.dev",
+  site: "https://juancruzrobledo.com.ar",
   output: "static",
   adapter: vercel({
     webAnalytics: { enabled: false },

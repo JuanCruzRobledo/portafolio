@@ -123,7 +123,7 @@ vercel --prod       # promote to production
 
 ## Open decisions (deferred from the plan)
 
-- Custom domain (juancruzrobledo.dev / .com / .ar)
+- Production domain: `juancruzrobledo.com.ar` (decided; DNS on Vercel)
 - Whether to ship a translated CV (currently single PDF, served for both
   locales)
 - Wordmark / logo (placeholder is the lowercase `jcr` + brand-blue dot)

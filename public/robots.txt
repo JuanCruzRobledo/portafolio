@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://juancruzrobledo.dev/sitemap-index.xml
+Sitemap: https://juancruzrobledo.com.ar/sitemap-index.xml
