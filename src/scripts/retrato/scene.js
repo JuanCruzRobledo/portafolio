@@ -1,5 +1,5 @@
-// One cloud of square points that is either the portrait or the three layers.
-// Loaded on demand. Frames are drawn only while something is moving.
+// One cloud of square points that is the portrait (position 0) or the three method
+// layers (positions 1 to 3). Loaded on demand; the scroll position drives it.
 import {
   WebGLRenderer, Scene, OrthographicCamera, Group, Points, BufferGeometry, BufferAttribute, ShaderMaterial,
   Mesh, BoxGeometry, MeshBasicMaterial, EdgesGeometry, LineSegments, LineBasicMaterial, Vector2, Vector3, Color, Raycaster,
@@ -9,22 +9,14 @@ import PORTRAIT from "./portrait-data.js";
 const SLAB = { w: 8, h: 0.26, d: 5 };
 const HEIGHT = 10; // world height of the portrait
 const STAGGER = 0.35;
+// World size the three layers need once turned.
+const LAYERS = { w: 11.4, h: 9.2, y: 0.25 };
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wide = window.matchMedia("(min-width: 62rem)");
-
-let hero, stage, sceneBox, callouts, status, resetButton, labelsText;
-let world = null;
-let enabled = false;
-
-const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-// Deterministic noise, so every visit draws the same shapes.
 const noise = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
-/* ---------- Shapes ---------- */
+/* ---------- Shapes (same drawing as the published site) ---------- */
 
 function portraitPoints() {
   const { cols, rows, cells } = PORTRAIT;
@@ -36,27 +28,21 @@ function portraitPoints() {
     const x = ((i % cols) + 0.5) * cell - width / 2;
     const y = HEIGHT / 2 - (((i / cols) | 0) + 0.5) * cell;
     const light = (value - 1) / 254;
-    // A soft relief (head bulge plus lightness) gives parallax when it turns.
     const head = Math.exp(-((x / 2.1) ** 2 + ((y - 0.7) / 2.5) ** 2));
-    const z = 1.9 * head + (light - 0.5) * 0.3;
-    points.push({ x, y, z, light });
+    points.push({ x, y, z: 1.9 * head + (light - 0.5) * 0.3, light });
   });
   return { points, width, cell };
 }
 
-function portraitTarget(portrait, dark) {
-  return portrait.points.map(({ x, y, z, light }) => {
-    const side = dark ? 0.05 + Math.pow(light, 1.2) * 0.85 : 0.05 + Math.pow(1 - light, 1.35) * 0.87;
-    return [x, y, z, side * portrait.cell, 0, 1];
-  });
-}
+const portraitTarget = (portrait, dark) => portrait.points.map(({ x, y, z, light }) => {
+  const side = dark ? 0.05 + Math.pow(light, 1.2) * 0.85 : 0.05 + Math.pow(1 - light, 1.35) * 0.87;
+  return [x, y, z, side * portrait.cell, 0, 1];
+});
 
-function layerHeights(layer) {
-  return [0, 1, 2].map((i) => (i - 1) * 1.15 + (i > layer ? 2 : 0));
-}
+const layerHeights = (layer) => [0, 1, 2].map((i) => (i - 1) * 1.15 + (i > layer ? 2 : 0));
+const layerOffset = (layer) => { const ys = layerHeights(layer); return (Math.min(...ys) + Math.max(...ys)) / 2 + 0.2; };
 
 function partBoxes(layer, count) {
-  if (!count) return [];
   const span = SLAB.w - 1.8, isTrack = layer === 2;
   return Array.from({ length: count }, (_, i) => {
     const x = count === 1 ? 0 : -span / 2 + (span * i) / (count - 1);
@@ -66,7 +52,6 @@ function partBoxes(layer, count) {
   });
 }
 
-// A point on one of the twelve edges of a box, t in [0, 1).
 function onEdge(box, t) {
   const { w, h, d } = box;
   const lengths = [w, w, w, w, h, h, h, h, d, d, d, d];
@@ -78,34 +63,30 @@ function onEdge(box, t) {
   return [s * w, u * h, a * d];
 }
 
-// Assigns every point of the cloud to the layer drawing for this state.
-function layerTarget(total, state, offset) {
-  const ys = layerHeights(state.layer);
-  const boxes = partBoxes(state.layer, state.count);
+function layerTarget(total, layer, count, part) {
+  const ys = layerHeights(layer), offset = layerOffset(layer);
+  const boxes = partBoxes(layer, count);
   const out = [];
   const push = (x, y, z, size, accent, alpha) => out.push([x, y - offset, z, size, accent, alpha]);
-
-  const perPart = Math.floor((total * 0.3) / Math.max(1, boxes.length));
+  const perPart = Math.floor((total * 0.3) / boxes.length);
   boxes.forEach((box, p) => {
-    const chosen = p === state.part;
+    const chosen = p === part;
     for (let i = 0; i < perPart; i++) {
       let local;
       if (i < perPart * 0.45) local = onEdge(box, (i + 0.5) / (perPart * 0.45));
       else {
-        // The top face fills with a regular dot grid; denser when selected.
         const j = i - Math.ceil(perPart * 0.45), n = perPart - Math.ceil(perPart * 0.45), side = Math.ceil(Math.sqrt(n));
         local = [((j % side) / (side - 1) - 0.5) * box.w, box.h / 2, ((((j / side) | 0) / (side - 1)) - 0.5) * box.d];
       }
-      push(box.x + local[0], ys[state.layer] + box.y + local[1], box.z + local[2], chosen ? 0.085 : 0.05, chosen ? 1 : 0, 1);
+      push(box.x + local[0], ys[layer] + box.y + local[1], box.z + local[2], chosen ? 0.085 : 0.05, chosen ? 1 : 0, 1);
     }
   });
-
   const rest = total - out.length;
-  const weights = ys.map((_, i) => (i === state.layer ? 2.6 : i > state.layer ? 0.7 : 1.2));
+  const weights = ys.map((_, i) => (i === layer ? 2.6 : i > layer ? 0.7 : 1.2));
   const sum = weights.reduce((a, b) => a + b, 0);
-  ys.forEach((y, layer) => {
-    const n = layer === 2 ? total - out.length : Math.floor((rest * weights[layer]) / sum);
-    const selected = layer === state.layer, above = layer > state.layer;
+  ys.forEach((y, l) => {
+    const n = l === 2 ? total - out.length : Math.floor((rest * weights[l]) / sum);
+    const selected = l === layer, above = l > layer;
     const edges = Math.floor(n * (above ? 0.8 : 0.45));
     for (let i = 0; i < n; i++) {
       let x, py, z;
@@ -134,12 +115,10 @@ const vertex = `
     t = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
     vec3 p = mix(position, toPosition, t);
     vec3 s = mix(style, toStyle, t);
-    // Mid-flight the points scatter a little, like loose dust.
     p.z += sin(t * 3.14159) * (delay - 0.17) * 6.0;
     vec4 clip = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
     vec2 away = (clip.xy - pointer) * vec2(aspect, 1.0);
-    float distance = length(away);
-    float push = smoothstep(0.22, 0.0, distance) * repel;
+    float push = smoothstep(0.22, 0.0, length(away)) * repel;
     clip.xy += normalize(away + 0.0001) / vec2(aspect, 1.0) * push * 0.07;
     gl_Position = clip;
     gl_PointSize = max(1.0, s.x * scale) * (1.0 + push * 0.8);
@@ -152,12 +131,26 @@ const fragment = `
     #include <colorspace_fragment>
   }`;
 
-function build() {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+/**
+ * @param {{ stage: HTMLElement, holder: HTMLElement, callouts: HTMLElement, areas: () => { portrait: DOMRect, layers: DOMRect },
+ *   names: string[], onPortrait(): void, onLayer(n: number): void, onPart(layer: number, part: number): void, onLost(): void }} options
+ * @returns scene controls, or null without WebGL
+ */
+export function mountScene(options) {
+  const { stage, holder, callouts } = options;
+  let renderer;
+  try {
+    renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  } catch (error) {
+    console.warn("3D unavailable:", error);
+    return null;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.domElement.setAttribute("aria-hidden", "true");
+  holder.append(renderer.domElement);
+
   const scene = new Scene();
-  const camera = new OrthographicCamera(-1, 1, 1, -1, -50, 50);
+  const camera = new OrthographicCamera(-1, 1, 1, -1, -80, 80);
   camera.position.z = 20;
   const root = new Group();
   scene.add(root);
@@ -165,13 +158,13 @@ function build() {
   const portrait = portraitPoints();
   const total = portrait.points.length;
   const geometry = new BufferGeometry();
-  const attribute = (name) => geometry.setAttribute(name, new BufferAttribute(new Float32Array(total * 3), 3));
-  ["position", "toPosition", "style", "toStyle"].forEach(attribute);
+  const names = ["position", "toPosition", "style", "toStyle"];
+  names.forEach((name) => geometry.setAttribute(name, new BufferAttribute(new Float32Array(total * 3), 3)));
   geometry.setAttribute("delay", new BufferAttribute(Float32Array.from({ length: total }, (_, i) => noise(i, 1) * STAGGER), 1));
   const material = new ShaderMaterial({
     vertexShader: vertex, fragmentShader: fragment, transparent: true, depthTest: false,
     uniforms: {
-      progress: { value: 1 }, scale: { value: 1 }, pointer: { value: new Vector2(9, 9) }, repel: { value: 0 }, aspect: { value: 1 },
+      progress: { value: 0 }, scale: { value: 1 }, pointer: { value: new Vector2(9, 9) }, repel: { value: 0 }, aspect: { value: 1 },
       ink: { value: new Color() }, accent: { value: new Color() },
     },
   });
@@ -179,13 +172,12 @@ function build() {
   cloud.frustumCulled = false;
   root.add(cloud);
 
-  // The wire box that frames the portrait.
   const frame = new LineSegments(new EdgesGeometry(new BoxGeometry(portrait.width * 1.12, HEIGHT * 0.74, 3.6)),
     new LineBasicMaterial({ transparent: true, opacity: 0.35 }));
   frame.position.set(0, -0.35, 0.4);
   root.add(frame);
 
-  // Invisible volumes used for clicks and for placing labels.
+  // Invisible volumes for clicks and for placing labels.
   const hidden = new MeshBasicMaterial({ visible: false });
   const slabs = [0, 1, 2].map((layer) => {
     const mesh = new Mesh(new BoxGeometry(SLAB.w, SLAB.h, SLAB.d), hidden);
@@ -196,312 +188,212 @@ function build() {
   const pieces = new Group();
   root.add(pieces);
 
-  return {
-    renderer, scene, camera, root, portrait, total, geometry, material, frame, slabs, pieces,
-    state: null, k: 0, kFrom: 0, kTo: 0, start: 0, frameId: 0, labels: [],
-    mouse: { x: 0, y: 0, tx: 0, ty: 0, ndc: new Vector2(9, 9), inside: 0 }, yaw: 0,
-  };
-}
+  let config = { counts: [4, 4, 4], parts: [-1, -1, -1] };
+  let keys = [], segment = -1, labelled = -1, labels = [];
+  let position = 0, frameId = 0, yaw = 0, disposed = false;
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, ndc: new Vector2(9, 9), inside: 0 };
 
-function currentPoints() {
-  const { geometry, material, total } = world;
-  const a = geometry.attributes, t = material.uniforms.progress.value;
-  for (let i = 0; i < total; i++) {
-    const local = ease(clamp((t - a.delay.array[i]) / (1 - STAGGER), 0, 1));
-    for (let k = 0; k < 3; k++) {
-      const j = i * 3 + k;
-      a.position.array[j] = mix(a.position.array[j], a.toPosition.array[j], local);
-      a.style.array[j] = mix(a.style.array[j], a.toStyle.array[j], local);
-    }
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+
+  // Every drawing is sorted by height, so each point keeps one path through all of them.
+  function build() {
+    const portraitShape = portraitTarget(portrait, isDark());
+    const order = Array.from({ length: total }, (_, i) => i).sort((a, b) => portraitShape[a][1] - portraitShape[b][1]);
+    const layers = [0, 1, 2].map((layer) => {
+      const sorted = layerTarget(total, layer, config.counts[layer], config.parts[layer]).sort((a, b) => a[1] - b[1]);
+      const out = new Array(total);
+      order.forEach((point, rank) => { out[point] = sorted[rank]; });
+      return out;
+    });
+    keys = [portraitShape, ...layers].map((shape) => {
+      const place = new Float32Array(total * 3), look = new Float32Array(total * 3);
+      shape.forEach((p, i) => { place.set([p[0], p[1], p[2]], i * 3); look.set([p[3], p[4], p[5]], i * 3); });
+      return { place, look };
+    });
+    segment = -1;
+    labelled = -1;
   }
-}
 
-// Pairs points by height so the shape flows from top to bottom without crossing.
-function setTarget(target, animate) {
-  const { geometry, material, total } = world;
-  const a = geometry.attributes;
-  if (animate) currentPoints();
-  const order = Array.from({ length: total }, (_, i) => i).sort((i, j) => a.position.array[i * 3 + 1] - a.position.array[j * 3 + 1]);
-  const sorted = target.slice().sort((p, q) => p[1] - q[1]);
-  // Before the first drawing there are no positions yet, so keep the given order.
-  const first = !animate;
-  for (let n = 0; n < total; n++) {
-    const i = first ? n : order[n];
-    const p = first ? target[n] : sorted[n];
-    a.toPosition.array.set([p[0], p[1], p[2]], i * 3);
-    a.toStyle.array.set([p[3], p[4], p[5]], i * 3);
-    if (first) { a.position.array.set([p[0], p[1], p[2]], i * 3); a.style.array.set([p[3], p[4], p[5]], i * 3); }
+  function upload(next) {
+    segment = next;
+    const a = geometry.attributes, from = keys[next], to = keys[next + 1];
+    a.position.array.set(from.place); a.style.array.set(from.look);
+    a.toPosition.array.set(to.place); a.toStyle.array.set(to.look);
+    names.forEach((name) => { a[name].needsUpdate = true; });
   }
-  ["position", "toPosition", "style", "toStyle"].forEach((name) => { a[name].needsUpdate = true; });
-  material.uniforms.progress.value = animate ? 0 : 1;
-}
 
-const isDark = () => document.documentElement.dataset.theme === "dark";
-const layerOffset = (layer) => { const ys = layerHeights(layer); return (Math.min(...ys) + Math.max(...ys)) / 2 + 0.2; };
+  function label(text, className, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.tabIndex = -1; // The same actions exist as buttons in the page.
+    button.className = "callout " + className;
+    button.textContent = text;
+    button.addEventListener("click", onClick);
+    return button;
+  }
 
-function targetFor(state) {
-  return state.layer === null ? portraitTarget(world.portrait, isDark()) : layerTarget(world.total, state, layerOffset(state.layer));
-}
+  function place(layer) {
+    labelled = layer;
+    callouts.replaceChildren();
+    labels = [];
+    pieces.children.slice().forEach((mesh) => { mesh.geometry.dispose(); pieces.remove(mesh); });
+    if (layer < 0) return;
+    const ys = layerHeights(layer), offset = layerOffset(layer);
+    slabs.forEach((mesh, i) => {
+      mesh.position.y = ys[i] - offset;
+      const el = label(options.names[i], i === layer ? "on" : "", () => options.onLayer(i));
+      callouts.append(el);
+      labels.push({ el, node: mesh, at: new Vector3(SLAB.w / 2, 0, -SLAB.d / 2) });
+    });
+    partBoxes(layer, config.counts[layer]).forEach((box, i) => {
+      const mesh = new Mesh(new BoxGeometry(box.w, box.h, box.d), hidden);
+      mesh.position.set(box.x, ys[layer] - offset + box.y, box.z);
+      mesh.userData = { part: i };
+      pieces.add(mesh);
+      const el = label(String(i + 1), "num" + (i === config.parts[layer] ? " on" : ""), () => options.onPart(layer, i));
+      callouts.append(el);
+      labels.push({ el, node: mesh, at: new Vector3(0, box.h / 2 + 0.1, 0), centred: true });
+    });
+  }
 
-function placeVolumes(state) {
-  world.pieces.children.slice().forEach((mesh) => { mesh.geometry.dispose(); world.pieces.remove(mesh); });
-  if (state.layer === null) return;
-  const ys = layerHeights(state.layer), offset = layerOffset(state.layer);
-  world.slabs.forEach((mesh, i) => { mesh.position.y = ys[i] - offset; });
-  partBoxes(state.layer, state.count).forEach((box, i) => {
-    const mesh = new Mesh(new BoxGeometry(box.w, box.h, box.d), world.slabs[0].material);
-    mesh.position.set(box.x, ys[state.layer] - offset + box.y, box.z);
-    mesh.userData = { part: i, height: box.h };
-    world.pieces.add(mesh);
-  });
-}
+  // The camera blends from "portrait in its area" to "layers in theirs".
+  function frameCamera(k) {
+    const box = holder.getBoundingClientRect();
+    const width = box.width, height = box.height;
+    const { portrait: p, layers: l } = options.areas();
+    const view = (area, w, h, anchor) => {
+      const unit = Math.max(w / area.width, h / area.height); // world units per pixel
+      const x = -(area.left - box.left + area.width / 2 - width / 2) * unit;
+      const y = anchor === "bottom"
+        ? -HEIGHT / 2 + (area.bottom - box.top - height / 2) * unit
+        : LAYERS.y + (area.top - box.top + area.height / 2 - height / 2) * unit;
+      return { x, y, unit };
+    };
+    const a = view(p, portrait.width * 1.02, HEIGHT * 1.04, "bottom");
+    const b = view(l, LAYERS.w, LAYERS.h, "centre");
+    const unit = mix(a.unit, b.unit, k), x = mix(a.x, b.x, k), y = mix(a.y, b.y, k);
+    camera.left = x - (width * unit) / 2; camera.right = x + (width * unit) / 2;
+    camera.top = y + (height * unit) / 2; camera.bottom = y - (height * unit) / 2;
+    camera.updateProjectionMatrix();
+    return { width, height, unit };
+  }
 
-function callout(text, className, onClick) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.tabIndex = -1; // The same actions exist as buttons in the page.
-  button.className = "callout " + className;
-  button.textContent = text;
-  button.addEventListener("click", onClick);
-  return button;
-}
+  function draw() {
+    if (disposed || !stage.clientWidth) return;
+    const next = Math.min(2, Math.floor(position));
+    if (next !== segment) upload(next);
+    material.uniforms.progress.value = clamp(position - next, 0, 1);
+    const k = clamp(position, 0, 1);
+    const eased = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const stop = Math.round(position);
+    const settled = stop >= 1 && Math.abs(position - stop) < 0.06;
+    const layer = stop >= 1 ? stop - 1 : -1;
+    if (layer !== labelled) place(layer);
+    root.rotation.set(
+      mix(mouse.y * 0.16, 0.52 + mouse.y * 0.05, eased),
+      mix(mouse.x * 0.42, -0.78 + mouse.x * 0.12 + yaw, eased),
+      0, "XYZ");
+    // On narrow screens the box would show as two stray rules.
+    frame.material.opacity = holder.clientWidth < 640 ? 0 : 0.35 * (1 - eased);
+    const { width, height, unit } = frameCamera(eased);
+    material.uniforms.scale.value = renderer.getPixelRatio() / unit;
+    material.uniforms.aspect.value = width / height;
+    material.uniforms.pointer.value.copy(mouse.ndc);
+    material.uniforms.repel.value = mouse.inside * (1 - eased * 0.7);
+    scene.updateMatrixWorld();
+    renderer.render(scene, camera);
+    const area = options.areas().layers, box = holder.getBoundingClientRect();
+    const point = new Vector3();
+    labels.forEach(({ el, node, at, centred }) => {
+      node.localToWorld(point.copy(at)).project(camera);
+      let x = ((point.x + 1) / 2) * width, y = ((1 - point.y) / 2) * height;
+      x -= centred ? el.offsetWidth / 2 : -6;
+      y -= centred ? el.offsetHeight : el.offsetHeight / 2;
+      x = clamp(x, area.left - box.left + 4, area.right - box.left - el.offsetWidth - 4);
+      y = clamp(y, area.top - box.top + 4, area.bottom - box.top - el.offsetHeight - 4);
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      el.hidden = !settled;
+    });
+  }
 
-function placeLabels(state) {
-  callouts.replaceChildren();
-  world.labels = [];
-  if (state.layer === null) return;
-  world.slabs.forEach((mesh, i) => {
-    const el = callout(labelsText[i], i === state.layer ? "on" : "", () => stage.setLayer(i));
-    callouts.append(el);
-    world.labels.push({ el, node: mesh, at: new Vector3(SLAB.w / 2, 0, -SLAB.d / 2) });
-  });
-  world.pieces.children.forEach((mesh, i) => {
-    const el = callout(String(i + 1), "num" + (i === state.part ? " on" : ""), () => stage.setPart(i));
-    callouts.append(el);
-    world.labels.push({ el, node: mesh, at: new Vector3(0, mesh.userData.height / 2 + 0.1, 0), centred: true });
-  });
-}
-
-function frameCamera() {
-  const { camera, k } = world;
-  const width = sceneBox.clientWidth, height = sceneBox.clientHeight, aspect = width / height;
-  // Portrait: bottom of the shoulders on the bottom edge.
-  const portraitHeight = Math.max(HEIGHT * 1.08, (world.portrait.width * 1.02) / aspect);
-  const portraitY = portraitHeight / 2 - HEIGHT / 2;
-  // Layers: leave room for the panel on the right and the selector below.
-  const panel = wide.matches ? Math.min(432, width * 0.32) + 48 : 0;
-  const free = (width - panel) / height;
-  const layersHeight = Math.max(wide.matches ? 12 : 9.8, (width < 560 ? 10.6 : 13) / free);
-  const viewHeight = mix(portraitHeight, layersHeight, k);
-  const viewWidth = viewHeight * aspect;
-  const shiftX = (panel / 2 / height) * layersHeight * k;
-  const centreY = mix(portraitY, wide.matches ? -0.25 : 0, k);
-  camera.left = -viewWidth / 2 + shiftX; camera.right = viewWidth / 2 + shiftX;
-  camera.top = viewHeight / 2 + centreY; camera.bottom = -viewHeight / 2 + centreY;
-  camera.updateProjectionMatrix();
-  return { width, height, viewHeight };
-}
-
-function draw() {
-  if (!world || !enabled) return;
-  const { renderer, scene, camera, root, material, mouse, k, frame } = world;
-  const { width, height, viewHeight } = frameCamera();
-  if (!width || !height) return;
-  root.rotation.set(
-    mix(mouse.y * 0.16, 0.52 + mouse.y * 0.05, k),
-    mix(mouse.x * 0.42, -0.78 + mouse.x * 0.12 + world.yaw, k),
-    0, "XYZ");
-  frame.material.opacity = 0.35 * (1 - k);
-  material.uniforms.scale.value = (height / viewHeight) * renderer.getPixelRatio();
-  material.uniforms.aspect.value = width / height;
-  material.uniforms.pointer.value.copy(mouse.ndc);
-  material.uniforms.repel.value = mouse.inside * (1 - k * 0.7);
-  scene.updateMatrixWorld();
-  renderer.render(scene, camera);
-  const point = new Vector3();
-  world.labels.forEach(({ el, node, at, centred }) => {
-    node.localToWorld(point.copy(at)).project(camera);
-    let x = ((point.x + 1) / 2) * width, y = ((1 - point.y) / 2) * height;
-    x -= centred ? el.offsetWidth / 2 : -6;
-    y -= centred ? el.offsetHeight : el.offsetHeight / 2;
-    x = clamp(x, 4, width - el.offsetWidth - 4);
-    y = clamp(y, 4, height - el.offsetHeight - 4);
-    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-    el.style.opacity = String(k > 0.85 ? 1 : 0);
-  });
-}
-
-// Runs only while the morph or the pointer easing is in progress.
-function tick(now) {
-  world.frameId = 0;
-  const { mouse, material } = world;
-  const duration = parseFloat(css("--dur-morph")) || 1;
-  const t = clamp((now - world.start) / duration, 0, 1);
-  material.uniforms.progress.value = world.start ? t : 1;
-  world.k = world.start ? mix(world.kFrom, world.kTo, ease(t)) : world.kTo;
-  mouse.x += (mouse.tx - mouse.x) * 0.09;
-  mouse.y += (mouse.ty - mouse.y) * 0.09;
-  draw();
-  const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.002;
-  if ((world.start && t < 1) || moving) wake();
-}
-function wake() { if (enabled && !world.frameId) world.frameId = requestAnimationFrame(tick); }
-
-function update(state, animate = true) {
-  if (!world || !enabled) return;
-  world.state = state;
-  setTarget(targetFor(state), animate);
-  placeVolumes(state);
-  placeLabels(state);
-  world.kFrom = world.k;
-  world.kTo = state.layer === null ? 0 : 1;
-  world.start = animate ? performance.now() : 0;
-  if (!animate) world.k = world.kTo;
-  if (state.layer === null) { world.yaw = 0; resetButton.hidden = true; }
-  draw();
-  wake();
-}
-
-function paint() {
-  world.material.uniforms.ink.value.set(css("--ink"));
-  world.material.uniforms.accent.value.set(css("--accent"));
-  world.frame.material.color.set(css("--ink"));
-}
-
-function bindPointer(signal) {
-  const { mouse } = world;
-  let drag = null;
-  hero.addEventListener("pointermove", (event) => {
-    if (!enabled) return;
-    const box = sceneBox.getBoundingClientRect();
-    mouse.tx = clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1);
-    mouse.ty = clamp(((event.clientY - box.top) / box.height) * 2 - 1, -1, 1);
-    mouse.ndc.set(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2);
-    mouse.inside = event.pointerType === "touch" && !drag ? 0 : 1;
-    if (drag && event.pointerId === drag.id) {
-      const dx = event.clientX - drag.x;
-      if (Math.abs(dx) > 6) drag.moved = true;
-      if (drag.moved && world.state.layer !== null) {
-        world.yaw = clamp(drag.yaw + dx * 0.006, -0.7, 0.7);
-        resetButton.hidden = false;
-      }
-    }
-    wake();
+  // Frames are drawn only while the pointer easing is in progress.
+  function tick() {
+    frameId = 0;
+    mouse.x += (mouse.tx - mouse.x) * 0.09;
+    mouse.y += (mouse.ty - mouse.y) * 0.09;
     draw();
-  }, { signal });
-  hero.addEventListener("pointerleave", () => { mouse.tx = 0; mouse.ty = 0; mouse.inside = 0; mouse.ndc.set(9, 9); wake(); }, { signal });
-  const canvas = world.renderer.domElement;
-  canvas.addEventListener("pointerdown", (event) => {
-    if (drag) return;
-    drag = { id: event.pointerId, x: event.clientX, yaw: world.yaw, moved: false };
-    canvas.setPointerCapture(event.pointerId);
-  });
-  canvas.addEventListener("pointerup", (event) => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const clicked = !drag.moved;
-    drag = null;
-    if (event.pointerType === "touch") { mouse.inside = 0; mouse.ndc.set(9, 9); }
-    if (clicked) pick(event);
-  });
-  canvas.addEventListener("pointercancel", () => { drag = null; });
-}
+    if (Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.002) wake();
+  }
+  function wake() { if (!disposed && !frameId) frameId = requestAnimationFrame(tick); }
 
-function pick(event) {
-  if (world.state.layer === null) { stage.setLayer(0); return; }
-  const box = sceneBox.getBoundingClientRect();
-  const ray = new Raycaster();
-  ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), world.camera);
-  // Pieces win over layers, so a faded layer never blocks them.
-  const piece = ray.intersectObjects(world.pieces.children, false)[0];
-  if (piece) { stage.setPart(piece.object.userData.part); return; }
-  const slab = ray.intersectObjects(world.slabs, false)[0];
-  if (slab && slab.object.userData.layer !== world.state.layer) stage.setLayer(slab.object.userData.layer);
-}
+  function paint() {
+    material.uniforms.ink.value.set(css("--ink"));
+    material.uniforms.accent.value.set(css("--accent"));
+    frame.material.color.set(css("--ink"));
+  }
 
-function onState(state) {
-  if (!world || !enabled) return;
-  const previous = world.state;
-  const reshaped = !previous || previous.layer !== state.layer || previous.mode !== state.mode;
-  update(state, reshaped || previous.part !== state.part);
-}
-
-function resize() {
-  if (!world || !sceneBox.clientWidth) return;
-  world.renderer.setSize(sceneBox.clientWidth, sceneBox.clientHeight, false);
-  draw();
-}
-
-/**
- * Mounts the scene inside the hero. Returns its controls, or null without WebGL.
- * @param {HTMLElement} root hero element
- * @param {{ setLayer(n: number): void, setPart(n: number): void, snapshot(): object }} controls
- */
-export function mountScene(root, controls) {
-  hero = root;
-  stage = controls;
-  sceneBox = root.querySelector("[data-scene]");
-  callouts = root.querySelector("[data-callouts]");
-  status = root.querySelector("[data-status]");
-  resetButton = root.querySelector("[data-reset]");
-  labelsText = JSON.parse(root.dataset.layers);
+  function resize() {
+    if (!holder.clientWidth) return;
+    renderer.setSize(holder.clientWidth, holder.clientHeight, false);
+    draw();
+  }
 
   const listeners = new AbortController();
   const { signal } = listeners;
-  let themeWatch, sizeWatch;
-
-  try {
-    world = build();
-  } catch (error) {
-    console.warn("3D unavailable:", error);
-    return null;
-  }
-
-  function show() {
-    if (!world) return;
-    enabled = true;
-    sceneBox.classList.add("is-3d");
-    world.renderer.domElement.hidden = false;
-    callouts.hidden = false;
-    status.textContent = "";
-    paint();
-    resize();
-    update(stage.snapshot(), false);
-  }
-  function hide() {
-    enabled = false;
-    sceneBox.classList.remove("is-3d");
-    if (world) world.renderer.domElement.hidden = true;
-    callouts.hidden = true;
-    resetButton.hidden = true;
-  }
-  function dispose() {
-    hide();
-    listeners.abort();
-    themeWatch?.disconnect();
-    sizeWatch?.disconnect();
-    if (!world) return;
-    cancelAnimationFrame(world.frameId);
-    world.renderer.domElement.remove();
-    world.geometry.dispose();
-    world.material.dispose();
-    world.renderer.dispose();
-    world.renderer.forceContextLoss();
-    callouts.replaceChildren();
-    world = null;
-  }
-
-  sceneBox.prepend(world.renderer.domElement);
-  bindPointer(signal);
-  world.renderer.domElement.addEventListener("webglcontextlost", (event) => {
-    event.preventDefault();
-    hide();
-    status.textContent = hero.dataset.errorText;
+  let drag = null;
+  stage.addEventListener("pointermove", (event) => {
+    const box = holder.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * 2 - 1, y = ((event.clientY - box.top) / box.height) * 2 - 1;
+    mouse.tx = clamp(x, -1, 1); mouse.ty = clamp(y, -1, 1);
+    mouse.ndc.set(x, -y);
+    mouse.inside = event.pointerType === "touch" ? 0 : 1;
+    if (drag && event.pointerId === drag.id) {
+      const dx = event.clientX - drag.x;
+      if (Math.abs(dx) > 6) drag.moved = true;
+      if (drag.moved && position > 0.9) yaw = clamp(drag.yaw + dx * 0.006, -0.7, 0.7);
+    }
+    wake();
   }, { signal });
-  resetButton.addEventListener("click", () => { world.yaw = 0; resetButton.hidden = true; draw(); }, { signal });
-  themeWatch = new MutationObserver(() => { if (world && enabled) { paint(); update(world.state, false); } });
+  stage.addEventListener("pointerleave", () => { mouse.tx = 0; mouse.ty = 0; mouse.inside = 0; mouse.ndc.set(9, 9); wake(); }, { signal });
+  const canvas = renderer.domElement;
+  canvas.addEventListener("pointerdown", (event) => { drag = { id: event.pointerId, x: event.clientX, yaw, moved: false }; }, { signal });
+  canvas.addEventListener("pointercancel", () => { drag = null; }, { signal });
+  canvas.addEventListener("pointerup", (event) => {
+    const clicked = drag && !drag.moved;
+    drag = null;
+    if (!clicked) return;
+    if (position < 0.5) { options.onPortrait(); return; }
+    const box = holder.getBoundingClientRect();
+    const ray = new Raycaster();
+    ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera);
+    const piece = ray.intersectObjects(pieces.children, false)[0];
+    if (piece) { options.onPart(labelled, piece.object.userData.part); return; }
+    const slab = ray.intersectObjects(slabs, false)[0];
+    if (slab && slab.object.userData.layer !== labelled) options.onLayer(slab.object.userData.layer);
+  }, { signal });
+  canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); options.onLost(); }, { signal });
+
+  const themeWatch = new MutationObserver(() => { paint(); build(); draw(); });
   themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  sizeWatch = new ResizeObserver(resize);
-  sizeWatch.observe(sceneBox);
-  show();
-  return { show, hide, update: onState, dispose, isVisible: () => enabled, reducedMotion };
+  const sizeWatch = new ResizeObserver(resize);
+  sizeWatch.observe(holder);
+
+  build();
+  paint();
+  resize();
+
+  return {
+    setPosition(value) { position = clamp(value, 0, 3); if (position < 0.9) yaw = 0; draw(); },
+    configure(next) { config = next; build(); draw(); },
+    resize,
+    dispose() {
+      disposed = true;
+      listeners.abort(); themeWatch.disconnect(); sizeWatch.disconnect();
+      cancelAnimationFrame(frameId);
+      canvas.remove(); callouts.replaceChildren();
+      geometry.dispose(); material.dispose(); renderer.dispose();
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
+    },
+  };
 }

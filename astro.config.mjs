@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -22,7 +21,14 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
-  integrations: [react(), mdx(), sitemap({ i18n: { defaultLocale: "es", locales: { es: "es-AR", en: "en-US" } } })],
+  integrations: [
+    mdx(),
+    sitemap({
+      // The moved pages only redirect, so they stay out of the sitemap.
+      filter: (page) => !/\/(es|en)\/(projects|skills|teaching|contact)\/$/.test(page),
+      i18n: { defaultLocale: "es", locales: { es: "es-AR", en: "en-US" } },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
