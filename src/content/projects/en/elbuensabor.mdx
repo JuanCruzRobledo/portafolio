@@ -3,8 +3,8 @@ title: "ElBuenSabor — Restaurant ordering system"
 slug: "elbuensabor"
 lang: "en"
 year: 2025
-role: "Backend developer"
-summary: "REST API with hexagonal architecture, JWT/OAuth2 auth, MercadoPago payment integration, and real-time communication over WebSockets."
+role: "Backend in a team of 4 · academic project"
+summary: "Java and Spring Boot backend for a burger restaurant ordering system: JWT and Google sign-in, MercadoPago payments, PDF invoices, and real-time notifications over WebSockets."
 stack:
   - "Java 17"
   - "Spring Boot"
@@ -16,11 +16,10 @@ stack:
   - "Swagger"
   - "WebSockets"
   - "MercadoPago SDK"
+  - "JasperReports"
 tags:
   - "Backend"
-  - "Production"
-links:
-  repo: "https://github.com/JuanCruzRobledo/ElBuenSaborBack"
+  - "Academic project"
 cover: "/posters/elbuensabor.jpg"
 videos:
   - src: "/videos/elbuensabor.mp4"
@@ -35,27 +34,24 @@ order: 1
 
 ## The problem
 
-A restaurant needed a single system covering two very different flows: the end customer (online ordering, payment, invoicing) and internal operations (staff, stock, analytics, real-time tracking). The hard part was that both modules shared domain entities but had distinct business rules and permissions.
+A university project: an ordering and management system for a burger restaurant, with two different uses. Customers build an order and pay; the business manages staff, products, stock, analytics, and order status.
+
+We were a team of four. I worked on the backend; my three teammates built the frontend.
 
 ## Technical decisions
 
-**Hexagonal architecture.** I separated the domain from the infrastructure so that business rules (price calculation, order state transitions, stock validation) stay independent of Spring, MySQL, and MercadoPago. This makes it possible to test the domain without booting the full Spring Boot context and keeps the door open to swap adapters without touching the core.
+**Layers and ports.** The code is organised into domain, application, and infrastructure, with repository ports defined in the domain, following hexagonal architecture.
 
-**Dual auth: JWT + OAuth2.** Customers log in with email/password (JWT with refresh) or Google OAuth2. Spring Security is configured so both flows produce the same `UserPrincipal`, keeping controllers simple.
+**Two sign-in methods, one token.** Customers sign in with a username and password or with their Google account (OAuth2). The API keeps no server session and validates a JWT sent in a header or a cookie.
 
-**Payments with MercadoPago + webhooks.** The payment flow creates a preference, redirects to checkout, and the result comes back through a signed webhook. I implemented signature verification and idempotency keyed on `external_reference` to avoid double charges when MercadoPago retries.
+**Payments with MercadoPago.** The backend creates the payment preference from the order lines. When a notification arrives, it asks MercadoPago for the payment status before updating the order; a rejected payment releases the reserved stock.
 
-**Real-time with WebSockets.** The admin module needed to see incoming orders without reloading. I used STOMP over WebSocket with a simple in-memory broker. Admin clients subscribe to `/topic/pedidos` and receive updates when an order changes state.
+**Real-time notifications.** Using STOMP over WebSocket with an in-memory broker, the backend publishes new orders, payments, and status changes.
 
-**PDF invoicing.** For generating invoices I integrated an HTML+CSS templating library and convert to PDF on the fly. Invoices are signed with a unique identifier and persisted to disk for audit purposes.
+**PDF invoices.** Generated on demand with JasperReports.
 
-## Outcome
+## What I would do differently today
 
-The system covers the full cycle: a customer signs in, builds an order, pays via MercadoPago, downloads the PDF invoice, and the restaurant sees everything in real time from the admin panel with automatic stock control. The hexagonal separation paid off when a second payment method was added: only the adapter was touched, the domain remained intact.
-
-## What I learned
-
-- **Spring Security with two parallel flows** requires careful ordering of the filter chain. A misplaced `OAuth2LoginConfigurer` breaks JWT.
-- **WebSockets with authentication** is not trivial: the HTTP handshake carries the JWT in a query string, but subsequent STOMP frames need to be re-validated. I implemented a `ChannelInterceptor` for that.
-- **MercadoPago** sends webhooks with significant latency and retries. Without idempotency, double charges show up.
-- **MapStruct** speeds up DTO ↔ Entity mappings considerably, but lazy relationships are tricky: if you do not initialize them before the mapping, MapStruct triggers silent N+1 queries.
+- Verify payment notification signatures and prevent a repeated one from creating a second invoice.
+- Make the application layer depend only on ports: today it uses persistence implementations and entities.
+- Write tests for the order and stock rules, which have almost none.
