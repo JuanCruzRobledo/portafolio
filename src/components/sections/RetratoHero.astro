@@ -1,0 +1,145 @@
+---
+import "../../styles/home.css";
+import { home } from "../../i18n/home";
+import { localizedPath } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = home[lang];
+const cv = "/cv/JuanCruzRobledo-2026.pdf";
+const layerLabels = c.layers.map((layer, i) => `${i + 1} ${layer.name}`);
+// Slabs of the flat drawing, bottom first so upper ones cover lower ones.
+const slabs = [
+  { y: 212, side: 266, text: 275 },
+  { y: 117, side: 171, text: 180 },
+  { y: 22, side: 76, text: 85 },
+];
+---
+
+<section
+  class="hero"
+  id="inicio"
+  data-mode="yo"
+  data-layers={JSON.stringify(layerLabels)}
+  data-error-text={c.error}
+>
+  <header class="top">
+    <a class="mark-logo" href={localizedPath(lang)} aria-label="Juan Cruz Robledo">jcr<i>.</i></a>
+    <a class="mail" href="mailto:juancruzrobledo46@gmail.com">juancruzrobledo46@gmail.com</a>
+    <div class="tools">
+      <span class="langs">
+        <a href="/es/" data-lang="es" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+        <a href="/en/" data-lang="en" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+      </span>
+      <button type="button" data-theme-button>{c.theme}</button>
+    </div>
+    <ul class="outs">
+      <li><a href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={cv} download>{c.cv}</a></li>
+    </ul>
+  </header>
+
+  <nav class="menu" aria-label={lang === "es" ? "Principal" : "Main"}>
+    <a href="#proyectos">{c.menu.projects}</a>
+    <a href="#metodo">{c.menu.method}</a>
+    <a href={localizedPath(lang, "skills")}>{c.menu.skills}</a>
+    <a href={localizedPath(lang, "teaching")}>{c.menu.teaching}</a>
+    <a href="#contacto">{c.menu.contact}</a>
+  </nav>
+
+  <h1 class="name"><span class="first">Juan <br />Cruz<i>.</i></span> <span class="last">Robledo</span></h1>
+  <p class="role"><strong>{c.role}</strong> <span>{c.pitch}</span></p>
+  <p class="cv-small"><a class="home-btn home-btn-primary" href={cv} download>{c.cv}</a></p>
+
+  <div class="scene" data-scene>
+    <div class="flat" aria-hidden="true">
+      <img class="flat-portrait for-light" src="/retrato/retrato-claro.png" alt="" width="924" height="1029" fetchpriority="high" />
+      <img class="flat-portrait for-dark" src="/retrato/retrato-oscuro.png" alt="" width="924" height="1029" loading="lazy" />
+      <svg class="flat-layers" viewBox="0 0 640 350">
+        {slabs.map((s, i) => (
+          <g data-layer={i}>
+            <path d={`M240 ${s.y} l200 54 -200 54 -200 -54z M40 ${s.side} v18 l200 54 200 -54 v-18`} />
+            <text x="470" y={s.text}>{layerLabels[i]}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="callouts" data-callouts aria-hidden="true"></div>
+    <p class="status" data-status role="status"></p>
+  </div>
+
+  <aside class="panel" aria-label={c.panelLabel}>
+    {c.layers.map((layer, i) => (
+      <div data-view={i}>
+        <p class="count" aria-hidden="true">{i + 1}</p>
+        <h2>{layer.name}</h2>
+        {i === 2 ? (
+          <>
+            <div class="modes" role="group" aria-label={c.modeLabel}>
+              <button type="button" aria-pressed="true" data-set-mode="odd">ODD</button>
+              <button type="button" aria-pressed="false" data-set-mode="sdd">SDD</button>
+            </div>
+            {(["odd", "sdd"] as const).map((mode) => (
+              <p class="lead" data-mode-text={mode}>{c.modes[mode].lead}</p>
+            ))}
+            {(["odd", "sdd"] as const).map((mode) => (
+              <ol class="parts" data-parts={mode}>
+                {c.modes[mode].parts.map((part) => (
+                  <li><button type="button" data-note-text={part.note}>{part.name}</button></li>
+                ))}
+              </ol>
+            ))}
+          </>
+        ) : (
+          <>
+            <p class="lead">{layer.lead}</p>
+            <ol class="parts" data-parts={i}>
+              {layer.parts?.map((part) => (
+                <li><button type="button" data-note-text={part.note}>{part.name}</button></li>
+              ))}
+            </ol>
+          </>
+        )}
+        {layer.extra && <p class="extra">{layer.extra}</p>}
+      </div>
+    ))}
+    <p class="note" data-note aria-live="polite"></p>
+  </aside>
+
+  <div class="dock">
+    <div class="selector" role="group" aria-label={c.sceneLabel}>
+      <button type="button" aria-pressed="true" data-go="yo">{c.me}</button>
+      {c.layers.map((layer, i) => (
+        <button type="button" aria-pressed="false" data-go={i}><b>{i + 1}</b> {layer.name}</button>
+      ))}
+    </div>
+    <p class="hint" data-hint="yo"><span class="pointer-only">{c.pointerHint}</span>{c.portraitHint}</p>
+    <p class="hint" data-hint="capa">{c.layerHint}</p>
+  </div>
+  <p class="where">{c.where[0]}<br />{c.where[1]}</p>
+  <div class="view-tools">
+    <button type="button" data-reset hidden>{c.center}</button>
+    <button type="button" data-toggle-view data-flat={c.flat} data-full={c.full} hidden>{c.flat}</button>
+  </div>
+</section>
+
+<script>
+  import { mountHome } from "../../scripts/retrato/ui.js";
+
+  // With view transitions a page script runs once, so mounting follows page events.
+  let cleanup: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    const hero = document.querySelector<HTMLElement>(".home .hero");
+    cleanup = hero ? mountHome(hero) : undefined;
+  });
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

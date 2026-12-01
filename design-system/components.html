@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de diseño "Plano", revisión 2</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="brand.js" defer></script>
+<script>
+  if (/[?&]theme=dark/.test(location.search)) document.documentElement.dataset.theme = "dark";
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text-md)/var(--leading-body) var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-display); line-height: var(--leading-tight); margin: 0; font-weight: 700; text-wrap: balance; }
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-lg); }
+  p { margin: 0; max-width: var(--measure); }
+  a { color: var(--link); text-underline-offset: 3px; }
+  img { display: block; }
+  :focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--space-5); }
+  .muted { color: var(--ink-muted); }
+  .mono { font-family: var(--font-mono); font-size: var(--text-xs); }
+
+  /* Navigation */
+  .bar { border-bottom: var(--border-strong); }
+  .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-block: var(--space-3); }
+  .bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); }
+  .bar nav a { display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+  .bar nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .logo { margin-right: auto; }
+  .bar nav { order: 3; width: 100%; }
+  @media (min-width: 48rem) { .bar nav { order: 0; width: auto; } }
+  .row a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--target-min); }
+  .toggle { min-height: var(--target-min);background: none; color: var(--ink); border: var(--border); border-radius: var(--radius-1); padding: 0 var(--space-3); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-min); padding: 0 var(--space-5); border: 2px solid var(--ink); border-radius: var(--radius-1); background: transparent; color: var(--ink); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled, .btn[aria-disabled="true"] { border-style: dashed; border-color: var(--line); background: transparent; color: var(--ink-muted); cursor: not-allowed; transform: none; }
+  .btn.is-hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn.is-focus { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(:disabled):hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .bar nav a:hover { border-bottom-color: var(--line-strong); }
+  }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+  /* Hero */
+  .hero { display: grid; gap: var(--space-6); padding-block: var(--space-6) var(--space-8); }
+  .hero-copy { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+  .hero .role { font-family: var(--font-display); font-size: var(--text-lg); color: var(--accent); }
+  @media (min-width: 62rem) {
+    .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); padding-block: var(--space-7) var(--space-9); }
+    .hero-copy { padding-top: var(--space-6); }
+  }
+
+  /* Stage: the three layers of the method */
+  .stage { background-color: var(--stage); color: var(--stage-ink); border: 2px solid var(--stage-line); min-width: 0;
+    background-image: linear-gradient(var(--stage-faint) 1px, transparent 1px), linear-gradient(90deg, var(--stage-faint) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .stage .edge { fill: none; stroke: var(--stage-line); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .stage .face { fill: var(--stage); stroke: var(--stage-line); stroke-width: 1.5; }
+  .stage .name { fill: var(--stage-ink); font: 700 26px var(--font-display); }
+  .stage g[data-layer] { cursor: pointer; transition: transform var(--dur-panel) var(--ease-out); }
+  .stage g.on .face { stroke: var(--stage-accent); stroke-width: 3; }
+  .stage g.on .name { fill: var(--stage-accent); }
+  .stage g.on { transform: translateY(calc(var(--shift) * -1.5)); }
+  .parts { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: grid; gap: 0 var(--space-5); font-size: var(--text-sm); }
+  .parts li { padding-block: var(--space-2); border-top: 1px solid var(--stage-faint); }
+  @media (min-width: 40rem) { .parts { grid-template-columns: 1fr 1fr; } }
+  .modes { display: flex; margin-block: var(--space-3); border: 1px solid var(--stage-line); width: max-content; max-width: 100%; }
+  .modes button { min-height: var(--target-min); min-width: 5.5rem; padding: 0 var(--space-4); background: var(--stage); color: var(--stage-ink); border: 0; font: 700 var(--text-md) var(--font-display); cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--stage-accent); color: var(--stage); }
+  .steps { margin: var(--space-3) 0 var(--space-4); padding: 0;list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .steps li + li::before { content: "\2192"; margin-right: var(--space-2); color: var(--stage-line); }
+  [data-view][hidden] { display: none; }
+  .stations { display: flex; flex-wrap: wrap; border-top: 1px solid var(--stage-line); }
+  .stations button { flex: 1 0 6.5rem; min-height: var(--target-min);background: var(--stage); border: 0; border-right: 1px solid var(--stage-faint); border-bottom: 3px solid transparent; color: var(--stage-ink); font: 600 var(--text-sm) var(--font-body); cursor: pointer; text-align: left; padding: var(--space-2) var(--space-3); }
+  .stations button[aria-pressed="true"] { border-bottom-color: var(--stage-accent); color: var(--stage-accent); }
+  .stage :focus-visible { outline-color: var(--stage-accent); outline-offset: -4px; }
+  .station-note { padding: var(--space-4); border-top: 1px solid var(--stage-line); background: var(--stage); min-height: 15rem; }
+  .station-note p { max-width: none; }
+
+  section.block { border-top: var(--border-strong); padding-block: var(--space-7); display: grid; gap: var(--space-5); }
+
+  /* Title block: the signature component */
+  .sheet { display: grid; background: var(--paper-raised); border: var(--border-strong); }
+  .sheet-main { padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+  .titleblock { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border-strong); align-content: end; }
+  .titleblock div { padding: var(--space-3) var(--space-4); border-bottom: var(--border); border-right: var(--border); min-width: 0; }
+  .titleblock .full { grid-column: 1 / -1; }
+  .titleblock dt { font: 400 var(--text-xs) var(--font-mono); color: var(--ink-muted); }
+  .titleblock dd { margin: 0; font-weight: 600; font-size: var(--text-sm); overflow-wrap: anywhere; }
+  @media (min-width: 62rem) {
+    .sheet { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .titleblock { border-top: 0; border-left: var(--border-strong); }
+  }
+  .mark { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; }
+  .mark::before { content: ""; width: 0.7rem; height: 0.7rem; border: 2px solid currentColor; }
+  .mark-ok { color: var(--verified); }
+  .mark-ok::before { background: currentColor; }
+  .mark-pending { color: var(--ink-muted); }
+
+  /* Project index: rows, one column of facts */
+  .index { list-style: none; margin: 0; padding: 0; border-top: var(--border); }
+  .index li { display: grid; gap: var(--space-1) var(--space-5); padding-block: var(--space-4); border-bottom: var(--border); }
+  @media (min-width: 62rem) { .index li { grid-template-columns: 3fr 6fr 3fr; align-items: baseline; } }
+
+  /* How it was made: revision log */
+  .log { border: var(--border); background: var(--paper-raised); }
+  .tabs { display: flex; flex-wrap: wrap; border-bottom: var(--border); }
+  .tabs button { flex: 1 1 8rem; min-height: var(--target-min); background: none; border: 0; border-right: var(--border); border-bottom: 3px solid transparent; color: var(--ink); font: 600 var(--text-sm) var(--font-body); cursor: pointer; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--accent); }
+  .panel { padding: var(--space-5); display: grid; gap: var(--space-3); }
+  .panel[hidden] { display: none; }
+
+  /* States */
+  .states { display: grid; gap: var(--space-4); }
+  @media (min-width: 48rem) { .states { grid-template-columns: 5fr 4fr 3fr; } }
+  .state { border: 1px dashed var(--line); padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; }
+  .state-error { border: 2px solid var(--danger); }
+  .state-error strong { color: var(--danger); }
+  .skeleton { height: 0.9rem; background: var(--line); animation: pulse 1.4s ease-in-out infinite; }
+  .skeleton.short { width: 55%; }
+  @keyframes pulse { 50% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); border-left: var(--border); border-top: var(--border); }
+  .swatches div { border-right: var(--border); border-bottom: var(--border); }
+  .swatches span { display: block; height: 3.5rem; }
+  .swatches code { display: block; padding: var(--space-2); font: 400 var(--text-xs) var(--font-mono); }
+  footer { border-top: var(--border-strong); padding-block: var(--space-6); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="assets/logo.svg" width="96" height="40" alt="jcr, logo provisional"></a>
+    <nav aria-label="Principal">
+      <a href="#inicio" aria-current="page">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#como">Cómo se hizo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="toggle" type="button" id="theme">Cambiar tema</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="inicio">
+    <div class="hero-copy">
+      <h1 data-brand-name>Juan Cruz Robledo</h1>
+      <p class="role">Desarrollador backend e IA aplicada</p>
+      <p>Construyo APIs y herramientas para desarrollar con agentes de IA. Ese método es la base de lo que enseño en la UTN Mendoza.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="../public/cv/JuanCruzRobledo-2026.pdf">Descargar CV</a>
+      </div>
+      <p class="muted mono">Mendoza, Argentina. Semi senior, remoto o híbrido en LatAm.</p>
+    </div>
+
+    <div class="stage" role="region" aria-label="El método en tres capas">
+      <svg viewBox="0 0 640 350" aria-hidden="true">
+        <path class="edge" d="M40 76 V266 M440 76 V266 M240 130 V320"/>
+        <g data-layer="0"><path class="face" d="M240 212 l200 54 -200 54 -200 -54z"/><path class="face" d="M40 266 v18 l200 54 v-18z"/><path class="face" d="M440 266 v18 l-200 54 v-18z"/><text class="name" x="470" y="275">1 Entorno</text></g>
+        <g data-layer="1"><path class="face" d="M240 117 l200 54 -200 54 -200 -54z"/><path class="face" d="M40 171 v18 l200 54 v-18z"/><path class="face" d="M440 171 v18 l-200 54 v-18z"/><text class="name" x="470" y="180">2 Proyecto</text></g>
+        <g data-layer="2" class="on"><path class="face" d="M240 22 l200 54 -200 54 -200 -54z"/><path class="face" d="M40 76 v18 l200 54 v-18z"/><path class="face" d="M440 76 v18 l-200 54 v-18z"/><text class="name" x="470" y="85">3 Entrega</text></g>
+      </svg>
+      <div class="stations" role="group" aria-label="Capas">
+        <button type="button" aria-pressed="false" data-go="0">1. Entorno</button>
+        <button type="button" aria-pressed="false" data-go="1">2. Proyecto</button>
+        <button type="button" aria-pressed="true" data-go="2">3. Entrega</button>
+      </div>
+      <div class="station-note" aria-live="polite">
+        <div data-view="0" hidden>
+          <p>Lo que se instala para que el agente pueda trabajar.</p>
+          <ul class="parts">
+            <li>Agentes: Claude Code, Codex, OpenCode, Antigravity</li>
+            <li>Skills: procedimientos para tareas concretas</li>
+            <li>Reglas y permisos del agente</li>
+            <li>Herramientas y MCP: Engram, OpenSpec, Context7</li>
+          </ul>
+        </div>
+        <div data-view="1" hidden>
+          <p>Lo que se acuerda antes de programar.</p>
+          <ul class="parts">
+            <li>Investigación y base de conocimiento</li>
+            <li>Roadmap e instrucciones del agente</li>
+            <li>Sistema de diseño y maquetas</li>
+            <li>Opcional: ClickUp, equipo y memoria compartida</li>
+          </ul>
+        </div>
+        <div data-view="2">
+          <p>Cada trabajo se encara con el modo que le corresponde.</p>
+          <div class="modes" role="group" aria-label="Modo de trabajo">
+            <button type="button" aria-pressed="true" data-mode="odd">ODD</button>
+            <button type="button" aria-pressed="false" data-mode="sdd">SDD</button>
+          </div>
+          <div data-view="odd">
+            <p>Organic Driven Development, para trabajo acotado y reversible. Si crece, pasa a SDD.</p>
+            <ol class="steps"><li>Acordar</li><li>Implementar</li><li>Verificar</li><li>Entregar</li></ol>
+          </div>
+          <div data-view="sdd" hidden>
+            <p>Spec-Driven Development, para cambios que necesitan un contrato escrito.</p>
+            <ol class="steps"><li>Explorar</li><li>Proponer</li><li>Aplicar</li><li>Verificar</li><li>Archivar</li></ol>
+          </div>
+          <ul class="parts">
+            <li>Memoria entre sesiones</li>
+            <li>Subagentes para encargos acotados</li>
+            <li>Autonomía según el riesgo</li>
+            <li>Verificación antes de cerrar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="proyectos">
+    <h2>Rótulo de proyecto</h2>
+    <article class="sheet">
+      <div class="sheet-main">
+        <h3>Active Stack</h3>
+        <p>Instalador en Go que prepara agentes de IA para trabajar con un método: memoria, especificaciones, permisos y verificación.</p>
+        <p class="muted">Cifras del repositorio al 30/11/2026.</p>
+        <div class="row">
+          <a class="btn" href="https://github.com/Group-Active-IA/active-stack">Ver el código</a>
+          <a href="https://active-stack-guia-equipo.vercel.app">Guía</a>
+          <a href="https://active-stack-landing.vercel.app">Sitio</a>
+        </div>
+      </div>
+      <dl class="titleblock">
+        <div class="full"><dt>Mi rol</dt><dd>Product Manager y arquitecto</dd></div>
+        <div><dt>Equipo</dt><dd>8 colaboradores</dd></div>
+        <div><dt>Lenguaje principal</dt><dd>Go</dd></div>
+        <div><dt>Mis commits</dt><dd>314 de 485</dd></div>
+        <div><dt>PR fusionados míos</dt><dd>76 de 102</dd></div>
+        <div><dt>Archivos de test</dt><dd>354</dd></div>
+        <div><dt>Estado</dt><dd><span class="mark mark-ok">Repositorio público</span></dd></div>
+      </dl>
+    </article>
+
+    <ul class="index">
+      <li><h3>Active IA</h3><p>Corrección de trabajos prácticos con un agente y revisión humana. Lideré el diseño; la implementación fue compartida.</p><a href="https://github.com/JuanCruzRobledo/active-ia-correcion-automatica">Código</a></li>
+      <li><h3>Roch Automotores</h3><p>Gestión de turnos, vehículos e historial para un taller mecánico.</p><a href="https://roch-automotores.vercel.app">Demo</a></li>
+      <li><h3>ElBuenSabor</h3><p>Proyecto académico en equipo de 4: desarrollé el backend en Java y Spring Boot.</p><span class="mark mark-pending">Sin enlace a código</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="como">
+    <h2>Cómo se hizo</h2>
+    <p class="muted">Este rediseño se trabaja en ODD. Los cambios hechos con SDD muestran propuesta, diseño, tareas y verificación.</p>
+    <div class="log">
+      <div class="tabs" role="tablist" aria-label="Registro del trabajo">
+        <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Alcance</button>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="false">Decisiones</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Verificación</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false">Pendientes</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><h3>Rediseñar el portafolio</h3><p>Que alguien entienda en una pantalla qué hago y pueda comprobarlo.</p></div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><h3>Dirección "Plano"</h3><p>Un rótulo por proyecto, el método en tres capas y una versión plana que se lee sin 3D.</p></div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Sistema de diseño</h3><p>Contraste de texto de 4,5:1 o más en ambos temas y sin desborde horizontal a 375 px.</p></div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Lo que falta</h3><p>Maquetas, escena en Three.js, fuentes propias y pruebas con lector de pantalla.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Controles y estados</h2>
+    <div class="row">
+      <button class="btn btn-primary" type="button">Principal</button>
+      <button class="btn" type="button">Secundario</button>
+      <button class="btn is-hover" type="button">Al pasar</button>
+      <button class="btn is-focus" type="button">Con foco</button>
+      <button class="btn" type="button" disabled>No disponible</button>
+    </div>
+    <div class="states">
+      <div class="state state-error" role="alert"><strong>No se pudo cargar la escena 3D.</strong><span>Mostramos la versión plana: las tres capas y su contenido siguen disponibles.</span></div>
+      <div class="state" aria-busy="true"><span>Cargando la escena</span><div class="skeleton"></div><div class="skeleton short"></div></div>
+      <div class="state"><strong>Sin documentos todavía</strong><span class="muted">Este proyecto se hizo antes de usar el método.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Color y letra</h2>
+    <div class="swatches">
+      <div><span style="background:var(--paper)"></span><code>--paper</code></div>
+      <div><span style="background:var(--ink)"></span><code>--ink</code></div>
+      <div><span style="background:var(--ink-muted)"></span><code>--ink-muted</code></div>
+      <div><span style="background:var(--link)"></span><code>--link</code></div>
+      <div><span style="background:var(--accent)"></span><code>--accent</code></div>
+      <div><span style="background:var(--stage)"></span><code>--stage</code></div>
+      <div><span style="background:var(--verified)"></span><code>--verified</code></div>
+      <div><span style="background:var(--danger)"></span><code>--danger</code></div>
+    </div>
+    <h3>Títulos en letra condensada de plano técnico</h3>
+    <p>Texto corrido para leer sin esfuerzo, con líneas de hasta 62 caracteres.</p>
+    <p class="mono">Datos y rótulos: Java 17 / Spring Boot / FastAPI / Go</p>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap row" style="justify-content:space-between">
+    <span data-brand-name>Juan Cruz Robledo</span>
+    <span class="row"><a href="https://github.com/JuanCruzRobledo">GitHub</a><a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+  function showLayer(layer) {
+    document.querySelectorAll("[data-go]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.go === layer)); });
+    document.querySelectorAll("[data-layer]").forEach(function (g) { g.classList.toggle("on", g.dataset.layer === layer); });
+    ["0", "1", "2"].forEach(function (id) { document.querySelector('[data-view="' + id + '"]').hidden = id !== layer; });
+  }
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { showLayer(b.dataset.go); }); });
+  document.querySelectorAll("[data-layer]").forEach(function (g) { g.addEventListener("click", function () { showLayer(g.dataset.layer); }); });
+  document.querySelectorAll("[data-mode]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      document.querySelectorAll("[data-mode]").forEach(function (b) {
+        var on = b === button;
+        b.setAttribute("aria-pressed", String(on));
+        document.querySelector('[data-view="' + b.dataset.mode + '"]').hidden = !on;
+      });
+    });
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
+  select(tabs[0]);
+
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

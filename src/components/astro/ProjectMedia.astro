@@ -28,30 +28,14 @@ const { src, poster, alt = "", label } = Astro.props;
       class="block w-full h-auto"
       src={src}
       poster={poster}
-      loop
+      controls
       muted
       playsinline
-      preload="metadata"
+      preload="none"
       aria-label={alt || label || ""}
-      data-autoplay
     ></video>
   </div>
 </figure>
-
-<script>
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach((video) => {
-    if (reduced) {
-      video.removeAttribute("loop");
-      return;
-    }
-    video.muted = true;
-    video.play().catch(() => {
-      // autoplay blocked — leave the poster as the static frame
-    });
-  });
-</script>
 
 <style>
   .project-media {

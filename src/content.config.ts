@@ -23,8 +23,13 @@ const projects = defineCollection({
         repo: z.string().url().optional(),
         demo: z.string().url().optional(),
         case: z.string().url().optional(),
+        site: z.string().url().optional(),
+        guide: z.string().url().optional(),
       })
       .optional(),
+    facts: z
+      .array(z.object({ label: z.string(), value: z.string(), note: z.string().optional() }))
+      .default([]),
     cover: z.string().optional(),
     videos: z
       .array(

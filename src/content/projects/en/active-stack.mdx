@@ -1,0 +1,55 @@
+---
+title: "Active Stack — An installable method for developing with AI agents"
+slug: "active-stack"
+lang: "en"
+year: 2026
+role: "Product manager and architect, in a team of 8 contributors"
+summary: "A Go installer that prepares AI agents to work with a method. It is the basis of what I teach about AI-assisted development at UTN Mendoza."
+stack:
+  - "Go"
+  - "Bubbletea (TUI)"
+  - "Claude Code"
+  - "Codex"
+  - "OpenSpec"
+  - "Engram"
+  - "MCP"
+tags:
+  - "Backend"
+  - "Applied AI"
+  - "Open source"
+facts:
+  - { label: "My commits", value: "314", note: "of 485 · 30 Nov 2026" }
+  - { label: "My merged PRs", value: "76", note: "of 102" }
+  - { label: "Test files", value: "354" }
+  - { label: "Archived changes", value: "34", note: "with OpenSpec" }
+  - { label: "License", value: "MIT" }
+  - { label: "Status", value: "Public repository" }
+links:
+  repo: "https://github.com/Group-Active-IA/active-stack"
+  guide: "https://active-stack-guia-equipo.vercel.app"
+  site: "https://active-stack-landing.vercel.app"
+featured: true
+order: 1
+---
+
+## The problem
+
+AI agents write code fast, but without context, limits and a process every session starts from zero. Active Stack does not run inside the application: it configures the agent's environment so it works with a method.
+
+## How it is built
+
+**One binary with a catalogue.** A single Go executable embeds the harness catalogue: each module declares what it does, what it needs and which agents it supports.
+
+**Three kinds of harness.** Skills (procedures the agent consults), configuration (instructions and permissions) and external tools, such as Engram for memory, OpenSpec for specifications and Context7 for documentation over MCP.
+
+**Care with the user's files.** It backs up configuration before writing to it.
+
+## The three layers
+
+1. **Setup:** install skills, rules and tools in the chosen agent: Claude Code, Codex, OpenCode or Antigravity.
+2. **Project:** found it with research, a knowledge base, a roadmap, instructions and design.
+3. **Delivery:** run each piece of work as ODD when it is bounded, or as SDD when it needs a written contract. The guided choice ships for Claude Code and Codex.
+
+## Team
+
+Group Active IA builds it. My part is product direction and architecture; the figures above come from the repository and can be checked.

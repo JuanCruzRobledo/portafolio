@@ -1,0 +1,11 @@
+# Generated previews and bundles; rebuild with the scripts in this folder.
+previews/
+mockups/*/previews/
+mockups/*/scene.js
+*autonom*.html
+
+# The original photo stays local; the site only ships the dotted portrait.
+assets/foto.webp
+
+# Superseded mockup
+mockups/rediseno-plano/

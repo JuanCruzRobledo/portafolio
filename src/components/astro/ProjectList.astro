@@ -1,0 +1,117 @@
+---
+// Project rows that open in place with video, summary, role and stack,
+// and link to the full case. Uses <details>, so it works without scripts.
+import { getCollection, type CollectionEntry } from "astro:content";
+import { localizedPath } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+import ProjectFacts from "./ProjectFacts.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+  lang: Lang;
+  featuredOnly?: boolean;
+}
+
+const { lang, featuredOnly = false } = Astro.props;
+const entries: CollectionEntry<"projects">[] = (await getCollection("projects", (e) => e.data.lang === lang))
+  .filter((e) => !featuredOnly || e.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const text = lang === "es"
+  ? { open: "Ver detalle", close: "Cerrar", full: "Abrir el caso completo", role: "Mi rol", year: "Año", stack: "Tecnologías", noVideo: "" }
+  : { open: "View details", close: "Close", full: "Open the full case study", role: "My role", year: "Year", stack: "Stack", noVideo: "" };
+---
+
+<div class="list" data-projects>
+  {entries.map(({ data }) => (
+    <details class="item">
+      <summary>
+        <span class="title" role="heading" aria-level="3" transition:name={`project-title-${data.slug}`}>{data.title.split(" — ")[0]}</span>
+        <span class="summary">{data.summary}</span>
+        <span class="toggle">
+          <span class="when-closed">{text.open} +</span>
+          <span class="when-open">{text.close} −</span>
+        </span>
+      </summary>
+
+      <div class="body">
+        {data.facts.length > 0 && <ProjectFacts facts={data.facts} />}
+        <div class="columns">
+          {data.videos && data.videos.length > 0 ? (
+            <div class="media">
+              {data.videos.map((video) => (
+                <figure>
+                  {video.label && <figcaption>{video.label}</figcaption>}
+                  <video controls muted playsinline preload="none" poster={video.poster} src={video.src} aria-label={video.label ?? data.title}></video>
+                </figure>
+              ))}
+            </div>
+          ) : data.cover ? (
+            <div class="media"><img src={data.cover} alt="" loading="lazy" /></div>
+          ) : null}
+
+          <div class="info">
+            <dl>
+              <div><dt>{text.role}</dt><dd>{data.role}</dd></div>
+              <div><dt>{text.year}</dt><dd>{data.year}</dd></div>
+              <div><dt>{text.stack}</dt><dd><ul>{data.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+            </dl>
+            <ProjectLinks lang={lang} links={data.links}>
+              <a class="case" href={localizedPath(lang, `projects/${data.slug}`)}>{text.full} →</a>
+            </ProjectLinks>
+          </div>
+        </div>
+      </div>
+    </details>
+  ))}
+</div>
+
+<script>
+  // Closing a project stops its videos.
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const item = event.target;
+      if (item instanceof HTMLDetailsElement && !item.open) {
+        item.querySelectorAll("video").forEach((video) => video.pause());
+      }
+    },
+    true,
+  );
+</script>
+
+<style>
+  .item { border-top: 1px solid var(--line-strong); }
+  .item:last-child { border-bottom: 1px solid var(--line-strong); }
+  summary { display: grid; gap: var(--space-3) var(--space-6); padding-block: var(--space-6); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .title { font: 800 clamp(2rem, 1rem + 4vw, 5rem)/0.92 var(--font-display); letter-spacing: var(--tracking-tight); transition: color var(--dur-ui) ease; }
+  .summary { max-width: var(--measure); color: var(--ink); }
+  .toggle { display: inline-flex; align-items: center; justify-self: start; min-height: var(--target-min); padding-inline: var(--space-4); border: 1px solid var(--ink); font: 600 var(--type-xs) var(--font-mono); text-transform: uppercase; white-space: nowrap; }
+  .when-open, .item[open] .when-closed { display: none; }
+  .item[open] .when-open { display: inline; }
+  .item[open] .toggle { background: var(--ink); color: var(--paper); }
+  .item[open] .title { color: var(--accent); }
+  .body { display: grid; gap: var(--space-6); padding-bottom: var(--space-7); }
+  .columns { display: grid; gap: var(--space-6); }
+  .media { display: grid; gap: var(--space-5); align-content: start; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: var(--space-2); font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; color: var(--ink-muted); }
+  video, .media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--paper-raised); }
+  .info { display: grid; gap: var(--space-5); align-content: start; }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  dl > div { padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  dt { font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; color: var(--ink-muted); }
+  dd { margin: 0; font-weight: 700; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+  li { padding: 0.25rem 0.5rem; border: 1px solid var(--line); font: 400 var(--type-xs) var(--font-mono); }
+  .case { display: inline-flex; align-items: center; min-height: var(--target-min); padding-inline: var(--space-4); background: var(--accent); color: var(--accent-ink); font: 600 var(--type-xs) var(--font-mono); text-transform: uppercase; text-decoration: none; }
+  @media (min-width: 62rem) {
+    summary { grid-template-columns: 5fr 5fr 2fr; align-items: center; }
+    .toggle { justify-self: end; }
+    .columns:has(.media) { grid-template-columns: 7fr 5fr; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover .title { color: var(--accent); }
+  }
+</style>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta "Retrato", portada de Juan Cruz Robledo</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    if (q.get("theme") === "dark") root.dataset.theme = "dark";
+    if (/^(verde|ultramar)$/.test(q.get("accent"))) root.dataset.accent = q.get("accent");
+  })();
+</script>
+<script src="../../brand.js" defer></script>
+<script src="../../assets/retrato-datos.js" defer></script>
+<script src="app.js" defer></script>
+<script src="scene.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#proyectos">Saltar a proyectos</a>
+
+<section class="hero" id="inicio" data-mode="yo">
+  <header class="top">
+    <a class="mark-logo" href="#inicio"><img src="../../assets/logo.svg" width="96" height="40" alt="jcr, logo provisional"></a>
+    <a class="mail" href="mailto:juancruzrobledo46@gmail.com">juancruzrobledo46@gmail.com</a>
+    <div class="tools">
+      <button type="button" disabled aria-label="Idioma: español. Inglés disponible en el sitio final">ES / EN</button>
+      <button type="button" id="theme">Tema</button>
+    </div>
+    <ul class="outs">
+      <li><a href="https://github.com/JuanCruzRobledo">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250">LinkedIn</a></li>
+      <li><a href="../../../public/cv/JuanCruzRobledo-2026.pdf">Descargar CV</a></li>
+    </ul>
+  </header>
+
+  <nav class="menu" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#metodo">Método</a>
+    <a href="#como">Cómo se hizo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <h1 class="name"><span class="first">Juan <br>Cruz<i>.</i></span> <span class="last">Robledo</span></h1>
+  <p class="role"><strong>Desarrollador backend e IA aplicada.</strong> <span>Construyo herramientas para desarrollar con agentes y enseño ese método en la UTN Mendoza.</span></p>
+  <p class="cv-small"><a class="btn btn-primary" href="../../../public/cv/JuanCruzRobledo-2026.pdf">Descargar CV</a></p>
+
+  <div class="scene" id="scene">
+    <div class="flat" aria-hidden="true">
+      <img class="flat-portrait for-light" src="../../assets/retrato-claro.png" alt="">
+      <img class="flat-portrait for-dark" src="../../assets/retrato-oscuro.png" alt="">
+      <svg class="flat-layers" viewBox="0 0 640 350">
+        <g data-layer="0"><path d="M240 212 l200 54 -200 54 -200 -54z M40 266 v18 l200 54 200 -54 v-18"/><text x="470" y="275">1 Entorno</text></g>
+        <g data-layer="1"><path d="M240 117 l200 54 -200 54 -200 -54z M40 171 v18 l200 54 200 -54 v-18"/><text x="470" y="180">2 Proyecto</text></g>
+        <g data-layer="2"><path d="M240 22 l200 54 -200 54 -200 -54z M40 76 v18 l200 54 200 -54 v-18"/><text x="470" y="85">3 Entrega</text></g>
+      </svg>
+    </div>
+    <div class="callouts" id="callouts" aria-hidden="true"></div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Detalle de la capa">
+    <div data-view="0">
+      <p class="count">1</p>
+      <h2>Entorno</h2>
+      <p class="lead">Lo que se instala para que el agente pueda trabajar.</p>
+      <ol class="parts" data-parts="0">
+        <li><button type="button" data-note="Claude Code, Codex, OpenCode y Antigravity. El instalador prepara el que elijas.">Agentes</button></li>
+        <li><button type="button" data-note="Procedimientos que el agente consulta para una tarea concreta, como fundar un proyecto o entregar un cambio.">Skills</button></li>
+        <li><button type="button" data-note="Instrucciones del agente y qué tiene permitido hacer.">Reglas y permisos</button></li>
+        <li><button type="button" data-note="Engram para memoria, OpenSpec para especificaciones y Context7 para documentación por MCP.">Herramientas y MCP</button></li>
+      </ol>
+    </div>
+    <div data-view="1">
+      <p class="count">2</p>
+      <h2>Proyecto</h2>
+      <p class="lead">Lo que se acuerda antes de programar.</p>
+      <ol class="parts" data-parts="1">
+        <li><button type="button" data-note="Problema, usuarios, restricciones y riesgos antes de construir.">Investigación</button></li>
+        <li><button type="button" data-note="Dominio, reglas y decisiones escritas para que cualquier agente las lea.">Base de conocimiento</button></li>
+        <li><button type="button" data-note="El roadmap ordena el trabajo y las instrucciones fijan cómo hacerlo.">Roadmap e instrucciones</button></li>
+        <li><button type="button" data-note="Sistema visual y maquetas aprobadas antes de programar la interfaz.">Diseño</button></li>
+      </ol>
+      <p class="extra">Opcional según el proyecto: ClickUp, trabajo en equipo y memoria compartida.</p>
+    </div>
+    <div data-view="2">
+      <p class="count">3</p>
+      <h2>Entrega</h2>
+      <div class="modes" role="group" aria-label="Modo de trabajo">
+        <button type="button" aria-pressed="true" data-mode="odd">ODD</button>
+        <button type="button" aria-pressed="false" data-mode="sdd">SDD</button>
+      </div>
+      <p class="lead" data-mode-text="odd">Organic Driven Development: trabajo acotado y reversible. Si crece, pasa a SDD.</p>
+      <p class="lead" data-mode-text="sdd">Spec-Driven Development: cambios que piden un contrato escrito.</p>
+      <ol class="parts" data-parts="odd">
+        <li><button type="button" data-note="Alcance y criterio de aceptación.">Acordar</button></li>
+        <li><button type="button" data-note="Se trabaja dentro de lo acordado.">Implementar</button></li>
+        <li><button type="button" data-note="Resultados y límites de lo comprobado.">Verificar</button></li>
+        <li><button type="button" data-note="Evidencia y continuidad, con un traspaso si hace falta.">Entregar</button></li>
+      </ol>
+      <ol class="parts" data-parts="sdd">
+        <li><button type="button" data-note="Entender el problema y leer el código.">Explorar</button></li>
+        <li><button type="button" data-note="Propuesta, especificaciones, diseño y tareas.">Proponer</button></li>
+        <li><button type="button" data-note="Implementar contra lo acordado.">Aplicar</button></li>
+        <li><button type="button" data-note="Criterios, pruebas y evidencia.">Verificar</button></li>
+        <li><button type="button" data-note="Cerrar el cambio y dejar vigentes las especificaciones.">Archivar</button></li>
+      </ol>
+      <p class="extra">En los dos: memoria entre sesiones, subagentes, autonomía según el riesgo y verificación.</p>
+    </div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </aside>
+
+  <div class="dock">
+    <div class="selector" role="group" aria-label="Qué mostrar">
+      <button type="button" aria-pressed="true" data-go="yo">Yo</button>
+      <button type="button" aria-pressed="false" data-go="0"><b>1</b> Entorno</button>
+      <button type="button" aria-pressed="false" data-go="1"><b>2</b> Proyecto</button>
+      <button type="button" aria-pressed="false" data-go="2"><b>3</b> Entrega</button>
+    </div>
+    <p class="hint" data-hint="yo"><span class="pointer-only">Mové el cursor. </span>Elegí una capa y mi retrato se convierte en mi método.</p>
+    <p class="hint" data-hint="capa">Tocá una pieza o arrastrá para girar.</p>
+  </div>
+  <p class="where">Mendoza, Argentina<br>Semi senior · LatAm</p>
+  <div class="view-tools">
+    <button type="button" id="reset" hidden>Centrar</button>
+    <button type="button" id="toggle-view" hidden>Vista plana</button>
+  </div>
+</section>
+
+<main>
+  <section class="block" id="proyectos">
+    <h2 class="title">Proyectos</h2>
+
+    <article class="work work-main">
+      <div>
+        <h3>Active Stack</h3>
+        <p>Instalador en Go que prepara agentes de IA para trabajar con un método. Es la herramienta detrás de las tres capas.</p>
+        <p class="links"><a class="btn btn-primary" href="https://github.com/Group-Active-IA/active-stack">Ver el código</a><a href="https://active-stack-guia-equipo.vercel.app">Guía</a><a href="https://active-stack-landing.vercel.app">Sitio</a></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Mis commits</dt><dd class="big">314<small>de 485</small></dd></div>
+        <div><dt>PR fusionados míos</dt><dd class="big">76<small>de 102</small></dd></div>
+        <div><dt>Archivos de test</dt><dd class="big">354<small>al 30/11/2026</small></dd></div>
+        <div><dt>Mi rol</dt><dd>Product Manager y arquitecto</dd></div>
+        <div><dt>Equipo</dt><dd>8 colaboradores</dd></div>
+        <div><dt>Estado</dt><dd>Repositorio público</dd></div>
+      </dl>
+    </article>
+
+    <article class="work">
+      <h3>Active IA</h3>
+      <p>Corrección de trabajos prácticos con un agente y revisión humana. Lideré el diseño; la implementación fue compartida.</p>
+      <p class="links"><a href="https://github.com/JuanCruzRobledo/active-ia-correcion-automatica">Código</a></p>
+    </article>
+    <article class="work">
+      <h3>Roch Automotores</h3>
+      <p>Gestión de turnos, vehículos e historial para un taller mecánico.</p>
+      <p class="links"><a href="https://roch-automotores.vercel.app">Demo</a></p>
+    </article>
+    <article class="work">
+      <h3>ElBuenSabor</h3>
+      <p>Proyecto académico en equipo de 4: desarrollé el backend en Java y Spring Boot.</p>
+      <p class="links"><span>Sin enlace a código</span></p>
+    </article>
+    <article class="work">
+      <h3>MetalLiniers</h3>
+      <p>Página bilingüe con un modelo 3D para una empresa metalúrgica.</p>
+      <p class="links"><a href="https://metal-liniers.vercel.app">Demo</a></p>
+    </article>
+  </section>
+
+  <section class="block" id="metodo">
+    <h2 class="title">Método</h2>
+    <ol class="method">
+      <li><h3>Entorno</h3><p>Agentes (Claude Code, Codex, OpenCode, Antigravity), skills, reglas y permisos, y herramientas por MCP: Engram, OpenSpec y Context7.</p></li>
+      <li><h3>Proyecto</h3><p>Investigación, base de conocimiento, roadmap, instrucciones del agente y diseño. Según el caso, ClickUp, equipo y memoria compartida.</p></li>
+      <li><h3>Entrega</h3><p>ODD para trabajo acotado: acordar, implementar, verificar, entregar. SDD para cambios con contrato: explorar, proponer, aplicar, verificar, archivar. En los dos, memoria, subagentes, autonomía según el riesgo y verificación.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" id="como">
+    <h2 class="title">Cómo se hizo</h2>
+    <dl class="record">
+      <div><dt>Modo</dt><dd>ODD, porque es un trabajo acotado con aceptación clara.</dd></div>
+      <div><dt>Alcance</dt><dd>Que alguien entienda en una pantalla qué hago y pueda comprobarlo.</dd></div>
+      <div><dt>Decisiones</dt><dd>Mi retrato como protagonista, el método en tres capas y una versión plana que se lee sin 3D.</dd></div>
+      <div><dt>Verificación</dt><dd>(TBD) Se completa con lo comprobado al implementar.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>Hablemos<i>.</i></h2>
+  <p>Busco un puesto semi senior de backend con IA.</p>
+  <p class="links"><a class="btn btn-primary" href="mailto:juancruzrobledo46@gmail.com">Escribirme</a><a href="https://github.com/JuanCruzRobledo">GitHub</a><a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250">LinkedIn</a></p>
+</footer>
+
+<div class="swatch" role="group" aria-label="Probar color de acento (solo en la maqueta)">
+  <span>Color a elegir</span>
+  <button type="button" data-accent="" aria-pressed="true" title="Bermellón">A</button>
+  <button type="button" data-accent="verde" aria-pressed="false" title="Verde">B</button>
+  <button type="button" data-accent="ultramar" aria-pressed="false" title="Ultramar">C</button>
+</div>
+</body>
+</html>

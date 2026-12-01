@@ -3,8 +3,8 @@ title: "ElBuenSabor — Sistema de pedidos para restaurante"
 slug: "elbuensabor"
 lang: "es"
 year: 2025
-role: "Backend developer"
-summary: "API REST con arquitectura hexagonal, autenticación JWT/OAuth2, integración de pagos con MercadoPago y comunicación en tiempo real con WebSockets."
+role: "Backend en un equipo de 4 · proyecto académico"
+summary: "Backend en Java y Spring Boot para un sistema de pedidos de una hamburguesería: autenticación con JWT y Google, pagos con MercadoPago, facturas en PDF y avisos en tiempo real con WebSockets."
 stack:
   - "Java 17"
   - "Spring Boot"
@@ -16,11 +16,10 @@ stack:
   - "Swagger"
   - "WebSockets"
   - "MercadoPago SDK"
+  - "JasperReports"
 tags:
   - "Backend"
-  - "Producción"
-links:
-  repo: "https://github.com/JuanCruzRobledo/ElBuenSaborBack"
+  - "Proyecto académico"
 cover: "/posters/elbuensabor.jpg"
 videos:
   - src: "/videos/elbuensabor.mp4"
@@ -30,32 +29,29 @@ videos:
     poster: "/posters/elbuensabor.jpg"
     label: "Vista administrador"
 featured: true
-order: 1
+order: 4
 ---
 
 ## El problema
 
-Un restaurante necesitaba un sistema único que cubriera dos flujos completamente distintos: el cliente final (pedidos online, pagos, facturación) y la gestión interna (empleados, stock, estadísticas, seguimiento en tiempo real). La complejidad estaba en que ambos módulos compartían entidades de dominio pero tenían reglas de negocio y permisos muy distintos.
+Proyecto de la facultad: un sistema de pedidos y gestión para una hamburguesería, con dos usos distintos. El cliente arma su pedido y paga; el local administra empleados, productos, stock, estadísticas y el estado de los pedidos.
+
+Fuimos cuatro integrantes. Yo me ocupé del backend; mis tres compañeras y compañeros, del frontend.
 
 ## Decisiones técnicas
 
-**Arquitectura hexagonal.** Separé el dominio de la infraestructura para que las reglas de negocio (cálculo de precios, estados de pedido, validación de stock) fueran independientes de Spring, MySQL y MercadoPago. Esto permite testear el dominio sin levantar el contexto completo de Spring Boot y dejar la puerta abierta a cambiar adapters sin tocar el corazón.
+**Capas y puertos.** El código se organiza en dominio, aplicación e infraestructura, con puertos de repositorio definidos en el dominio, siguiendo la arquitectura hexagonal.
 
-**Autenticación dual JWT + OAuth2.** Los clientes se loguean con email/contraseña (JWT con refresh) o cuenta de Google (OAuth2). Spring Security se configuró para que ambos flujos generen el mismo `UserPrincipal`, simplificando los controllers.
+**Dos formas de ingreso, un mismo token.** El cliente entra con usuario y contraseña o con su cuenta de Google (OAuth2). La API trabaja sin sesión en el servidor y valida un JWT que llega por encabezado o por cookie.
 
-**Pagos con MercadoPago + WebHooks.** El flujo de pago crea una preferencia, redirige al checkout, y el resultado vuelve por webhook firmado. Implementé verificación de firma y idempotencia por `external_reference` para evitar dobles cargos cuando MercadoPago reintenta.
+**Pagos con MercadoPago.** El backend crea la preferencia de pago con el detalle del pedido. Cuando llega la notificación, consulta el estado del pago a MercadoPago antes de actualizar el pedido; si fue rechazado, libera el stock reservado.
 
-**Tiempo real con WebSockets.** El módulo administrador necesitaba ver pedidos entrantes sin recargar. Usé STOMP sobre WebSocket con un broker simple en memoria. Los clientes admin se suscriben a `/topic/pedidos` y reciben actualizaciones cuando un pedido cambia de estado.
+**Avisos en tiempo real.** Con STOMP sobre WebSocket y un broker en memoria, el backend publica pedidos nuevos, pagos y cambios de estado.
 
-**PDF de facturación.** Para generación de comprobantes, integré una librería de templating sobre HTML+CSS y la convierto a PDF on-the-fly. Las facturas se firman con un identificador único y se guardan en disco para auditoría.
+**Facturas en PDF.** Se generan a pedido con JasperReports.
 
-## Resultado
+## Qué haría distinto hoy
 
-El sistema cubre el ciclo completo: cliente entra, arma el pedido, paga con MercadoPago, descarga su factura PDF, y el restaurante ve todo en tiempo real desde el panel admin con control de stock automático. La separación hexagonal pagó dividendos cuando hubo que agregar un segundo método de pago: solo tocó el adapter, el dominio quedó intacto.
-
-## Lo que aprendí
-
-- **Spring Security con dos flujos paralelos** requiere ordenar bien la cadena de filtros. Un `OAuth2LoginConfigurer` mal posicionado rompe el JWT.
-- **WebSockets con autenticación** no es trivial: el handshake HTTP lleva el JWT en query string, pero los frames STOMP posteriores necesitan re-validarse. Implementé un `ChannelInterceptor` para eso.
-- **MercadoPago** manda webhooks con bastante latencia y reintentos. Sin idempotencia, los dobles cobros aparecen.
-- **MapStruct** acelera mucho los mapeos DTO ↔ Entity, pero hay que tener cuidado con las relaciones lazy: si no las inicializás antes del mapeo, MapStruct dispara N+1 queries silenciosas.
+- Verificar la firma de las notificaciones de pago y evitar que una repetida genere otra factura.
+- Que la capa de aplicación dependa solo de los puertos: hoy usa implementaciones y entidades de persistencia.
+- Escribir pruebas de las reglas de pedidos y stock, que casi no tienen.

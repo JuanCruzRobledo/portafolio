@@ -7,9 +7,11 @@ type Dict = Record<string, string>;
 export const ui: Record<Lang, Dict> = {
   es: {
     "site.title": "Juan Cruz Robledo",
+    "site.homeTitle": "Juan Cruz Robledo — Desarrollador backend e IA aplicada",
+    "site.ogImageAlt": "Juan Cruz Robledo, desarrollador backend e IA aplicada",
     "site.role": "Desarrollador. Soluciones a medida con backend, frontend, automatizaciones e IA.",
     "site.description":
-      "Diseño y construyo soluciones a medida: aplicaciones web, sistemas de gestión, automatizaciones e integraciones con IA. Para empresas que necesitan ingeniería sólida y para personas que necesitan que su idea se vuelva un producto que funciona.",
+      "Desarrollador backend e IA aplicada en Mendoza. Construyo herramientas para desarrollar con agentes de IA y enseño ese método en la UTN.",
 
     "nav.home": "Inicio",
     "nav.projects": "Trabajos",
@@ -53,7 +55,7 @@ export const ui: Record<Lang, Dict> = {
     "about.title":
       "Dos vidas que se retroalimentan: enseñar y construir.",
     "about.lede":
-      "Soy Técnico Universitario en Programación por la UTN. Como tutor acompaño a estudiantes de Programación II (Java) y Programación III (React); en clase también dicto contenido propio sobre metodología SDD y uso profesional de IA. En paralelo construyo backends para producción con Java + Spring Boot y trabajo con un pipeline agéntico de sub-agentes, OpenSpec y memoria persistente. Cada práctica le pone presión a la otra.",
+      "Soy Técnico Universitario en Programación por la UTN. Como tutor acompaño a estudiantes de Programación II (Java) y Programación III (React); en clase también dicto contenido propio sobre metodología SDD y uso profesional de IA. En paralelo construyo backends con Java + Spring Boot y trabajo con un pipeline agéntico de sub-agentes, OpenSpec y memoria persistente. Cada práctica le pone presión a la otra.",
 
     "about.teach.eyebrow": "Enseño",
     "about.teach.programming.title": "Profesor y tutor en la UTN",
@@ -75,7 +77,7 @@ export const ui: Record<Lang, Dict> = {
     "about.build.eyebrow": "Construyo",
     "about.build.backend.title": "APIs REST en Java + Spring Boot",
     "about.build.backend.body":
-      "Diseño backends con arquitectura hexagonal, autenticación JWT/OAuth2, integraciones de pago (MercadoPago) y comunicación en tiempo real con WebSockets. Es el stack que vengo trabajando desde la cursada y llevé a producción.",
+      "Diseño backends con arquitectura hexagonal, autenticación JWT/OAuth2, integraciones de pago (MercadoPago) y comunicación en tiempo real con WebSockets. Es el stack en el que me formé en la cursada y que apliqué en ElBuenSabor.",
     "about.build.backend.point1":
       "Stack: Java 17, Spring Boot, MySQL, Hibernate, MapStruct, Swagger.",
     "about.build.backend.point2":
@@ -114,7 +116,7 @@ export const ui: Record<Lang, Dict> = {
     "skills.pivot.eyebrow": "Hacia dónde voy",
     "skills.pivot.title": "AI Engineer — formación en curso",
     "skills.pivot.body":
-      "Mi base es backend Java + Spring Boot llevado a producción. Sumo formación enfocada en ingeniería de aplicaciones LLM: sistemas con recuperación de información, evaluación automática de calidad y operación multi-proveedor. La meta no es reemplazar el rigor de backend; es extenderlo a sistemas con modelos en el flujo crítico.",
+      "Mi base es backend con Java + Spring Boot. Sumo formación enfocada en ingeniería de aplicaciones LLM: sistemas con recuperación de información, evaluación automática de calidad y operación multi-proveedor. La meta no es reemplazar el rigor de backend; es extenderlo a sistemas con modelos en el flujo crítico.",
     "skills.pivot.point.rag":
       "RAG productivo: chunking, embeddings, reranking, pgvector.",
     "skills.pivot.point.evals":
@@ -126,7 +128,7 @@ export const ui: Record<Lang, Dict> = {
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Trabajos",
-    "projects.title": "Backend en producción y experimentos agénticos.",
+    "projects.title": "Proyectos backend y herramientas con IA.",
     "projects.viewAll": "Ver todos los trabajos",
     "projects.empty": "Pronto vas a ver más trabajos acá.",
     "projects.pageTitle": "Trabajos",
@@ -164,9 +166,11 @@ export const ui: Record<Lang, Dict> = {
   },
   en: {
     "site.title": "Juan Cruz Robledo",
+    "site.homeTitle": "Juan Cruz Robledo — Backend developer, applied AI",
+    "site.ogImageAlt": "Juan Cruz Robledo, backend developer and applied AI",
     "site.role": "Developer. Custom solutions across backend, frontend, automation, and AI.",
     "site.description":
-      "I design and build custom solutions: web apps, management systems, automations, and AI integrations. For companies that need solid engineering and for people who need their idea to become a product that works.",
+      "Backend developer working with applied AI, based in Mendoza. I build tools for developing with AI agents and teach that method at UTN.",
 
     "nav.home": "Home",
     "nav.projects": "Work",
@@ -209,7 +213,7 @@ export const ui: Record<Lang, Dict> = {
     "about.eyebrow": "About",
     "about.title": "Two practices that compound: teaching and building.",
     "about.lede":
-      "I hold the Programming Technician degree from UTN (Universidad Tecnológica Nacional, Argentina). As a tutor I support students through Programming II (Java) and Programming III (React); I also teach my own modules on SDD methodology and professional AI use. In parallel I ship production backends in Java + Spring Boot and run my own agentic pipeline with sub-agents, OpenSpec, and persistent memory. Each practice keeps the other honest.",
+      "I hold the Programming Technician degree from UTN (Universidad Tecnológica Nacional, Argentina). As a tutor I support students through Programming II (Java) and Programming III (React); I also teach my own modules on SDD methodology and professional AI use. In parallel I build backends in Java + Spring Boot and run my own agentic pipeline with sub-agents, OpenSpec, and persistent memory. Each practice keeps the other honest.",
 
     "about.teach.eyebrow": "Teach",
     "about.teach.programming.title": "Lecturer and tutor at UTN",
@@ -231,7 +235,7 @@ export const ui: Record<Lang, Dict> = {
     "about.build.eyebrow": "Build",
     "about.build.backend.title": "REST APIs in Java + Spring Boot",
     "about.build.backend.body":
-      "I design backends with hexagonal architecture, JWT/OAuth2 auth, payment integrations (MercadoPago), and real-time communication over WebSockets. The stack I have been refining since university and shipped to production.",
+      "I design backends with hexagonal architecture, JWT/OAuth2 auth, payment integrations (MercadoPago), and real-time communication over WebSockets. The stack I trained in at university and applied in ElBuenSabor.",
     "about.build.backend.point1":
       "Stack: Java 17, Spring Boot, MySQL, Hibernate, MapStruct, Swagger.",
     "about.build.backend.point2":
@@ -270,7 +274,7 @@ export const ui: Record<Lang, Dict> = {
     "skills.pivot.eyebrow": "Where I'm heading",
     "skills.pivot.title": "AI Engineer — training in progress",
     "skills.pivot.body":
-      "My base is backend Java + Spring Boot in production. On top of that I'm focused on LLM application engineering: retrieval systems, automated quality evaluation, and multi-provider operation. The goal isn't to replace backend rigor; it's to extend it to systems with models in the critical path.",
+      "My base is Java + Spring Boot backend development. On top of that I'm focused on LLM application engineering: retrieval systems, automated quality evaluation, and multi-provider operation. The goal isn't to replace backend rigor; it's to extend it to systems with models in the critical path.",
     "skills.pivot.point.rag":
       "Production RAG: chunking, embeddings, reranking, pgvector.",
     "skills.pivot.point.evals":
@@ -282,7 +286,7 @@ export const ui: Record<Lang, Dict> = {
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Work",
-    "projects.title": "Production backends and agentic experiments.",
+    "projects.title": "Backend projects and AI tooling.",
     "projects.viewAll": "View all work",
     "projects.empty": "More work coming soon.",
     "projects.pageTitle": "Work",
