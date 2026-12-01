@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Cómo se hizo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../src/styles/tokens.css">
+<link rel="stylesheet" href="../../../src/styles/site.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="home">
+<section class="section" id="proyectos">
+  <article class="row work" id="este-portfolio">
+    <h3 data-en="This portfolio">Este portfolio</h3>
+    <div class="body">
+      <p data-en="Built with my method: an own design system, mockups approved before coding and verification before publishing.">Hecho con mi método: sistema de diseño propio, maquetas aprobadas antes de programar y verificación antes de publicar.</p>
+      <p class="mono"><b data-en="My role:">Mi rol:</b> <span data-en="Decisions and approval · built with agents · 2026">Decisiones y aprobación · implementación con agentes · 2026</span></p>
+      <p class="mono stack">Astro · Three.js · Tailwind CSS</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/3" data-en="View the changes ↗">Ver los cambios ↗</a>
+      <a class="link" href="https://github.com/JuanCruzRobledo/portafolio" data-en="Repository ↗">Repositorio ↗</a>
+    </div>
+    <details class="work-more proof-case" open>
+      <summary data-en="How it was made">Cómo se hizo</summary>
+      <div>
+        <ol class="steps">
+          <li>
+            <h4 data-en="I define">Defino</h4>
+            <p data-en="Goal and acceptance criteria before starting: one screen should make clear what I do, and let you check it. I work in ODD mode.">Objetivo y criterio de aceptación antes de empezar: que se entienda en una pantalla qué hago y que se pueda comprobar. Trabajo en modo ODD.</p>
+          </li>
+          <li>
+            <h4 data-en="I design">Diseño</h4>
+            <p data-en="An own visual system and clickable mockups. I compare alternatives and approve before coding.">Sistema visual propio y maquetas navegables. Comparo alternativas y apruebo antes de programar.</p>
+          </li>
+          <li>
+            <h4 data-en="I build">Implemento</h4>
+            <p data-en="Agents build against the approved mockup. Changes land through pull requests.">Los agentes construyen contra la maqueta aprobada. Los cambios entran por pull request.</p>
+          </li>
+          <li>
+            <h4 data-en="I verify">Verifico</h4>
+            <p data-en="Build and browser walkthrough at several screen sizes, in Spanish and English, also without 3D.">Compilación y recorrido en navegador a varios tamaños, en español e inglés, también sin 3D.</p>
+          </li>
+        </ol>
+
+        <div class="evolution media">
+          <h4 data-en="How the design evolved">La evolución del diseño</h4>
+          <figure>
+            <figcaption class="mono" data-en="01 · Exploration: the method as a diagram">01 · Exploración: el método como diagrama</figcaption>
+            <img src="../../../public/portfolio/antes.jpg" width="1440" height="715" alt="Primera propuesta: nombre a la izquierda y el método como tres capas planas">
+          </figure>
+          <figure>
+            <figcaption class="mono" data-en="02 · Iteration: my portrait takes the lead">02 · Iteración: el retrato toma el lugar central</figcaption>
+            <img src="../../../public/portfolio/despues.jpg" width="1440" height="900" alt="Segunda propuesta: retrato en puntos en el centro y el nombre a los costados">
+          </figure>
+          <figure>
+            <figcaption class="mono" data-en="03 · Published: the portrait turns into the method">03 · Publicada: el retrato se convierte en el método</figcaption>
+            <img src="img/publicada.jpg" width="1440" height="900" alt="Versión publicada: las capas del método en 3D junto a la explicación del paso">
+          </figure>
+        </div>
+
+        <p class="next mono"><b data-en="Next check:">Próxima verificación:</b> <span data-en="real devices and screen reader.">dispositivos reales y lector de pantalla.</span></p>
+      </div>
+    </details>
+  </article>
+</section>
+</main>
+<script>
+  // ?lang=en and ?theme=dark switch the preview.
+  const query = new URLSearchParams(location.search);
+  if (query.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+  if (query.get("lang") === "en") {
+    document.documentElement.lang = "en";
+    document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+  }
+</script>
+</body>
+</html>
