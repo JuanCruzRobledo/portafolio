@@ -1,0 +1,25 @@
+---
+// External links of a project, shared by the list and the case page.
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  links?: { repo?: string; demo?: string; site?: string; guide?: string; case?: string };
+}
+
+const { lang, links = {} } = Astro.props;
+const labels = lang === "es"
+  ? { demo: "Ver demo", repo: "Repositorio", site: "Sitio", guide: "Guía", case: "Más información" }
+  : { demo: "View demo", repo: "Repository", site: "Website", guide: "Guide", case: "More" };
+const items = (["demo", "repo", "site", "guide", "case"] as const).filter((key) => links[key]);
+---
+
+<p class="links">
+  <slot />
+  {items.map((key) => <a href={links[key]} target="_blank" rel="noopener noreferrer">{labels[key]} ↗</a>)}
+</p>
+
+<style>
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0; }
+  .links > a:not(.case) { display: inline-flex; align-items: center; min-height: var(--target-min); font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; text-underline-offset: 3px; color: var(--ink); }
+</style>

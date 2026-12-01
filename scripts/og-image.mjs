@@ -1,24 +1,26 @@
 // Generates public/og.png, the 1200x630 card shown when the site is shared.
 // Run: node scripts/og-image.mjs
 import { writeFileSync } from "node:fs";
-import { Resvg } from "@resvg/resvg-js";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
-const font = "Segoe UI, Inter, Helvetica, Arial, sans-serif";
+const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+const font = "Helvetica Neue, Arial, sans-serif";
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0B0E14"/>
-  <rect x="96" y="150" width="72" height="8" rx="4" fill="#4A78BD"/>
-  <g font-family="${font}">
-    <text x="92" y="282" font-size="84" font-weight="700" fill="#F2F4F8">Juan Cruz Robledo</text>
-    <text x="96" y="358" font-size="40" font-weight="600" fill="#9BB8E2">Desarrollador backend · IA aplicada</text>
-    <text x="96" y="416" font-size="28" fill="#A7AFBD">Java · Spring Boot · Docencia en UTN</text>
-    <text x="96" y="548" font-size="26" fill="#A7AFBD">juancruzrobledo.com.ar</text>
+const text = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <g font-family="${font}" fill="#131313">
+    <text x="72" y="250" font-size="132" font-weight="800" letter-spacing="-5">Juan</text>
+    <text x="72" y="370" font-size="132" font-weight="800" letter-spacing="-5">Cruz<tspan fill="#b32e04">.</tspan></text>
+    <text x="76" y="446" font-size="34" font-weight="700">Desarrollador backend e IA aplicada</text>
+    <text x="76" y="560" font-size="26" fill="#484843">juancruzrobledo.com.ar</text>
   </g>
 </svg>`;
 
-const png = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: "Segoe UI" } })
-  .render()
-  .asPng();
+const portrait = await sharp(path("../public/retrato/retrato-claro.png")).resize({ height: 630 }).png().toBuffer();
+const png = await sharp({ create: { width: 1200, height: 630, channels: 4, background: "#e8e8e4" } })
+  .composite([{ input: portrait, left: 630, top: 0 }, { input: Buffer.from(text), left: 0, top: 0 }])
+  .png()
+  .toBuffer();
 
-writeFileSync(new URL("../public/og.png", import.meta.url), png);
+writeFileSync(path("../public/og.png"), png);
 console.log(`public/og.png written (${png.length} bytes)`);

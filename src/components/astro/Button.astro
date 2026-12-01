@@ -35,7 +35,7 @@ const base =
 const variantStyle = (() => {
   switch (variant) {
     case "primary":
-      return "text-white shadow-md hover:opacity-95 active:scale-[0.98]";
+      return "uppercase font-mono text-xs hover:opacity-90 active:scale-[0.98]";
     case "secondary":
       return "text-fg hover:text-fg active:scale-[0.98]";
     case "ghost":
@@ -45,9 +45,9 @@ const variantStyle = (() => {
 
 const inlineStyle =
   variant === "primary"
-    ? "background: var(--brand-500); box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.12);"
+    ? "background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);"
     : variant === "secondary"
-      ? "background: var(--glass-2); border: 1px solid var(--hairline); backdrop-filter: blur(var(--blur-md));"
+      ? "border: 1px solid var(--ink);"
       : "";
 
 const targetAttrs =

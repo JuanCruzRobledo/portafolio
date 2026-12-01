@@ -1,9 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 @import "./tokens.css";
 
 /* ============================================================
-   Tailwind v4 — map Active IA tokens to utility classes.
+   Tailwind v4 — map the design tokens to utility classes.
    `@theme inline` keeps utilities pointing at CSS vars,
    so theme switching just toggles `data-theme` on <html>.
    ============================================================ */
@@ -81,16 +80,44 @@
   --ease-spring: var(--ease-spring);
 }
 
-/* Theme transition — let the canvas crossfade when toggling. */
-html {
-  color-scheme: dark;
-  transition: background var(--dur-normal) var(--ease-out);
-}
-html[data-theme="light"] {
-  color-scheme: light;
+/* Base type sits in a layer so utility classes can still override it. */
+@layer base {
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  html, body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-normal);
+    color: var(--fg-1);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-snug);
+    color: var(--fg-1);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--fs-h1); letter-spacing: var(--tracking-tight); }
+  h2 { font-size: var(--fs-h2); }
+  h3 { font-size: var(--fs-h3); }
+  h4 { font-size: var(--fs-h4); }
+  p { color: var(--fg-2); }
+  .eyebrow {
+    font: 400 var(--fs-caption) var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--fg-3);
+  }
+  small, .caption { font-size: var(--fs-caption); color: var(--fg-3); }
+  code, kbd, .mono { font-family: var(--font-mono); font-size: 0.92em; }
 }
 
-/* Reduced motion — respect the user. */
+/* Reduced motion: respect the user. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -102,15 +129,12 @@ html[data-theme="light"] {
   }
 }
 
-/* Selection — soft brand tint. */
 ::selection {
-  background: rgba(74, 120, 189, 0.28);
-  color: var(--fg-1);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* Focus ring fallback — glass-friendly soft ring. */
 :focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-glow);
-  border-radius: var(--r-md);
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: 2px;
 }

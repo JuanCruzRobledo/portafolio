@@ -1,0 +1,55 @@
+---
+title: "Active Stack — Método instalable para desarrollar con agentes de IA"
+slug: "active-stack"
+lang: "es"
+year: 2026
+role: "Product Manager y arquitecto, en un equipo de 8 colaboradores"
+summary: "Instalador en Go que prepara agentes de IA para trabajar con un método. Es la base de lo que enseño sobre desarrollo con IA en la UTN Mendoza."
+stack:
+  - "Go"
+  - "Bubbletea (TUI)"
+  - "Claude Code"
+  - "Codex"
+  - "OpenSpec"
+  - "Engram"
+  - "MCP"
+tags:
+  - "Backend"
+  - "IA aplicada"
+  - "Código abierto"
+facts:
+  - { label: "Mis commits", value: "314", note: "de 485 · 30/11/2026" }
+  - { label: "PR fusionados míos", value: "76", note: "de 102" }
+  - { label: "Archivos de test", value: "354" }
+  - { label: "Changes archivados", value: "34", note: "con OpenSpec" }
+  - { label: "Licencia", value: "MIT" }
+  - { label: "Estado", value: "Repositorio público" }
+links:
+  repo: "https://github.com/Group-Active-IA/active-stack"
+  guide: "https://active-stack-guia-equipo.vercel.app"
+  site: "https://active-stack-landing.vercel.app"
+featured: true
+order: 1
+---
+
+## El problema
+
+Los agentes de IA escriben código rápido, pero sin contexto, límites ni un proceso cada sesión empieza de cero. Active Stack no corre dentro de la aplicación: configura el entorno del agente para que trabaje con método.
+
+## Cómo está armado
+
+**Un binario con un catálogo.** Un único ejecutable en Go lleva embebido el catálogo de arneses: cada módulo declara qué hace, qué necesita y con qué agentes funciona.
+
+**Tres tipos de arnés.** Skills (procedimientos que el agente consulta), configuraciones (instrucciones y permisos) y herramientas externas, como Engram para memoria, OpenSpec para especificaciones y Context7 para documentación por MCP.
+
+**Cuidado con lo del usuario.** Antes de escribir en la configuración hace una copia de seguridad.
+
+## Las tres capas
+
+1. **Entorno:** instalar skills, reglas y herramientas en el agente elegido: Claude Code, Codex, OpenCode o Antigravity.
+2. **Proyecto:** fundarlo con investigación, base de conocimiento, roadmap, instrucciones y diseño.
+3. **Entrega:** encarar cada trabajo en ODD, si es acotado, o en SDD, si necesita un contrato escrito. La elección guiada se distribuye para Claude Code y Codex.
+
+## Equipo
+
+Lo construye Group Active IA. Mi parte es la dirección de producto y la arquitectura; las cifras de arriba salen del repositorio y se pueden comprobar.

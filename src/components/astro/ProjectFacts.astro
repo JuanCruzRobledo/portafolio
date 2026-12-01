@@ -1,0 +1,27 @@
+---
+// Checkable figures of a project, set in the dotted face.
+interface Props {
+  facts: Array<{ label: string; value: string; note?: string }>;
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="facts">
+  {facts.map((fact) => (
+    <div>
+      <dt>{fact.label}</dt>
+      <dd class:list={[{ big: /^\d+$/.test(fact.value) }]}>{fact.value}{fact.note && <small>{fact.note}</small>}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .facts div { min-width: 0; padding: var(--space-3) var(--space-4); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  dt, small { font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; color: var(--ink-muted); }
+  dd { margin: 0; font-weight: 700; }
+  dd.big { font: 900 3.25rem/1 var(--font-dot); }
+  small { display: block; }
+  @media (min-width: 62rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+</style>

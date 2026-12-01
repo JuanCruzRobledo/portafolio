@@ -7,10 +7,11 @@ type Dict = Record<string, string>;
 export const ui: Record<Lang, Dict> = {
   es: {
     "site.title": "Juan Cruz Robledo",
+    "site.homeTitle": "Juan Cruz Robledo — Desarrollador backend e IA aplicada",
     "site.ogImageAlt": "Juan Cruz Robledo, desarrollador backend e IA aplicada",
     "site.role": "Desarrollador. Soluciones a medida con backend, frontend, automatizaciones e IA.",
     "site.description":
-      "Diseño y construyo soluciones a medida: aplicaciones web, sistemas de gestión, automatizaciones e integraciones con IA. Para empresas que necesitan ingeniería sólida y para personas que necesitan que su idea se vuelva un producto que funciona.",
+      "Desarrollador backend e IA aplicada en Mendoza. Construyo herramientas para desarrollar con agentes de IA y enseño ese método en la UTN.",
 
     "nav.home": "Inicio",
     "nav.projects": "Trabajos",
@@ -165,10 +166,11 @@ export const ui: Record<Lang, Dict> = {
   },
   en: {
     "site.title": "Juan Cruz Robledo",
+    "site.homeTitle": "Juan Cruz Robledo — Backend developer, applied AI",
     "site.ogImageAlt": "Juan Cruz Robledo, backend developer and applied AI",
     "site.role": "Developer. Custom solutions across backend, frontend, automation, and AI.",
     "site.description":
-      "I design and build custom solutions: web apps, management systems, automations, and AI integrations. For companies that need solid engineering and for people who need their idea to become a product that works.",
+      "Backend developer working with applied AI, based in Mendoza. I build tools for developing with AI agents and teach that method at UTN.",
 
     "nav.home": "Home",
     "nav.projects": "Work",
