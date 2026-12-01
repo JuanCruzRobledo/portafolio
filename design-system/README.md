@@ -16,6 +16,8 @@ Approval: approved (2026-11-30, by user)
 
 El protagonista es la persona. El retrato se dibuja con puntos cuadrados dentro de una caja de alambre, gira con el cursor y, al elegir una capa, **los mismos puntos** se reordenan y forman el método en tres capas (entorno, proyecto y entrega con ODD o SDD). Alrededor: el nombre partido en dos, interfaz en letra monoespaciada y un solo color de acento. Se conserva de las revisiones anteriores la evidencia por proyecto y el registro "Cómo se hizo". Fuente del método: [guía de Active Stack](https://active-stack-guia-equipo.vercel.app), basada en la versión 0.9.1.
 
+Composición vigente: maqueta [`portada-scroll-3d`](mockups/portada-scroll-3d/README.md), aprobada por el usuario el 01/12/2026. Reemplaza a `rediseno-retrato`. Sin cambios en tokens ni en la revisión.
+
 ## Fuentes
 
 | Qué | De dónde |
