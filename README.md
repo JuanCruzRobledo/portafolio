@@ -1,12 +1,12 @@
 # Portafolio — Juan Cruz Robledo
 
-Backend engineer. Agentic by methodology, not by shortcut.
+Backend developer, applied AI.
 
 ## Stack
 
 - **Astro 5** (static output, view transitions)
-- **React 19** islands for interactive bits (theme toggle, lang switcher, mobile nav)
-- **Tailwind v4** via `@tailwindcss/vite`, tokens mapped from the Active IA design system with `@theme inline`
+- **Three.js** for the home's scroll-driven portrait, loaded on demand
+- **Tailwind v4** via `@tailwindcss/vite` on the case pages
 - **MDX** content collections for case studies and talks
 - **Vercel** static deploy
 
@@ -25,18 +25,21 @@ npm run preview      # preview the built site
 public/
   cv/                       — PDF (served as /cv/JuanCruzRobledo-2026.pdf)
   talks/                    — standalone HTML decks (served as /talks/<slug>/)
-  favicon.svg, robots.txt
+design-system/              — "Plano" tokens, brand and approved mockups
 src/
   styles/
-    tokens.css              — copy of Active IA Design System tokens
+    tokens.css              — copy of design-system/tokens.css plus legacy names
     global.css              — Tailwind v4 + @theme inline mapping
+    site.css                — header, footer and home
+  scripts/
+    header.js, home.js      — behaviour of the header and the home
+    retrato/                — 3D scene and the generated portrait points
   i18n/
-    ui.ts                   — bilingual dictionaries (es / en)
-    utils.ts                — getLangFromUrl, useTranslations, switchLocalePath
+    ui.ts, home.ts          — bilingual dictionaries (es / en)
+    utils.ts                — useTranslations, localizedPath
   components/
-    astro/                  — static components (Button, Card, Section, …)
-    sections/               — composed sections (Hero, About, Methodology, …)
-    islands/                — React islands (Theme, Lang, MobileNav)
+    astro/                  — header, footer and case-page pieces
+    sections/               — the home sections
   layouts/
     BaseLayout.astro        — head, theme bootstrap, ClientRouter, JSON-LD
     ProjectLayout.astro     — wrapper for case studies (MDX prose)
@@ -45,32 +48,29 @@ src/
     talks/{es,en}/*.mdx     — talks (decks live in public/talks/)
   pages/
     index.astro             — root → redirects to /es/ or /en/
-    [lang]/index.astro      — home
-    [lang]/projects/*       — case studies list + detail
-    [lang]/skills.astro
-    [lang]/teaching.astro
-    [lang]/contact.astro
+    [lang]/index.astro      — home: me and method, work, experience, skills, contact
+    [lang]/projects/[slug]  — case studies
+    [lang]/[moved].astro    — old addresses → home sections
   content.config.ts         — collections schema (zod)
 astro.config.mjs            — i18n, integrations, vercel adapter
 ```
 
 ## Design system
 
-The visual language comes from the Active IA Design System (Apple-inspired,
-dark-first, deep blue `#335FA6`, glass surfaces, Inter + JetBrains Mono).
+"Plano": ink and paper, one accent, square corners. Source of truth and approved
+mockups in [`design-system/`](design-system/README.md). When tokens change there,
+update `src/styles/tokens.css`.
 
-Tokens live in `src/styles/tokens.css` — a copy of
-`Active IA Design System/colors_and_type.css`. To resync after upstream
-changes, copy that file over `tokens.css`. The `@theme inline` block in
-`src/styles/global.css` maps CSS vars to Tailwind utilities (`bg-brand`,
-`text-fg-2`, `rounded-lg`, etc.).
+The home's first screen shows the portrait; scrolling turns it into the three
+method layers. With reduced motion or without WebGL the same content reads as a
+normal page.
 
 ## i18n
 
 Astro's native i18n with `prefixDefaultLocale: true`. URLs are always
 `/es/...` or `/en/...`. The root `pages/index.astro` does a meta-refresh +
 JS detection of the browser language with a cookie override from the
-`LangSwitcher` island.
+header's language links.
 
 Adding a new UI string:
 1. Add the key to both `es` and `en` blocks in `src/i18n/ui.ts`.
@@ -126,12 +126,11 @@ vercel --prod       # promote to production
 - Production domain: `juancruzrobledo.com.ar` (decided; DNS on Vercel)
 - Whether to ship a translated CV (currently single PDF, served for both
   locales)
-- Wordmark / logo (placeholder is the lowercase `jcr` + brand-blue dot)
+- Wordmark / logo (placeholder is the lowercase `jcr` + accent dot)
 - ⌘K command palette (~15 KB JS extra; deferred)
 - Vercel Analytics on/off
 
 ## License
 
-The portfolio code is for personal use. The Active IA Design System
-referenced in `src/styles/tokens.css` belongs to Anthropic; redistribute
-only as Anthropic's terms permit.
+The portfolio code is for personal use. Fonts are under the OFL; licences are
+in `public/fonts/`.

@@ -1,0 +1,77 @@
+---
+// Skills by group, each with the place where it was applied.
+import { useTranslations } from "../../i18n/utils";
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = home[lang].skills;
+
+const groups = [
+  {
+    key: "backend" as const,
+    items: ["Java", "Spring Boot", "Hexagonal", "REST", "JWT / OAuth2", "WebSockets", "MySQL", "Hibernate", "MapStruct", "MercadoPago"],
+    where: [{ label: "ElBuenSabor", href: "#proyectos" }],
+  },
+  {
+    key: "frontend" as const,
+    items: ["TypeScript", "React 19", "Astro 5", "Tailwind v4", "MDX"],
+    where: [{ label: "Roch", href: "#proyectos" }, { label: "MetalLiniers", href: "#proyectos" }, { label: c.portfolio, href: "#este-portfolio" }],
+  },
+  {
+    key: "ai" as const,
+    items: c.ai,
+    where: [{ label: "Active Stack", href: "#proyectos" }, { label: c.method, href: "#metodo" }],
+  },
+  {
+    key: "practices" as const,
+    items: ["Code review", "TDD", "Docker", "Git", "Conventional Commits", "CI/CD", "Lighthouse", c.accessibility],
+    where: [{ label: "Active IA (Docker)", href: "#proyectos" }],
+  },
+];
+const growth = (["rag", "evals", "multillm", "observability"] as const).map((key) => t(`skills.pivot.point.${key}`));
+---
+
+<section class="section" id="habilidades">
+  <header>
+    <h2>{t("skills.eyebrow")}</h2>
+    <p><b>{t("skills.title")}</b></p>
+    <p>{t("skills.lede")}</p>
+  </header>
+
+  {groups.map((group) => (
+    <div class="row">
+      <h4>{t(`skills.groups.${group.key}.title`)}</h4>
+      <div class="body">
+        <p class="mono">{group.items.join(" · ")}</p>
+        {group.key === "backend" && (
+          <details class="fold" data-fold>
+            <summary>{c.applied}</summary>
+            <p>{c.backend} {t("about.build.backend.body")} {c.swagger}</p>
+          </details>
+        )}
+      </div>
+      <div class="actions">
+        <span class="mono muted">{c.where}</span>
+        {group.where.map((place) => <a class="link" href={place.href}>{place.label}</a>)}
+      </div>
+    </div>
+  ))}
+
+  <div class="pivot">
+    <p class="mono muted">{t("skills.pivot.eyebrow")}</p>
+    <h3>{t("skills.pivot.title")}</h3>
+    <details class="fold" data-fold>
+      <summary>{c.studying}</summary>
+      <p>{t("skills.pivot.body")}</p>
+      <ul>
+        {growth.map((point) => <li>{point}</li>)}
+      </ul>
+    </details>
+  </div>
+</section>

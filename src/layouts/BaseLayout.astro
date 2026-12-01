@@ -1,8 +1,9 @@
 ---
 import "../styles/global.css";
+import "../styles/site.css";
 import { ClientRouter } from "astro:transitions";
-import Nav from "../components/astro/Nav.astro";
-import Footer from "../components/astro/Footer.astro";
+import SiteHeader from "../components/astro/SiteHeader.astro";
+import SiteFooter from "../components/astro/SiteFooter.astro";
 import { useTranslations, alternateLocaleHref } from "../i18n/utils";
 import { defaultLang, locales, type Lang } from "../i18n/ui";
 
@@ -10,10 +11,9 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
-  hideChrome?: boolean;
 }
 
-const { lang = defaultLang, hideChrome = false } = Astro.props;
+const { lang = defaultLang } = Astro.props;
 const t = useTranslations(lang);
 
 const title = Astro.props.title ?? t("site.title");
@@ -131,13 +131,17 @@ const personSchema = {
 
     <ClientRouter />
 
-    {/* Anti-flicker theme bootstrap. Runs before paint AND after each
+    {/* Theme and motion bootstrap. Runs before paint AND after each
         view-transition swap, since ClientRouter replaces the <html>
-        attributes and would otherwise revert data-theme to the template's
-        default on every navigation. */}
+        attributes and would otherwise revert them on every navigation.
+        data-live turns on the scroll-driven home screen before layout, so it
+        never shifts; the home script removes it if the 3D scene fails. */}
     <script is:inline>
       (function () {
         function applyTheme() {
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.setAttribute("data-live", "");
+          }
           try {
             var stored = localStorage.getItem("theme");
             var theme = stored || "light";
@@ -153,11 +157,11 @@ const personSchema = {
   </head>
   <body class="min-h-screen">
     <div class="min-h-screen flex flex-col">
-      {!hideChrome && <Nav lang={lang} />}
+      <SiteHeader lang={lang} />
       <div class="flex-1">
         <slot />
       </div>
-      {!hideChrome && <Footer lang={lang} />}
+      <SiteFooter lang={lang} />
     </div>
   </body>
 </html>

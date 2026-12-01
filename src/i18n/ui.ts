@@ -323,11 +323,3 @@ export const ui: Record<Lang, Dict> = {
       "I'm based in Mendoza, Argentina (GMT-3). I reply to emails Monday through Friday within 24 hours. If your message is about a specific proposal, share the team context, role or project type, and approximate timeline. That saves a few rounds.",
   },
 };
-
-export const navItems = [
-  { key: "home", path: "" },
-  { key: "projects", path: "projects" },
-  { key: "skills", path: "skills" },
-  { key: "teaching", path: "teaching" },
-  { key: "contact", path: "contact" },
-] as const;

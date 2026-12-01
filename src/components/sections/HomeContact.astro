@@ -1,0 +1,43 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = home[lang].end;
+const email = "juancruzrobledo46@gmail.com";
+const channels = [
+  { label: t("contact.channel.email.label"), text: email, href: `mailto:${email}` },
+  { label: t("contact.channel.github.label"), text: "github.com/JuanCruzRobledo", href: "https://github.com/JuanCruzRobledo" },
+  { label: t("contact.channel.linkedin.label"), text: "linkedin.com/in/juan-cruz-robledo-807464250", href: "https://www.linkedin.com/in/juan-cruz-robledo-807464250" },
+];
+---
+
+<section class="section contact" id="contacto">
+  <h2>{c.title}<i>.</i></h2>
+  <p><b>{c.text}</b></p>
+  <p>{t("contact.lede")}</p>
+  <div>
+    {channels.map((channel) => (
+      <div class="row two">
+        <h4>{channel.label}</h4>
+        <div class="body">
+          <a href={channel.href} target={channel.href.startsWith("http") ? "_blank" : undefined} rel={channel.href.startsWith("http") ? "noopener" : undefined}>{channel.text}</a>
+        </div>
+      </div>
+    ))}
+    <div class="row two">
+      <h4>CV</h4>
+      <div class="body"><a href="/cv/JuanCruzRobledo-2026.pdf" download>{c.cv}</a><p>{t("contact.cv.body")}</p></div>
+    </div>
+    <div class="row two">
+      <h4>{t("contact.meta.eyebrow")}</h4>
+      <div class="body"><p>{t("contact.meta.body")}</p></div>
+    </div>
+  </div>
+</section>

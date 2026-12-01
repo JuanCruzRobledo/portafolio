@@ -1,0 +1,68 @@
+---
+// Work, teaching material and education.
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../i18n/utils";
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = home[lang].experience;
+const talks = (await getCollection("talks", (entry) => entry.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order);
+const studies = [
+  { when: c.studies[0], title: t("about.education.tsu.title"), text: t("about.education.tsu.body") },
+  { when: c.studies[1], title: t("about.education.bachiller.title"), text: t("about.education.bachiller.body") },
+];
+---
+
+<section class="section" id="experiencia">
+  <header>
+    <h2>{c.title}</h2>
+    <p><b>{t("about.title")}</b></p>
+    <details class="fold" data-fold>
+      <summary>{c.intro}</summary>
+      <p>{t("about.lede")}</p>
+    </details>
+  </header>
+
+  {c.jobs.map((job) => (
+    <div class="row two">
+      <p class="mono">{job.when}</p>
+      <div class="body"><h4>{job.title}</h4><p>{job.text}</p></div>
+    </div>
+  ))}
+
+  <div class="sub" id="docencia">
+    <h3>{c.material}</h3>
+    <p>{t("about.teach.methodology.body")}</p>
+  </div>
+  {talks.map(({ data }) => (
+    <article class="row">
+      <p class="mono">{data.year} · {data.duration}<br />{data.audience}</p>
+      <div class="body">
+        <h4>{data.title}</h4>
+        <details class="fold" data-fold>
+          <summary>{c.about}</summary>
+          <p>{data.summary}</p>
+        </details>
+        <p class="mono stack">{data.tags.join(" · ")}</p>
+      </div>
+      <div class="actions"><a class="btn" href={data.deckUrl} target="_blank" rel="noopener">{c.deck}</a></div>
+    </article>
+  ))}
+  <p class="muted after-rows">{c.note}</p>
+
+  <div class="sub"><h3>{c.education}</h3></div>
+  {studies.map((study) => (
+    <div class="row two">
+      <p class="mono">{study.when}</p>
+      <div class="body"><h4>{study.title}</h4><p>{study.text}</p></div>
+    </div>
+  ))}
+  <p class="after-rows"><b>{t("about.closing")}</b></p>
+</section>

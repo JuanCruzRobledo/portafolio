@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Caso Active IA</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html" aria-label="Juan Cruz Robledo, inicio">jcr<i>.</i></a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="index.html#proyectos" aria-current="true">Proyectos</a>
+    <a href="index.html#metodo">Método</a>
+    <a href="index.html#experiencia">Experiencia</a>
+    <a href="index.html#habilidades">Habilidades</a>
+    <a href="index.html#contacto">Contacto</a>
+    <div class="nav-extra">
+      <span class="langs"><a href="#" aria-current="true">ES</a><a href="#">EN</a></span>
+      <button class="btn" type="button" data-theme-button>Tema</button>
+    </div>
+  </nav>
+  <div class="tools">
+    <span class="langs"><a href="#" aria-current="true">ES</a><a href="#">EN</a></span>
+    <button class="btn" type="button" data-theme-button>Tema</button>
+  </div>
+  <a class="btn btn-primary" href="../../../public/cv/JuanCruzRobledo-2026.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <button class="btn menu-button" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+</header>
+
+<main class="case">
+  <a class="link" href="index.html#proyectos">← Volver a proyectos</a>
+  <p class="mono">Caso de estudio · 2026 · Lideré el diseño · implementación compartida</p>
+  <h1>Active IA — Sistema de corrección automática de TPs</h1>
+  <p>Pipeline que descarga entregas de Moodle, las corrige con un agente LLM, sube los PDFs de devolución a Drive y publica las notas en Moodle. Reduce horas de corrección manual a minutos por entrega.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://active-ia-correcion-automatica.vercel.app/" target="_blank" rel="noopener">Ver demo ↗</a>
+    <a class="btn" href="https://github.com/JuanCruzRobledo/active-ia-correcion-automatica" target="_blank" rel="noopener">Repositorio ↗</a>
+  </div>
+  <p class="mono muted">FastAPI · PostgreSQL · Docker · Claude (LLM provider) · Browser automation · Moodle API · Google Drive API</p>
+  <div class="media"><img src="../../../public/posters/active-ia.jpg" alt="Pantalla de Active IA"></div>
+  <h2>El problema</h2>
+  <p>Como tutor universitario, corregir TPs de Programación II y III implica leer entre 30 y 100 entregas por unidad, evaluar contra una rúbrica, dejar feedback útil, generar un PDF y subirlo a Moodle. Hacerlo bien lleva 5-10 minutos por entrega. Hacerlo en escala lleva todo el fin de semana.</p>
+  <p class="muted mono">El resto del caso no cambia: decisiones técnicas, resultado y lo que aprendí.</p>
+</main>
+
+<footer class="foot mono">
+  <span>Construido con cuidado.</span>
+  <span>© 2026 · <span data-brand-name>Juan Cruz Robledo</span> — Mendoza, Argentina</span>
+</footer>
+
+<script src="../../brand.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

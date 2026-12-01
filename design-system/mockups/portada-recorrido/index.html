@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta 2 · Recorrido</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#proyectos">Saltar a proyectos</a>
+
+<header class="header">
+  <a class="logo" href="#inicio" aria-label="Juan Cruz Robledo, inicio">jcr<i>.</i></a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#metodo">Método</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contacto">Contacto</a>
+    <div class="nav-extra">
+      <span class="langs"><a href="#" aria-current="true">ES</a><a href="#">EN</a></span>
+      <button class="btn" type="button" data-theme-button>Tema</button>
+    </div>
+  </nav>
+  <div class="tools">
+    <span class="langs"><a href="#" aria-current="true">ES</a><a href="#">EN</a></span>
+    <button class="btn" type="button" data-theme-button>Tema</button>
+  </div>
+  <a class="btn btn-primary" href="../../../public/cv/JuanCruzRobledo-2026.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <button class="btn menu-button" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="track">
+      <div class="stage">
+        <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+        <section class="me" aria-labelledby="nombre">
+          <figure class="portrait-box">
+            <img class="for-light" src="../../../public/retrato/retrato-claro.png" alt="Retrato de Juan Cruz Robledo dibujado con puntos">
+            <img class="for-dark" src="../../../public/retrato/retrato-oscuro.png" alt="Retrato de Juan Cruz Robledo dibujado con puntos">
+          </figure>
+          <div class="who-am-i">
+            <p class="kicker">Yo</p>
+            <h1 class="name" id="nombre">Juan Cruz <br>Robledo<i>.</i></h1>
+            <p class="role">Desarrollador backend e IA aplicada.</p>
+            <p class="pitch">Armo herramientas para desarrollar con agentes de IA y enseño este método en la UTN Mendoza.</p>
+            <p class="pitch place">Profesor en la UTN Mendoza y tutor en la UTN San Nicolás · semi senior · LatAm</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="../../../public/cv/JuanCruzRobledo-2026.pdf" download>Descargar CV</a>
+              <a class="link" href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">GitHub</a>
+              <a class="link" href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="route" id="metodo" aria-labelledby="metodo-titulo">
+          <h2 class="bridge" id="metodo-titulo"><span>Mi método: así trabajo cada proyecto</span> <b aria-hidden="true">↓</b></h2>
+          <p class="proof"><a class="link" href="#este-portfolio">Un ejemplo: así se hizo este portfolio →</a></p>
+          <div class="steps">
+          <button class="step" type="button" data-step="0" aria-expanded="false" aria-controls="paso-1">
+            <span class="node" aria-hidden="true"><b>1</b></span>
+            <span class="step-text">
+              <span class="step-name">1 · Entorno</span>
+              <span class="step-title">Preparo el agente</span>
+              <span class="step-desc">Dejo listos skills, reglas, permisos y herramientas.</span>
+              <span class="step-foot"><span class="often">Una vez</span><span class="more">Qué incluye <i aria-hidden="true">+</i></span></span>
+            </span>
+          </button>
+          <div class="detail" id="paso-1" data-view="0" role="region" aria-label="Qué incluye Entorno" hidden>
+            <div class="detail-head"><h3>1 · Entorno</h3><button class="btn" type="button" data-close>Cerrar</button></div>
+        <p>Lo que se instala para que el agente pueda trabajar.</p>
+        <dl class="who">
+          <div><dt>Qué decido yo <span class="tbd">propuesta</span></dt><dd>Elijo el agente y fijo skills, reglas y permisos.</dd></div>
+          <div><dt>Con qué trabajo</dt><dd>Claude Code como agente principal, sub-agentes en paralelo, OpenSpec, Engram, Skills/MCP y Stitch.</dd></div>
+        </dl>
+        <div class="parts">
+          <details><summary>Agentes</summary><p>Claude Code, Codex, OpenCode y Antigravity. El instalador prepara el que elijas.</p></details>
+          <details><summary>Skills</summary><p>Procedimientos que el agente consulta para una tarea concreta, como fundar un proyecto o entregar un cambio.</p></details>
+          <details><summary>Reglas y permisos</summary><p>Instrucciones del agente y qué tiene permitido hacer.</p></details>
+          <details><summary>Herramientas y MCP</summary><p>Engram para memoria, OpenSpec para especificaciones y Context7 para documentación por MCP.</p></details>
+        </div>
+          </div>
+          <button class="step" type="button" data-step="1" aria-expanded="false" aria-controls="paso-2">
+            <span class="node" aria-hidden="true"><b>2</b></span>
+            <span class="step-text">
+              <span class="step-name">2 · Proyecto</span>
+              <span class="step-title">Defino qué construir</span>
+              <span class="step-desc">Investigo y apruebo el diseño antes de programar.</span>
+              <span class="step-foot"><span class="often">Una vez por proyecto</span><span class="more">Qué incluye <i aria-hidden="true">+</i></span></span>
+            </span>
+          </button>
+          <div class="detail" id="paso-2" data-view="1" role="region" aria-label="Qué incluye Proyecto" hidden>
+            <div class="detail-head"><h3>2 · Proyecto</h3><button class="btn" type="button" data-close>Cerrar</button></div>
+        <p>Lo que se acuerda antes de programar.</p>
+        <dl class="who">
+          <div><dt>Qué decido yo <span class="tbd">propuesta</span></dt><dd>Defino el problema y apruebo la base de conocimiento, el roadmap y el diseño.</dd></div>
+          <div><dt>Qué hace el agente <span class="tbd">propuesta</span></dt><dd>Investiga, redacta los documentos y propone el orden de trabajo.</dd></div>
+        </dl>
+        <div class="parts">
+          <details><summary>Investigación</summary><p>Problema, usuarios, restricciones y riesgos antes de construir.</p></details>
+          <details><summary>Base de conocimiento</summary><p>Dominio, reglas y decisiones escritas para que cualquier agente las lea.</p></details>
+          <details><summary>Roadmap e instrucciones</summary><p>El roadmap ordena el trabajo y las instrucciones fijan cómo hacerlo.</p></details>
+          <details><summary>Diseño</summary><p>Sistema visual y maquetas aprobadas antes de programar la interfaz.</p></details>
+        </div>
+        <p class="extra">Opcional según el proyecto: ClickUp, trabajo en equipo y memoria compartida.</p>
+          </div>
+          <button class="step" type="button" data-step="2" aria-expanded="false" aria-controls="paso-3">
+            <span class="node" aria-hidden="true"><b>3</b></span>
+            <span class="step-text">
+              <span class="step-name">3 · Entrega</span>
+              <span class="step-title">Implemento y verifico</span>
+              <span class="step-desc">El agente implementa y yo reviso la evidencia.</span>
+              <span class="step-foot"><span class="often">↻ En cada cambio</span><span class="more">Qué incluye <i aria-hidden="true">+</i></span></span>
+            </span>
+          </button>
+          <div class="detail" id="paso-3" data-view="2" role="region" aria-label="Qué incluye Entrega" hidden>
+            <div class="detail-head"><h3>3 · Entrega</h3><button class="btn" type="button" data-close>Cerrar</button></div>
+        <div class="modes" role="group" aria-label="Modo de trabajo">
+          <button type="button" data-mode="odd" aria-pressed="true">ODD</button>
+          <button type="button" data-mode="sdd" aria-pressed="false">SDD</button>
+        </div>
+        <p data-mode-text="odd">Organic Driven Development: trabajo acotado y reversible. Si crece, pasa a SDD.</p>
+        <p data-mode-text="sdd" hidden>Spec-Driven Development: cambios que piden un contrato escrito.</p>
+        <dl class="who">
+          <div><dt>Qué decido yo <span class="tbd">propuesta</span></dt><dd>Acuerdo alcance y criterio de aceptación, y reviso la evidencia antes de cerrar.</dd></div>
+          <div><dt>Qué hace el agente <span class="tbd">propuesta</span></dt><dd>Implementa, verifica y deja registro para la próxima sesión.</dd></div>
+        </dl>
+        <div class="parts" data-parts="odd">
+          <details><summary>1 · Acordar</summary><p>Alcance y criterio de aceptación.</p></details>
+          <details><summary>2 · Implementar</summary><p>Se trabaja dentro de lo acordado.</p></details>
+          <details><summary>3 · Verificar</summary><p>Resultados y límites de lo comprobado.</p></details>
+          <details><summary>4 · Entregar</summary><p>Evidencia y continuidad, con un traspaso si hace falta.</p></details>
+        </div>
+        <div class="parts" data-parts="sdd" hidden>
+          <details><summary>1 · Explorar</summary><p>Entender el problema y leer el código.</p></details>
+          <details><summary>2 · Proponer</summary><p>Propuesta, especificaciones, diseño y tareas.</p></details>
+          <details><summary>3 · Aplicar</summary><p>Implementar contra lo acordado.</p></details>
+          <details><summary>4 · Verificar</summary><p>Criterios, pruebas y evidencia.</p></details>
+          <details><summary>5 · Archivar</summary><p>Cerrar el cambio y dejar vigentes las especificaciones.</p></details>
+        </div>
+        <p class="extra">En los dos: memoria entre sesiones, subagentes, autonomía según el riesgo y verificación. Cada decisión queda documentada y auditable.</p>
+          </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="details-slot"></div>
+  </div>
+
+  <section class="section" id="proyectos">
+    <header>
+      <h2>Proyectos</h2>
+      <p>Una selección de proyectos backend, frontend y de tooling con IA. Cada caso explica el problema, las decisiones técnicas y lo que aprendí.</p>
+    </header>
+
+    <article class="row work">
+      <h3>Active Stack</h3>
+      <div class="body">
+        <p>Instalador en Go que prepara agentes de IA para trabajar con un método. Es la base de lo que enseño sobre desarrollo con IA en la UTN Mendoza.</p>
+        <p class="mono"><b>Mi rol:</b> Product Manager y arquitecto, en un equipo de 8 colaboradores · 2026</p>
+        <p class="mono stack">Go · Bubbletea (TUI) · Claude Code · Codex · OpenSpec · Engram · MCP</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Ver caso →</a>
+        <a class="link" href="https://github.com/Group-Active-IA/active-stack" target="_blank" rel="noopener">Repositorio ↗</a>
+        <a class="link" href="https://active-stack-guia-equipo.vercel.app" target="_blank" rel="noopener">Guía ↗</a>
+        <a class="link" href="https://active-stack-landing.vercel.app" target="_blank" rel="noopener">Sitio ↗</a>
+      </div>
+      <details class="work-more">
+        <summary>Ver datos del repositorio</summary>
+        <div>
+          <dl class="facts">
+            <div><dt>Mis commits</dt><dd>314<small>de 485 · 30/11/2026</small></dd></div>
+            <div><dt>PR fusionados míos</dt><dd>76<small>de 102</small></dd></div>
+            <div><dt>Archivos de test</dt><dd>354</dd></div>
+            <div><dt>Changes archivados</dt><dd>34<small>con OpenSpec</small></dd></div>
+            <div><dt>Licencia</dt><dd>MIT</dd></div>
+            <div><dt>Estado</dt><dd><small>Repositorio público</small></dd></div>
+          </dl>
+        </div>
+      </details>
+    </article>
+
+    <article class="row work">
+      <h3>Active IA</h3>
+      <div class="body">
+        <p>Pipeline que descarga entregas de Moodle, las corrige con un agente LLM, sube los PDFs de devolución a Drive y publica las notas en Moodle. Reduce horas de corrección manual a minutos por entrega.</p>
+        <p class="mono"><b>Mi rol:</b> Lideré el diseño · implementación compartida · 2026</p>
+        <p class="mono stack">FastAPI · PostgreSQL · Docker · Claude (LLM provider) · Browser automation · Moodle API · Google Drive API</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="caso.html">Ver caso →</a>
+        <a class="link" href="https://github.com/JuanCruzRobledo/active-ia-correcion-automatica" target="_blank" rel="noopener">Repositorio ↗</a>
+        <a class="link" href="https://active-ia-correcion-automatica.vercel.app/" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <details class="work-more">
+        <summary>Ver video</summary>
+        <div><div class="media"><video controls muted playsinline preload="none" poster="../../../public/posters/active-ia.jpg" src="../../../public/videos/active-ia.mp4" aria-label="Active IA"></video></div></div>
+      </details>
+    </article>
+
+    <article class="row work">
+      <h3>Roch Automotores</h3>
+      <div class="body">
+        <p>PWA dedicada para digitalizar la operación de un taller: turnos, clientes, vehículos e historial de reparaciones. Auth dual (dueño con sesión, cliente pasivo por link sin registro) y T&amp;C versionados por turno.</p>
+        <p class="mono"><b>Mi rol:</b> Diseño + fullstack + arquitectura · 2026</p>
+        <p class="mono stack">Next.js 16 · TypeScript · PostgreSQL (Neon) · Drizzle ORM · Auth.js v5 · Tailwind CSS v4 · shadcn/ui v4 · Zod · Resend · Vercel Blob</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Ver caso →</a>
+        <a class="link" href="https://roch-automotores.vercel.app/" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <details class="work-more">
+        <summary>Ver video</summary>
+        <div><div class="media"><video controls muted playsinline preload="none" poster="../../../public/posters/roch-automotores.jpg" src="../../../public/videos/roch-automotores.mp4" aria-label="Roch Automotores"></video></div></div>
+      </details>
+    </article>
+
+    <article class="row work">
+      <h3>ElBuenSabor</h3>
+      <div class="body">
+        <p>Backend en Java y Spring Boot para un sistema de pedidos de una hamburguesería: autenticación con JWT y Google, pagos con MercadoPago, facturas en PDF y avisos en tiempo real con WebSockets.</p>
+        <p class="mono"><b>Mi rol:</b> Backend en un equipo de 4 · proyecto académico · 2025</p>
+        <p class="mono stack">Java 17 · Spring Boot · Spring Security · MySQL · Hibernate · MapStruct · Lombok · Swagger · WebSockets · MercadoPago SDK · JasperReports</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Ver caso →</a>
+      </div>
+      <details class="work-more">
+        <summary>Ver videos</summary>
+        <div>
+          <div class="media"><figure><figcaption class="mono">Vista cliente</figcaption><video controls muted playsinline preload="none" poster="../../../public/posters/elbuensabor.jpg" src="../../../public/videos/elbuensabor.mp4" aria-label="Vista cliente"></video></figure></div>
+          <div class="media"><figure><figcaption class="mono">Vista administrador</figcaption><video controls muted playsinline preload="none" poster="../../../public/posters/elbuensabor.jpg" src="../../../public/videos/elbuensabor-admin.mp4" aria-label="Vista administrador"></video></figure></div>
+        </div>
+      </details>
+    </article>
+
+    <article class="row work">
+      <h3>MetalLiniers</h3>
+      <div class="body">
+        <p>Landing responsive bilingüe (ES/EN) para una empresa metalúrgica, con un modelo 3D interactivo construido en React Three Fiber.</p>
+        <p class="mono"><b>Mi rol:</b> Frontend developer · 2024</p>
+        <p class="mono stack">React · TypeScript · Tailwind CSS · React Three Fiber · Firebase · Vercel</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Ver caso →</a>
+        <a class="link" href="https://metal-liniers.vercel.app" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <details class="work-more">
+        <summary>Ver video</summary>
+        <div><div class="media"><video controls muted playsinline preload="none" poster="../../../public/posters/metalliniers.jpg" src="../../../public/videos/metalliniers.mp4" aria-label="MetalLiniers"></video></div></div>
+      </details>
+    </article>
+
+    <article class="row work" id="este-portfolio">
+      <h3>Este portfolio</h3>
+      <div class="body">
+        <p>Rediseñado con mi método: comparé versiones y aprobé la maqueta antes de programar. <span class="tbd">propuesta</span></p>
+        <p class="mono"><b>Mi rol:</b> Decisiones y aprobación · implementación con agentes · 2026 <span class="tbd">propuesta</span></p>
+        <p class="mono stack">Astro · React · Three.js · Tailwind CSS</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/2" target="_blank" rel="noopener">Ver los cambios ↗</a>
+        <a class="link" href="https://github.com/JuanCruzRobledo/portafolio" target="_blank" rel="noopener">Repositorio ↗</a>
+      </div>
+      <details class="work-more proof-case" data-fold>
+        <summary>Cómo se hizo</summary>
+        <div>
+          <div class="compare media">
+            <figure><figcaption class="mono">Antes · me pareció genérico y lo descarté</figcaption><img src="img/antes.jpg" alt="Versión descartada: nombre a la izquierda y tres capas planas en un recuadro" loading="lazy"></figure>
+            <figure><figcaption class="mono">Después · mi retrato como protagonista</figcaption><img src="img/despues.jpg" alt="Versión elegida: retrato en puntos en el centro y el nombre a los costados" loading="lazy"></figure>
+          </div>
+          <dl class="record">
+            <div><dt>El problema</dt><dd>Que alguien entienda en una pantalla qué hago y pueda comprobarlo.</dd></div>
+            <div><dt>Cómo lo trabajé</dt><dd>En modo ODD, porque es un trabajo acotado con aceptación clara.</dd></div>
+            <div><dt>Decisiones</dt><dd>Mi retrato como protagonista, el método en tres capas y una versión plana que se lee sin 3D. Antes de programar hubo maquetas aprobadas.</dd></div>
+            <div><dt>Verificación <span class="tbd">pendiente</span></dt><dd>Se escribe con los resultados de las pruebas en celular real y con lector de pantalla.</dd></div>
+          </dl>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <section class="section" id="experiencia">
+    <header>
+      <h2>Experiencia</h2>
+      <p><b>Dos vidas que se retroalimentan: enseñar y construir.</b></p>
+      <details class="fold" data-fold><summary>Leer la presentación</summary><p>Soy Técnico Universitario en Programación por la UTN. Como tutor acompaño a estudiantes de Programación II (Java) y Programación III (React); en clase también dicto contenido propio sobre metodología SDD y uso profesional de IA. En paralelo construyo backends con Java + Spring Boot y trabajo con un pipeline agéntico de sub-agentes, OpenSpec y memoria persistente. Cada práctica le pone presión a la otra.</p></details>
+    </header>
+
+    <div class="row two">
+      <p class="mono">Presencial</p>
+      <div class="body"><h4>Profesor — UTN Facultad Regional Mendoza</h4><p>Clases presenciales.</p></div>
+    </div>
+    <div class="row two">
+      <p class="mono">Ago 2025 — actualidad</p>
+      <div class="body"><h4>Tutor — TUPSIeD UTN San Nicolás</h4><p>Modalidad virtual. Acompaño en línea siguiendo el plan de estudios: fundamentos, Java en Programación II, React en Programación III, hasta arquitectura y buenas prácticas.</p></div>
+    </div>
+
+    <div class="sub" id="docencia">
+      <h3>Material que dicto en clase</h3>
+      <p>Presentaciones propias que armé para enseñar lo que la cursada tradicional todavía no cubre: instalación profesional del entorno de desarrollo, metodología SDD aplicada a un caso real y uso de IA en ingeniería (sub-agentes, memoria persistente, skills, MCP).</p>
+    </div>
+    <article class="row">
+      <p class="mono">2026 · 60 min<br>Estudiantes TUP UTN Mendoza</p>
+      <div class="body"><h4>Metodología SDD aplicada a un caso real</h4><details class="fold" data-fold><summary>De qué trata</summary><p>Recorrido completo de la metodología Spec-Driven Development sobre un proyecto real, desde la propuesta hasta la verificación. Cómo cambian los resultados cuando se trabaja con especificaciones en lugar de prompts.</p></details><p class="mono stack">SDD · Metodología · IA aplicada</p></div>
+      <div class="actions"><a class="btn" href="../../../public/talks/sdd-ejemplo-real/index.html" target="_blank" rel="noopener">Ver presentación ↗</a></div>
+    </article>
+    <article class="row">
+      <p class="mono">2026 · 45 min<br>Estudiantes TUPSIeD UTN</p>
+      <div class="body"><h4>Instalación profesional del entorno de desarrollo</h4><details class="fold" data-fold><summary>De qué trata</summary><p>Cómo armar el entorno de desarrollo de un programador profesional, no de un curso introductorio. Por qué cada pieza está, cómo encajan entre sí y qué decisiones se toman antes de instalar nada.</p></details><p class="mono stack">DevEx · Tooling · Fundamentos</p></div>
+      <div class="actions"><a class="btn" href="../../../public/talks/instalacion-entorno/index.html" target="_blank" rel="noopener">Ver presentación ↗</a></div>
+    </article>
+    <article class="row">
+      <p class="mono">2026 · 90 min<br>Estudiantes TUP y TUPSIeD UTN</p>
+      <div class="body"><h4>Clase IA Gentleman — Desarrollo profesional con agentes</h4><details class="fold" data-fold><summary>De qué trata</summary><p>Una clase intensiva sobre las cuatro herramientas que cambian el flujo de un equipo de ingeniería: memoria persistente (engram), sub-agentes paralelos, skills bajo demanda y SDD. Con demos en vivo, no solo teoría.</p></details><p class="mono stack">Agentes · Engram · Skills · SDD</p></div>
+      <div class="actions"><a class="btn" href="../../../public/talks/clase-ia-gentleman/index.html" target="_blank" rel="noopener">Ver presentación ↗</a></div>
+    </article>
+    <p class="muted" style="margin-top:var(--space-4)">Las presentaciones están armadas con HTML estático y se pueden ver desde cualquier navegador. Son material abierto, dictado en clase y disponible asincrónicamente: si querés usarlas en tu cátedra o equipo, escribime y te paso los fuentes.</p>
+
+    <div class="sub"><h3>Formación</h3></div>
+    <div class="row two">
+      <p class="mono">UTN · finalizada</p>
+      <div class="body"><h4>Tecnicatura Universitaria en Programación</h4><p>Universidad Tecnológica Nacional (UTN). Título de Técnico Universitario en Programación.</p></div>
+    </div>
+    <div class="row two">
+      <p class="mono">2022</p>
+      <div class="body"><h4>Bachiller en Economía y Administración</h4><p>Instituto Augusto Salinas.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="habilidades">
+    <header>
+      <h2>Habilidades</h2>
+      <p><b>Ingeniería con IA. Sin atajos.</b></p>
+      <p>Trabajo con IA como motor de un pipeline de ingeniería, no como autocomplete. Las decisiones técnicas las tomo yo; la IA acelera el flujo. Stack actual y dirección de crecimiento, sin venderte lo que no soy todavía.</p>
+    </header>
+    <div class="row">
+      <h4>Backend</h4>
+      <div class="body">
+        <p class="mono">Java · Spring Boot · Hexagonal · REST · JWT / OAuth2 · WebSockets · MySQL · Hibernate · MapStruct · MercadoPago</p>
+        <details class="fold" data-fold><summary>Cómo lo aplico</summary><p>APIs REST en Java + Spring Boot: diseño backends con arquitectura hexagonal, autenticación JWT/OAuth2, integraciones de pago (MercadoPago) y comunicación en tiempo real con WebSockets. Es el stack en el que me formé en la cursada y que apliqué en ElBuenSabor. También con Swagger. <span class="tbd">contrastar con el código</span></p></details>
+      </div>
+      <div class="actions"><span class="mono muted">Dónde:</span><a class="link" href="#proyectos">ElBuenSabor</a></div>
+    </div>
+    <div class="row">
+      <h4>Frontend</h4>
+      <div class="body"><p class="mono">TypeScript · React 19 · Astro 5 · Tailwind v4 · MDX</p></div>
+      <div class="actions"><span class="mono muted">Dónde:</span><a class="link" href="#proyectos">Roch</a><a class="link" href="#proyectos">MetalLiniers</a><a class="link" href="#este-portfolio">Este portfolio</a></div>
+    </div>
+    <div class="row">
+      <h4>IA aplicada</h4>
+      <div class="body"><p class="mono">Claude Code · Sub-agentes · OpenSpec (OPSX) · Engram · Skills / MCP · Stitch</p></div>
+      <div class="actions"><span class="mono muted">Dónde:</span><a class="link" href="#proyectos">Active Stack</a><a class="link" href="#metodo">Mi método</a></div>
+    </div>
+    <div class="row">
+      <h4>Prácticas</h4>
+      <div class="body"><p class="mono">Code review · TDD · Docker · Git · Conventional Commits · CI/CD · Lighthouse · Accesibilidad</p></div>
+      <div class="actions"><span class="mono muted">Dónde:</span><a class="link" href="#proyectos">Active IA (Docker)</a><span class="tbd">resto sin enlace</span></div>
+    </div>
+    <div class="pivot">
+      <p class="mono muted">Hacia dónde voy</p>
+      <h3>AI Engineer — formación en curso</h3>
+      <details class="fold" data-fold><summary>Qué estoy estudiando</summary><p>Mi base es backend con Java + Spring Boot. Sumo formación enfocada en ingeniería de aplicaciones LLM: sistemas con recuperación de información, evaluación automática de calidad y operación multi-proveedor. La meta no es reemplazar el rigor de backend; es extenderlo a sistemas con modelos en el flujo crítico.</p>
+      <ul>
+        <li>RAG productivo: chunking, embeddings, reranking, pgvector.</li>
+        <li>Evaluación automática: eval harnesses, ground truth, calidad medible.</li>
+        <li>Multi-proveedor: OpenAI, Anthropic, Azure — abstracción, costo, latencia.</li>
+        <li>Observabilidad y costo: trazas, dashboards, cost tracking por query.</li>
+      </ul></details>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto">
+    <h2>Hablemos<i>.</i></h2>
+    <p><b>Busco un puesto semi senior de backend con IA.</b></p>
+    <p>La forma más rápida es por email. También estoy en GitHub y LinkedIn. Escucho propuestas de roles backend, consultoría sobre flujos agénticos o colaboración docente.</p>
+    <div>
+      <div class="row two"><h4>Email</h4><div class="body"><a href="mailto:juancruzrobledo46@gmail.com">juancruzrobledo46@gmail.com</a></div></div>
+      <div class="row two"><h4>GitHub</h4><div class="body"><a href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">github.com/JuanCruzRobledo</a></div></div>
+      <div class="row two"><h4>LinkedIn</h4><div class="body"><a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">linkedin.com/in/juan-cruz-robledo-807464250</a></div></div>
+      <div class="row two"><h4>CV</h4><div class="body"><a href="../../../public/cv/JuanCruzRobledo-2026.pdf" download>Descargar CV</a><p>Resume formación, experiencia, stack y proyectos en una página.</p></div></div>
+      <div class="row two"><h4>Antes de escribir</h4><div class="body"><p>Estoy en Mendoza, Argentina (GMT-3). Respondo emails de lunes a viernes en menos de 24 horas. Si tu mensaje es sobre una propuesta concreta, contame: contexto del equipo, tipo de rol o proyecto, y plazo aproximado. Eso ahorra ida y vuelta.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>Construido con cuidado.</span>
+  <span>© 2026 · <span data-brand-name>Juan Cruz Robledo</span> — Mendoza, Argentina</span>
+</footer>
+
+<script src="../../brand.js" defer></script>
+<script src="../../assets/retrato-datos.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

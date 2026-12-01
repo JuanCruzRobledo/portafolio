@@ -1,0 +1,15 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<footer class="site-footer mono">
+  <span>{t("footer.tagline")}</span>
+  <span>© {new Date().getFullYear()} · {t("footer.copyright")}</span>
+</footer>

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import RetratoHero from "../../components/sections/RetratoHero.astro";
-import About from "../../components/sections/About.astro";
-import ProjectList from "../../components/astro/ProjectList.astro";
+import HomeHero from "../../components/sections/HomeHero.astro";
+import HomeProjects from "../../components/sections/HomeProjects.astro";
+import HomeExperience from "../../components/sections/HomeExperience.astro";
+import HomeSkills from "../../components/sections/HomeSkills.astro";
+import HomeContact from "../../components/sections/HomeContact.astro";
 import { home } from "../../i18n/home";
 import { useTranslations } from "../../i18n/utils";
 import { locales, type Lang } from "../../i18n/ui";
@@ -12,53 +14,18 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const c = home[lang];
 const t = useTranslations(lang);
 ---
 
-<BaseLayout lang={lang} title={t("site.homeTitle")} hideChrome>
+<BaseLayout lang={lang} title={t("site.homeTitle")}>
   <div class="home">
-    <a class="skip" href="#proyectos">{c.skip}</a>
-    <RetratoHero lang={lang} />
-
+    <a class="skip" href="#proyectos">{home[lang].skip}</a>
     <main>
-      <section class="home-block" id="proyectos">
-        <h2 class="home-title">{c.projects}</h2>
-        <ProjectList lang={lang} featuredOnly />
-      </section>
-
-      <section class="home-block" id="metodo">
-        <h2 class="home-title">{c.method}</h2>
-        <ol class="method">
-          {c.methodRows.map((row) => (
-            <li><h3>{row.name}</h3><p>{row.text}</p></li>
-          ))}
-        </ol>
-      </section>
-
-      <div class="home-about">
-        <About lang={lang} />
-      </div>
-
-      <section class="home-block" id="como">
-        <h2 class="home-title">{c.howTitle}</h2>
-        <dl class="record">
-          {c.how.map((row) => (
-            <div><dt>{row.term}</dt><dd>{row.text}</dd></div>
-          ))}
-        </dl>
-      </section>
+      <HomeHero lang={lang} />
+      <HomeProjects lang={lang} />
+      <HomeExperience lang={lang} />
+      <HomeSkills lang={lang} />
+      <HomeContact lang={lang} />
     </main>
-
-    <footer class="home-end" id="contacto">
-      <h2>{c.end.title}<i>.</i></h2>
-      <p>{c.end.text}</p>
-      <p class="home-links">
-        <a class="home-btn home-btn-primary" href="mailto:juancruzrobledo46@gmail.com">{c.end.write}</a>
-        <a href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="/cv/JuanCruzRobledo-2026.pdf" download>{c.cv}</a>
-      </p>
-    </footer>
   </div>
 </BaseLayout>

@@ -1,0 +1,134 @@
+---
+// First screen: the portrait fills it, and scrolling turns it into the method.
+// Without 3D or with reduced motion the same markup reads as a normal page.
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero, route, method, steps } = home[lang];
+const cv = "/cv/JuanCruzRobledo-2026.pdf";
+const names = steps.map((step, i) => `${i + 1} ${step.name}`);
+// Slabs of the flat drawing, bottom first so upper ones cover lower ones.
+const slabs = [
+  { y: 212, side: 266, text: 275 },
+  { y: 117, side: 171, text: 180 },
+  { y: 22, side: 76, text: 85 },
+];
+---
+
+<div class="hero" id="inicio" data-names={JSON.stringify(names)}>
+  <div class="track">
+    <div class="stage">
+      <div class="area area-portrait" aria-hidden="true"></div>
+      <div class="area area-layers" aria-hidden="true"></div>
+      <div class="scene"></div>
+      <div class="callouts" aria-hidden="true"></div>
+
+      <section class="intro" aria-labelledby="nombre">
+        <div class="me">
+          <p class="kicker">{hero.kicker}</p>
+          <h1 class="name" id="nombre"><span class="first">Juan Cruz<i>.</i></span> <span class="last">Robledo</span></h1>
+          <p class="role">{hero.role}</p>
+          <p class="pitch">{hero.pitch}</p>
+          <p class="place">{hero.place}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={cv} download>{hero.cv}</a>
+            <a class="link" href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <button class="cue" type="button" data-stop="1">{hero.cue} <b aria-hidden="true">↓</b></button>
+        <figure class="flat-portrait">
+          <img class="for-light" src="/retrato/retrato-claro.png" alt={hero.portraitAlt} width="924" height="1029" fetchpriority="high" />
+          <img class="for-dark" src="/retrato/retrato-oscuro.png" alt={hero.portraitAlt} width="924" height="1029" loading="lazy" />
+        </figure>
+      </section>
+
+      <section class="cards" id="metodo" aria-label={method.label}>
+        {steps.map((step, layer) => (
+          <article class="card" data-card={layer} aria-labelledby={`paso-${layer + 1}`}>
+            <svg class="flat" viewBox="0 0 640 350" aria-hidden="true">
+              {slabs.map((s, i) => (
+                <g class={i === layer ? "on" : undefined}>
+                  <path d={`M240 ${s.y} l200 54 -200 54 -200 -54z M40 ${s.side} v18 l200 54 200 -54 v-18`} />
+                  <text x="470" y={s.text}>{names[i]}</text>
+                </g>
+              ))}
+            </svg>
+            <p class="step-name">{layer + 1} · {step.name}</p>
+            <h3 id={`paso-${layer + 1}`}>{step.verb}</h3>
+            <p class="often">{step.often}</p>
+            {step.lists.length > 1 && (
+              <div class="modes" role="group" aria-label={method.modeLabel}>
+                {step.lists.map((list, i) => <button type="button" data-mode={list.mode} aria-pressed={i === 0 ? "true" : "false"}>{list.mode?.toUpperCase()}</button>)}
+              </div>
+            )}
+            {step.lead && <p class="lead">{step.lead}</p>}
+            {step.lists.map((list) => list.lead && <p class="lead" data-mode-text={list.mode}>{list.lead}</p>)}
+            {step.lists.map((list) => (
+              <ol class="parts" data-mode-list={list.mode}>
+                {list.parts.map((part) => (
+                  <li><button type="button" aria-pressed="false" data-note={part.note}>{part.name}</button><p class="part-note">{part.note}</p></li>
+                ))}
+              </ol>
+            ))}
+            <details class="who-fold" open>
+              <summary>{method.who}</summary>
+              <dl class="who">
+                {step.who.map((row) => <div><dt>{row.term}</dt><dd>{row.text}</dd></div>)}
+              </dl>
+            </details>
+            {step.extra && <p class="extra">{step.extra}</p>}
+          </article>
+        ))}
+        <p class="proof"><a class="link" href="#este-portfolio">{method.proof}</a></p>
+      </section>
+
+      <nav class="route" aria-label={route.label}>
+        <div class="route-head">
+          <h2 class="bridge">{route.title}</h2>
+          <a class="link to-work" href="#proyectos">{route.skip}</a>
+        </div>
+        <div class="rail">
+          <span class="line" aria-hidden="true"><span></span></span>
+          <ol>
+            <li>
+              <button type="button" data-stop="0">
+                <span class="node face" aria-hidden="true"><img class="for-light" src="/retrato/retrato-claro.png" alt="" loading="lazy" /><img class="for-dark" src="/retrato/retrato-oscuro.png" alt="" loading="lazy" /></span>
+                <span class="stop-text"><b>{route.me}</b><span>{route.back}</span></span>
+              </button>
+            </li>
+            {steps.map((step, i) => (
+              <li>
+                <button type="button" data-stop={i + 1}>
+                  <span class="node" data-icon={i} aria-hidden="true"><b>{i + 1}</b></span>
+                  <span class="stop-text"><b>{i + 1} · {step.name}</b><span>{step.verb}</span></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { mountHome } from "../../scripts/home.js";
+
+  // With view transitions a page script runs once, so mounting follows page events.
+  let cleanup: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    const page = document.querySelector<HTMLElement>(".home");
+    cleanup = page ? mountHome(page) : undefined;
+  });
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

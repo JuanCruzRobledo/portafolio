@@ -1,0 +1,56 @@
+---
+// The one header of the site: home, case pages and both languages.
+import { alternateLocaleHref, localizedPath } from "../../i18n/utils";
+import { home } from "../../i18n/home";
+import { locales, type Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = home[lang].header;
+const isHome = Astro.url.pathname.replace(/\/$/, "") === `/${lang}`;
+const to = (id: string) => (isHome ? `#${id}` : `${localizedPath(lang)}#${id}`);
+const cv = "/cv/JuanCruzRobledo-2026.pdf";
+const languages = locales.map((code) => ({
+  code,
+  href: alternateLocaleHref(Astro.url, code),
+  current: code === lang ? ("true" as const) : undefined,
+}));
+---
+
+<header class="site-header" data-home={isHome ? "true" : undefined}>
+  <a class="logo" href={isHome ? "#inicio" : localizedPath(lang)} aria-label={c.homeLabel}>jcr<i>.</i></a>
+  <nav class="nav" id="site-nav" aria-label={c.navLabel}>
+    {c.items.map((item) => (
+      <a href={to(item.id)} data-section={item.id}>{item.label}</a>
+    ))}
+    <div class="nav-extra">
+      <span class="langs">
+        {languages.map((l) => <a href={l.href} data-lang={l.code} aria-current={l.current}>{l.code.toUpperCase()}</a>)}
+      </span>
+      <button class="btn" type="button" data-theme-button>{c.theme}</button>
+    </div>
+  </nav>
+  <div class="tools">
+    <span class="langs">
+      {languages.map((l) => <a href={l.href} data-lang={l.code} aria-current={l.current}>{l.code.toUpperCase()}</a>)}
+    </span>
+    <button class="btn" type="button" data-theme-button>{c.theme}</button>
+  </div>
+  <a class="btn btn-primary" href={cv} download aria-label={c.cvLabel}>CV <span aria-hidden="true">↓</span></a>
+  <button class="btn menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-open={c.menu} data-close={c.close}>{c.menu}</button>
+</header>
+
+<script>
+  import { mountHeader } from "../../scripts/header.js";
+
+  // With view transitions a script runs once, so mounting follows page events.
+  let cleanup: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    const header = document.querySelector<HTMLElement>(".site-header");
+    cleanup = header ? mountHeader(header) : undefined;
+  });
+</script>
