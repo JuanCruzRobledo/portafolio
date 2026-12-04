@@ -37,7 +37,17 @@ const { lang, slug, title, summary, year, role, stack, tags, links, videos, fact
 const t = useTranslations(lang);
 ---
 
-<BaseLayout lang={lang} title={`${title} — Juan Cruz Robledo`} description={summary}>
+<BaseLayout
+  lang={lang}
+  title={`${title} — Juan Cruz Robledo`}
+  description={summary}
+  type="article"
+  breadcrumbs={[
+    { name: "Juan Cruz Robledo", path: localizedPath(lang) },
+    { name: lang === "es" ? "Proyectos" : "Work", path: `${localizedPath(lang)}#proyectos` },
+    { name: title, path: `${localizedPath(lang)}projects/${slug}/` },
+  ]}
+>
   <Container as="article" size="md" class="py-16 md:py-20">
     <a
       href={`${localizedPath(lang)}#proyectos`}

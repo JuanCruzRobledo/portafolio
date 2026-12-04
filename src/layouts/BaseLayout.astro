@@ -11,9 +11,13 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  /** Open Graph type: "article" for project pages. */
+  type?: "website" | "article";
+  /** Trail for the BreadcrumbList structured data (project pages). */
+  breadcrumbs?: Array<{ name: string; path: string }>;
 }
 
-const { lang = defaultLang } = Astro.props;
+const { lang = defaultLang, type = "website", breadcrumbs } = Astro.props;
 const t = useTranslations(lang);
 
 const title = Astro.props.title ?? t("site.title");
@@ -21,11 +25,18 @@ const description = Astro.props.description ?? t("site.description");
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site).toString();
 
+const siteUrl = Astro.site?.toString() ?? "https://juancruzrobledo.com.ar/";
+const personId = `${siteUrl}#person`;
+const websiteId = `${siteUrl}#website`;
+
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: "Juan Cruz Robledo",
-  url: Astro.site?.toString() ?? "https://juancruzrobledo.com.ar/",
+  alternateName: ["Juan Cruz Robledo Mendoza", "JuanCruzRobledo"],
+  url: siteUrl,
+  image: new URL("/retrato/retrato-claro.png", siteUrl).toString(),
+  inLanguage: lang,
   jobTitle:
     lang === "es"
       ? "Desarrollador Backend · Tutor universitario"
@@ -69,6 +80,45 @@ const personSchema = {
   },
   email: "mailto:juancruzrobledo46@gmail.com",
 };
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: siteUrl,
+  name: "Juan Cruz Robledo",
+  inLanguage: ["es-AR", "en-US"],
+  publisher: { "@id": personId },
+};
+
+const pageSchema = {
+  "@type": type === "article" ? "WebPage" : "ProfilePage",
+  "@id": `${canonical.toString()}#page`,
+  url: canonical.toString(),
+  name: title,
+  description,
+  inLanguage: lang === "es" ? "es-AR" : "en-US",
+  isPartOf: { "@id": websiteId },
+  about: { "@id": personId },
+  ...(type === "website" ? { mainEntity: { "@id": personId } } : {}),
+  primaryImageOfPage: { "@type": "ImageObject", url: ogImage },
+};
+
+const breadcrumbSchema = breadcrumbs?.length
+  ? {
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        item: new URL(item.path, siteUrl).toString(),
+      })),
+    }
+  : null;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, websiteSchema, pageSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])],
+};
 ---
 
 <!doctype html>
@@ -104,8 +154,14 @@ const personSchema = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Juan Cruz Robledo" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#ffffff" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.toString()} />
@@ -126,7 +182,7 @@ const personSchema = {
 
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(personSchema)}
+      set:html={JSON.stringify(jsonLd)}
     />
 
     <ClientRouter />
