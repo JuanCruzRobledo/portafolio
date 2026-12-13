@@ -1,0 +1,30 @@
+---
+// One version of the home inside the shared layout, plus the way into the next one.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlanoHome from "./plano/Home.astro";
+import MalbecHome from "./malbec/Home.astro";
+import Loop from "./Loop.astro";
+import { versions } from "./registry";
+import { useTranslations, localizedPath } from "../i18n/utils";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+const homes = { malbec: MalbecHome, plano: PlanoHome };
+const Home = homes[id as keyof typeof homes];
+const at = versions.findIndex((v) => v.id === id);
+const next = versions[(at + 1) % versions.length];
+const nextHref = next === versions[0] ? localizedPath(lang) : localizedPath(lang, `v/${next.id}`);
+// Older versions repeat the current home, so search engines only index that one.
+const old = at > 0;
+---
+
+<BaseLayout lang={lang} title={t("site.homeTitle")} version={id} canonicalPath={old ? localizedPath(lang) : undefined} noindex={old}>
+  <Home lang={lang} />
+  <Loop slot="after" href={nextHref} from={versions[at]} to={next} />
+</BaseLayout>

@@ -15,14 +15,18 @@ interface Props {
   type?: "website" | "article";
   /** Trail for the BreadcrumbList structured data (project pages). */
   breadcrumbs?: Array<{ name: string; path: string }>;
+  /** Visual version of the home, see src/versions/registry.ts. */
+  version?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
 }
 
-const { lang = defaultLang, type = "website", breadcrumbs } = Astro.props;
+const { lang = defaultLang, type = "website", breadcrumbs, version, canonicalPath, noindex } = Astro.props;
 const t = useTranslations(lang);
 
 const title = Astro.props.title ?? t("site.title");
 const description = Astro.props.description ?? t("site.description");
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site).toString();
 
 const siteUrl = Astro.site?.toString() ?? "https://juancruzrobledo.com.ar/";
@@ -122,7 +126,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="light">
+<html lang={lang} data-theme="light" data-version={version}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -157,7 +161,7 @@ const jsonLd = {
     <meta name="author" content="Juan Cruz Robledo" />
     <meta
       name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
     />
     <meta name="theme-color" content="#ffffff" />
 
@@ -226,6 +230,7 @@ const jsonLd = {
         <slot />
       </div>
       <SiteFooter lang={lang} />
+      <slot name="after" />
     </div>
   </body>
 </html>

@@ -1,0 +1,27 @@
+---
+// "Plano": ink and paper, the dotted 3D portrait. Its styles are src/styles/site.css.
+import HomeHero from "../../components/sections/HomeHero.astro";
+import HomeProjects from "../../components/sections/HomeProjects.astro";
+import HomeExperience from "../../components/sections/HomeExperience.astro";
+import HomeSkills from "../../components/sections/HomeSkills.astro";
+import HomeContact from "../../components/sections/HomeContact.astro";
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="home">
+  <a class="skip" href="#proyectos">{home[lang].skip}</a>
+  <main>
+    <HomeHero lang={lang} />
+    <HomeProjects lang={lang} />
+    <HomeExperience lang={lang} />
+    <HomeSkills lang={lang} />
+    <HomeContact lang={lang} />
+  </main>
+</div>

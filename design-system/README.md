@@ -1,8 +1,10 @@
-# Sistema de diseño del portafolio: "Plano"
+# Sistema de diseño del portafolio
 
 Mode: system-and-mockups
-Revision: 3
-Approval: approved (2026-11-30, by user)
+Revision: 4
+Approval: pending
+
+- Revisión 4 (en revisión): la portada pasa a tener versiones con historial. La vigente es "Malbec" y "Plano" queda como la anterior; el texto es idéntico en todas. Reglas, arquitectura, decisiones de diseño y cómo sumar una: [VERSIONES.md](VERSIONES.md). Lo que sigue en este archivo describe "Plano" (revisión 3, aprobada el 30/11/2026).
 
 - Revisión 3: el usuario aprobó la maqueta de la revisión 2 en funcionamiento, pero la sintió genérica. Referencias: https://diana.lu/ y https://viki-studio.com/. Eligió "El retrato se transforma", descargar tipografías propias y usar su foto por ahora.
 

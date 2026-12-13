@@ -28,7 +28,8 @@ export default defineConfig({
       // "/" only redirects to the language home, so it stays out too.
       filter: (page) =>
         new URL(page).pathname !== "/" &&
-        !/\/(es|en)\/(projects|skills|teaching|contact)\/$/.test(page),
+        !/\/(es|en)\/(projects|skills|teaching|contact)\/$/.test(page) &&
+        !/\/(es|en)\/v\//.test(page),
       lastmod: new Date(),
       i18n: { defaultLocale: "es", locales: { es: "es-AR", en: "en-US" } },
     }),
