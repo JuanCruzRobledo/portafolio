@@ -3,7 +3,7 @@
 | Elemento | Valor | Fuente |
 |---|---|---|
 | Nombre | Juan Cruz Robledo | CV y sitio |
-| Rol | Desarrollador backend e IA aplicada | Objetivo confirmado, 30/11/2026 |
+| Rol | Desarrollador de software e IA aplicada | Pedido del usuario, 13/12/2026 |
 | Logo | `jcr`, **provisional** | README del repo: marca de posición |
 | Imágenes | Capturas y videos reales de los proyectos; sin ilustraciones de relleno | Regla de este sistema |
 | Foto | (TBD) | Sin decidir |

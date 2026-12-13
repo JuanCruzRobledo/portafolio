@@ -2,10 +2,12 @@
 
 Software developer, applied AI.
 
+**Para actualizar el portafolio empezá por [design-system/VERSIONES.md](design-system/VERSIONES.md)**: la portada tiene versiones visuales con historial y el texto es el mismo en todas. Las reglas para agentes están en [AGENTS.md](AGENTS.md).
+
 ## Stack
 
 - **Astro 5** (static output, view transitions)
-- **Three.js** for the home's scroll-driven portrait, loaded on demand
+- **Three.js** for the scroll-driven portrait of the "plano" version, loaded on demand
 - **Tailwind v4** via `@tailwindcss/vite` on the case pages
 - **MDX** content collection for case studies
 - **Vercel** static deploy
@@ -25,21 +27,22 @@ npm run preview      # preview the built site
 public/
   cv/                       — PDF (served as /cv/JuanCruzRobledo-2026.pdf)
   talks/                    — standalone HTML decks, not linked from the home
-design-system/              — "Plano" tokens, brand and approved mockups
+design-system/              — versions guide, tokens, brand and approved mockups
 src/
   styles/
     tokens.css              — copy of design-system/tokens.css plus legacy names
     global.css              — Tailwind v4 + @theme inline mapping
-    site.css                — header, footer and home
+    site.css                — header, footer and the "plano" home; base of every version
   scripts/
-    header.js, home.js      — behaviour of the header and the home
+    header.js, home.js      — behaviour of the header and of the "plano" home
     retrato/                — 3D scene and the generated portrait points
   i18n/
     ui.ts, home.ts          — bilingual dictionaries (es / en)
     utils.ts                — useTranslations, localizedPath
   components/
     astro/                  — header, footer and case-page pieces
-    sections/               — the home sections
+    sections/               — home sections, shared by every version
+  versions/                 — registry, one folder per visual version and the loop
   layouts/
     BaseLayout.astro        — head, theme bootstrap, ClientRouter, JSON-LD
     ProjectLayout.astro     — wrapper for case studies (MDX prose)
@@ -47,7 +50,8 @@ src/
     projects/{es,en}/*.mdx  — case studies
   pages/
     index.astro             — root → redirects to /es/ or /en/
-    [lang]/index.astro      — home: me and method, work, experience, skills, contact
+    [lang]/index.astro      — home, newest version
+    [lang]/v/[version]      — earlier versions of the home
     [lang]/projects/[slug]  — case studies
     [lang]/[moved].astro    — old addresses → home sections
   content.config.ts         — collections schema (zod)
@@ -56,13 +60,10 @@ astro.config.mjs            — i18n, integrations, vercel adapter
 
 ## Design system
 
-"Plano": ink and paper, one accent, square corners. Source of truth and approved
-mockups in [`design-system/`](design-system/README.md). When tokens change there,
-update `src/styles/tokens.css`.
-
-The home's first screen shows the portrait; scrolling turns it into the three
-method layers. With reduced motion or without WebGL the same content reads as a
-normal page.
+The current version is "Malbec"; "Plano" (ink and paper, 3D dotted portrait) is
+the previous one and still styles the case pages. See
+[`design-system/VERSIONES.md`](design-system/VERSIONES.md). `src/styles/tokens.css`
+holds the "Plano" tokens, copied from `design-system/tokens.css`.
 
 ## i18n
 
