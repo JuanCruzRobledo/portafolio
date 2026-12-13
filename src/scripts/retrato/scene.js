@@ -3,12 +3,19 @@
 import {
   WebGLRenderer, Scene, OrthographicCamera, Group, Points, BufferGeometry, BufferAttribute, ShaderMaterial,
   Mesh, BoxGeometry, MeshBasicMaterial, EdgesGeometry, LineSegments, LineBasicMaterial, Vector2, Vector3, Color, Raycaster,
+  Matrix3, Matrix4, Euler,
 } from "three";
 import PORTRAIT from "./portrait-data.js";
 
 const SLAB = { w: 8, h: 0.26, d: 5 };
 const HEIGHT = 10; // world height of the portrait
+// Share of each transition spent waiting for a point's turn. The portrait leaves as a
+// front that climbs from the shoulders, so the face stays whole while it can be read;
+// between layers the turns are random.
+const SWEEP = 0.6;
 const STAGGER = 0.35;
+// Ranks mixed across the height that also keep their left to right order.
+const BAND = 400;
 // World size the three layers need once turned.
 const LAYERS = { w: 11.4, h: 9.2, y: 0.25 };
 
@@ -108,21 +115,31 @@ function layerTarget(total, layer, count, part) {
 
 const vertex = `
   attribute vec3 toPosition; attribute vec3 style; attribute vec3 toStyle; attribute float delay;
-  uniform float progress; uniform float scale; uniform vec2 pointer; uniform float repel; uniform float aspect;
+  uniform float progress; uniform float stagger; uniform mat3 turn; uniform mat3 toTurn; uniform float scale; uniform vec2 pointer; uniform float repel; uniform float aspect; uniform float portrait;
   varying float vAccent; varying float vAlpha;
+  float chance(float k) { return fract(sin(dot(position.xy, vec2(12.9898, 78.233)) + k) * 43758.5453); }
   void main() {
-    float t = clamp((progress - delay) / ${(1 - STAGGER).toFixed(2)}, 0.0, 1.0);
+    float t = clamp((progress - delay) / (1.0 - stagger), 0.0, 1.0);
     t = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
-    vec3 p = mix(position, toPosition, t);
+    // Each point turns only as it travels: the part still being the portrait stays facing front.
+    vec3 p = mix(turn * position, toTurn * toPosition, t);
     vec3 s = mix(style, toStyle, t);
-    p.z += sin(t * 3.14159) * (delay - 0.17) * 6.0;
+    p.z += sin(t * 3.14159) * (fract(delay * 97.0) - 0.5) * 2.0;
     vec4 clip = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
     vec2 away = (clip.xy - pointer) * vec2(aspect, 1.0);
-    float push = smoothstep(0.22, 0.0, length(away)) * repel;
+    // On the portrait the pointer takes points apart one by one instead of bending the face;
+    // on the layers it pushes them aside.
+    float whole = portrait * (1.0 - t);
+    float push = smoothstep(0.22, 0.0, length(away)) * repel * (1.0 - whole);
+    float near = smoothstep(0.3, 0.05, length(away)) * repel * whole;
+    float first = chance(1.0) * 0.75;
+    float loose = smoothstep(first, first + 0.25, near);
+    float angle = chance(2.0) * 6.28318;
     clip.xy += normalize(away + 0.0001) / vec2(aspect, 1.0) * push * 0.07;
+    clip.xy += vec2(cos(angle), sin(angle)) / vec2(aspect, 1.0) * loose * (0.02 + 0.12 * chance(3.0) * chance(3.0));
     gl_Position = clip;
-    gl_PointSize = max(1.0, s.x * scale) * (1.0 + push * 0.8);
-    vAccent = max(s.y, push * 1.4); vAlpha = s.z;
+    gl_PointSize = max(1.0, s.x * scale) * (1.0 + push * 0.8) * mix(1.0, 0.5 + chance(4.0), loose);
+    vAccent = max(s.y, max(push * 1.4, loose * step(0.6, chance(5.0)))); vAlpha = s.z;
   }`;
 const fragment = `
   uniform vec3 ink; uniform vec3 accent;
@@ -160,17 +177,20 @@ export function mountScene(options) {
   const geometry = new BufferGeometry();
   const names = ["position", "toPosition", "style", "toStyle"];
   names.forEach((name) => geometry.setAttribute(name, new BufferAttribute(new Float32Array(total * 3), 3)));
-  geometry.setAttribute("delay", new BufferAttribute(Float32Array.from({ length: total }, (_, i) => noise(i, 1) * STAGGER), 1));
+  const lowest = Math.min(...portrait.points.map((p) => p.y)), highest = Math.max(...portrait.points.map((p) => p.y));
+  const sweep = Float32Array.from(portrait.points, ({ y }, i) => ((y - lowest) / (highest - lowest) * 0.92 + noise(i, 1) * 0.08) * SWEEP);
+  const scatter = Float32Array.from({ length: total }, (_, i) => noise(i, 1) * STAGGER);
+  geometry.setAttribute("delay", new BufferAttribute(new Float32Array(total), 1));
   const material = new ShaderMaterial({
     vertexShader: vertex, fragmentShader: fragment, transparent: true, depthTest: false,
     uniforms: {
-      progress: { value: 0 }, scale: { value: 1 }, pointer: { value: new Vector2(9, 9) }, repel: { value: 0 }, aspect: { value: 1 },
+      progress: { value: 0 }, stagger: { value: SWEEP }, turn: { value: new Matrix3() }, toTurn: { value: new Matrix3() }, scale: { value: 1 }, pointer: { value: new Vector2(9, 9) }, repel: { value: 0 }, aspect: { value: 1 }, portrait: { value: 1 },
       ink: { value: new Color() }, accent: { value: new Color() },
     },
   });
   const cloud = new Points(geometry, material);
   cloud.frustumCulled = false;
-  root.add(cloud);
+  scene.add(cloud); // Not in root: the shader turns each point on its own.
 
   const frame = new LineSegments(new EdgesGeometry(new BoxGeometry(portrait.width * 1.12, HEIGHT * 0.74, 3.6)),
     new LineBasicMaterial({ transparent: true, opacity: 0.35 }));
@@ -191,19 +211,31 @@ export function mountScene(options) {
   let config = { counts: [4, 4, 4], parts: [-1, -1, -1] };
   let keys = [], segment = -1, labelled = -1, labels = [];
   let position = 0, frameId = 0, yaw = 0, disposed = false;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0, ndc: new Vector2(9, 9), inside: 0 };
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, ndc: new Vector2(), at: new Vector2(), inside: 0, power: 0 };
+
+  const rotation = new Matrix4(), euler = new Euler();
+  const turnTo = (uniform, x, y) => uniform.value.setFromMatrix4(rotation.makeRotationFromEuler(euler.set(x, y, 0, "XYZ")));
 
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const isDark = () => document.documentElement.dataset.theme === "dark";
 
   // Every drawing is sorted by height, so each point keeps one path through all of them.
+  // Inside each band of ranks, left stays left, so the paths do not cross the whole face.
+  function ranked(shape) {
+    const order = Array.from({ length: total }, (_, i) => i).sort((a, b) => shape[a][1] - shape[b][1]);
+    for (let start = 0; start < total; start += BAND) {
+      order.slice(start, start + BAND).sort((a, b) => shape[a][0] - shape[b][0]).forEach((point, i) => { order[start + i] = point; });
+    }
+    return order;
+  }
+
   function build() {
     const portraitShape = portraitTarget(portrait, isDark());
-    const order = Array.from({ length: total }, (_, i) => i).sort((a, b) => portraitShape[a][1] - portraitShape[b][1]);
+    const order = ranked(portraitShape);
     const layers = [0, 1, 2].map((layer) => {
-      const sorted = layerTarget(total, layer, config.counts[layer], config.parts[layer]).sort((a, b) => a[1] - b[1]);
+      const shape = layerTarget(total, layer, config.counts[layer], config.parts[layer]);
       const out = new Array(total);
-      order.forEach((point, rank) => { out[point] = sorted[rank]; });
+      ranked(shape).forEach((target, rank) => { out[order[rank]] = shape[target]; });
       return out;
     });
     keys = [portraitShape, ...layers].map((shape) => {
@@ -220,7 +252,10 @@ export function mountScene(options) {
     const a = geometry.attributes, from = keys[next], to = keys[next + 1];
     a.position.array.set(from.place); a.style.array.set(from.look);
     a.toPosition.array.set(to.place); a.toStyle.array.set(to.look);
-    names.forEach((name) => { a[name].needsUpdate = true; });
+    a.delay.array.set(next === 0 ? sweep : scatter);
+    material.uniforms.stagger.value = next === 0 ? SWEEP : STAGGER;
+    material.uniforms.portrait.value = next === 0 ? 1 : 0;
+    [...names, "delay"].forEach((name) => { a[name].needsUpdate = true; });
   }
 
   function label(text, className, onClick) {
@@ -290,17 +325,18 @@ export function mountScene(options) {
     const settled = stop >= 1 && Math.abs(position - stop) < 0.06;
     const layer = stop >= 1 ? stop - 1 : -1;
     if (layer !== labelled) place(layer);
-    root.rotation.set(
-      mix(mouse.y * 0.16, 0.52 + mouse.y * 0.05, eased),
-      mix(mouse.x * 0.42, -0.78 + mouse.x * 0.12 + yaw, eased),
-      0, "XYZ");
+    const front = [mouse.y * 0.06, mouse.x * 0.14]; // Slight, so the face does not stretch.
+    const turned = [0.52 + mouse.y * 0.05, -0.78 + mouse.x * 0.12 + yaw];
+    root.rotation.set(mix(front[0], turned[0], eased), mix(front[1], turned[1], eased), 0, "XYZ");
+    turnTo(material.uniforms.turn, ...(next === 0 ? front : turned));
+    turnTo(material.uniforms.toTurn, ...turned);
     // On narrow screens the box would show as two stray rules.
     frame.material.opacity = holder.clientWidth < 640 ? 0 : 0.35 * (1 - eased);
     const { width, height, unit } = frameCamera(eased);
     material.uniforms.scale.value = renderer.getPixelRatio() / unit;
     material.uniforms.aspect.value = width / height;
-    material.uniforms.pointer.value.copy(mouse.ndc);
-    material.uniforms.repel.value = mouse.inside * (1 - eased * 0.7);
+    material.uniforms.pointer.value.copy(mouse.at);
+    material.uniforms.repel.value = mouse.power * (1 - eased * 0.7);
     scene.updateMatrixWorld();
     renderer.render(scene, camera);
     const area = options.areas().layers, box = holder.getBoundingClientRect();
@@ -322,8 +358,12 @@ export function mountScene(options) {
     frameId = 0;
     mouse.x += (mouse.tx - mouse.x) * 0.09;
     mouse.y += (mouse.ty - mouse.y) * 0.09;
+    // The loosened patch trails the pointer and closes again slowly once it leaves.
+    mouse.at.lerp(mouse.ndc, 0.2);
+    mouse.power += (mouse.inside - mouse.power) * 0.09;
     draw();
-    if (Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.002) wake();
+    if (Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) + mouse.at.distanceTo(mouse.ndc)
+      + Math.abs(mouse.inside - mouse.power) > 0.002) wake();
   }
   function wake() { if (!disposed && !frameId) frameId = requestAnimationFrame(tick); }
 
@@ -348,6 +388,7 @@ export function mountScene(options) {
     mouse.tx = clamp(x, -1, 1); mouse.ty = clamp(y, -1, 1);
     mouse.ndc.set(x, -y);
     mouse.inside = event.pointerType === "touch" ? 0 : 1;
+    if (mouse.power < 0.01) mouse.at.copy(mouse.ndc); // Arrive where the pointer is.
     if (drag && event.pointerId === drag.id) {
       const dx = event.clientX - drag.x;
       if (Math.abs(dx) > 6) drag.moved = true;
@@ -355,7 +396,7 @@ export function mountScene(options) {
     }
     wake();
   }, { signal });
-  stage.addEventListener("pointerleave", () => { mouse.tx = 0; mouse.ty = 0; mouse.inside = 0; mouse.ndc.set(9, 9); wake(); }, { signal });
+  stage.addEventListener("pointerleave", () => { mouse.tx = 0; mouse.ty = 0; mouse.inside = 0; wake(); }, { signal });
   const canvas = renderer.domElement;
   canvas.addEventListener("pointerdown", (event) => { drag = { id: event.pointerId, x: event.clientX, yaw, moved: false }; }, { signal });
   canvas.addEventListener("pointercancel", () => { drag = null; }, { signal });
