@@ -40,10 +40,13 @@ const inks = ["mb-amber", "mb-pink", "mb-white"];
         <svg class="mb-blot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100C-1 78 9 66 8 50S14 17 31 10 62-2 76 8s14 23 18 39 8 30 4 53Z" /></svg>
         <img class="for-light" src="/identidad/foto-dia.webp" alt={hero.portraitAlt} width="906" height="1012" fetchpriority="high" />
         <img class="for-dark" src="/identidad/foto-noche.webp" alt={hero.portraitAlt} width="906" height="1012" loading="lazy" />
-        <svg class="mb-arrows" viewBox="0 0 600 670" aria-hidden="true">
-          <path pathLength="1" d="M205 62c38-44 170-54 226-6" />
-          <path pathLength="1" d="M88 182c4 46 30 66 68 66m-22-18 24 18-27 13" />
-          <path pathLength="1" d="M470 420c6-46-14-80-58-98m8 27-10-28 31-3" />
+        <svg class="mb-arrows" viewBox="0 0 600 670">
+          <path aria-hidden="true" pathLength="1" d="M205 62c38-44 170-54 226-6" />
+          <path aria-hidden="true" pathLength="1" d="M524 436c6-46-14-80-58-98m8 27-10-28 31-3" />
+          <text class="mb-age" transform="rotate(5 396 468)">
+            <tspan x="396" y="468">{hero.age[0]} </tspan>
+            <tspan x="400" y="506">{hero.age[1]}</tspan>
+          </text>
         </svg>
       </div>
       <button class="mb-cue" type="button" data-go="0">{hero.cue} <b aria-hidden="true">↓</b></button>

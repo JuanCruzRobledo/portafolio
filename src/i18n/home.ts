@@ -51,6 +51,7 @@ export const home = {
       place: "Profesor en la UTN Mendoza y tutor en la UTN San Nicolás · semi senior · LatAm",
       cv: "Descargar CV",
       cue: "Deslizá y mirá cómo trabajo",
+      age: ["22 años,", "de Mendoza"],
       portraitAlt: "Retrato de Juan Cruz Robledo dibujado con puntos",
     },
     route: {
@@ -222,6 +223,7 @@ export const home = {
       place: "Lecturer at UTN Mendoza and tutor at UTN San Nicolás · mid-level · LatAm",
       cv: "Download CV",
       cue: "Scroll to see how I work",
+      age: ["22 years old,", "from Mendoza"],
       portraitAlt: "Portrait of Juan Cruz Robledo drawn with dots",
     },
     route: {

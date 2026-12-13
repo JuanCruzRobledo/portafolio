@@ -1,4 +1,4 @@
-// Every version of the home must say the same (except its own record). Compares the visible text
+// Every version of the home must say the same (except its own record and malbec's age note). Compares the visible text
 // and the labels of each built version against the current one.
 // Run after `npm run build`: node scripts/check-versions.mjs
 import { existsSync, readFileSync } from "node:fs";
@@ -10,7 +10,7 @@ const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).
 
 function words(file) {
   // The "this portfolio" entry tells how each version was made, so it may differ.
-  const html = readFileSync(file, "utf8").replace(/<article\b[^>]*id="este-portfolio"[\s\S]*?<\/article>/, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, " ");
+  const html = readFileSync(file, "utf8").replace(/<article\b[^>]*id="este-portfolio"[\s\S]*?<\/article>/, " ").replace(/<text\b[^>]*class="mb-age"[\s\S]*?<\/text>/, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, " ");
   const found = new Set();
   const add = (text) => decode(text).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).forEach((w) => found.add(w));
   const open = [];

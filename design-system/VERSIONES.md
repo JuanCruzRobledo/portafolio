@@ -6,6 +6,7 @@ La portada se rediseña con el tiempo y conserva su historia: al llegar al final
 
 1. **El texto es el mismo en todas las versiones.** Vive en `src/i18n/` y `src/content/`. Una versión cambia la presentación: no agrega, quita ni reescribe texto, tampoco anotaciones, rótulos o avisos. Las flechas, trazos e imágenes sin palabras sí se permiten.
 2. **Única excepción: la entrada "Este portfolio"** (`#este-portfolio` en la sección Proyectos). Cuenta cómo se hizo *esa* versión: resumen, pasos, tecnologías, enlaces y capturas pueden ser propios de cada una. El texto nuevo lo aprueba el dueño antes de publicarse.
+   Hay una segunda excepción, pedida por el dueño: la nota con la edad y el origen junto a la foto de `malbec` (`hero.age`). La edad está escrita a mano y hay que actualizarla en cada cumpleaños.
 3. Un cambio de contenido general se hace en sus archivos y llega a todas las versiones. Se publica aparte y antes que un rediseño.
 4. Solo entran al historial versiones que el dueño aprobó y le gustaron.
 5. Una versión publicada no se rediseña: para cambiar el aspecto se crea otra. La marca es la excepción: el isotipo es del sitio y aparece igual en todas.

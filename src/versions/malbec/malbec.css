@@ -32,8 +32,7 @@
 .mb-name span + span, .mb-name i { color: var(--accent); font-style: normal; }
 .mb-under { width: min(32.5rem, 90%); height: 1.6rem; fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
 .mb-under path, .mb-arrows path { stroke-dasharray: 1; animation: mb-draw 0.7s var(--ease-out) both; }
-.mb-arrows path:nth-child(2) { animation-delay: 0.3s; }
-.mb-arrows path:nth-child(3) { animation-delay: 0.6s; }
+.mb-arrows path:nth-of-type(2) { animation-delay: 0.3s; }
 @keyframes mb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .mb-role { font: 700 clamp(1.6rem, 1rem + 1.6vw, 2.3rem)/1.05 var(--font-display); font-stretch: condensed; text-transform: uppercase; }
 .mb .mb-pitch { max-width: 44ch; }
@@ -44,6 +43,7 @@
 .mb-portrait img { object-fit: contain; object-position: bottom; }
 .mb-blot { fill: var(--deep); top: 8%; height: 92%; }
 .mb-arrows { overflow: visible; fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.mb-age { font: 700 36px var(--hand); fill: var(--ink); stroke: var(--paper); stroke-width: 7; paint-order: stroke; }
 .mb .mb-cue { justify-self: start; min-height: var(--target-min); margin-top: var(--space-4); padding: 0; border: 0; background: none; font: 700 1.55rem var(--hand); color: var(--ink); }
 
 /* ---------- My method: the board ---------- */
@@ -111,6 +111,7 @@
 }
 @media (max-width: 799px) {
   .mb .mb-caption { font-size: 1.5rem; }
+  .mb-age { font-size: 42px; }
   .mb-board.live .mb-note { width: 350px; padding: 28px 22px; }
   [data-version="malbec"] .mb-board.live .mb-note h3 { font-size: 2.5rem; }
   .mb-board.live .mb-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
