@@ -59,7 +59,7 @@ Rama, pull request contra `main` y fusión, solo cuando el dueño lo pide. Verce
 - **La paleta está dos veces:** en el CSS de la versión y en `registry.ts`, que la usa para la transición. Cambiarlas juntas.
 - **Los scripts quedan cargados entre páginas** (transiciones de Astro). Cada uno se monta solo si encuentra su raíz (`.hero` para `plano`, `.mb` para `malbec`).
 - **"Este portfolio" propio:** `HomeProjects` reemplaza por posición el texto de los pasos 2 (diseño) y 4 (verificación). Si cambian los pasos de `record`, revisar eso.
-- **La evolución del diseño** (capturas y títulos) todavía es común a todas las versiones: `record.versions` y `versionImages` en `HomeProjects`, imágenes en `public/portfolio/`. Antes de sumar una captura que solo corresponda a la nueva, pasarla a `own`.
+- **La evolución del diseño:** las tres primeras capturas (`record.versions` y `versionImages` en `HomeProjects`) son comunes. Cada versión suma la suya con `own.shot` (en `malbec`, `public/portfolio/pizarra.jpg`, con título y descripción en `recordMalbec`). Una versión nueva arrastra las anteriores y agrega la propia.
 - **Foto:** la original y su recorte (`design-system/assets/foto-recorte.png`) no se suben; están solo en la computadora del dueño. Lo publicado son `public/identidad/foto-*.webp`.
 - **`docs/`** (datos con fuente de los proyectos) tampoco está en el repositorio.
 
@@ -100,6 +100,5 @@ Criterios elegidos para la identidad (aprobados con `malbec`):
 ## Pendiente
 
 - Las páginas de cada proyecto conservan el aspecto de `plano`.
-- Falta sumar la captura de `malbec` a la evolución del diseño, con un texto aprobado.
 - La foto de `malbec` sale del recorte: `node scripts/identidad-foto.mjs design-system/assets/foto-recorte.png`.
 - El isotipo es una bellota (`src/components/astro/Acorn.astro` y `public/favicon.svg`) y toma el color de acento de cada versión.

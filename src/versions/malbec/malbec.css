@@ -103,6 +103,8 @@
 [data-version="malbec"] .mb .unit { border: 2px solid var(--accent); border-radius: 255px 18px 225px 20px / 20px 225px 18px 255px; }
 [data-version="malbec"] .mb .unit-tags li { border: 2px solid var(--line); border-radius: 255px 14px 225px 16px / 14px 225px 16px 255px; }
 [data-version="malbec"] .mb .pivot { border-left-width: 6px; }
+/* Four captures: two by two. */
+@media (min-width: 62rem) { [data-version="malbec"] .mb .proof-case .evolution { grid-template-columns: repeat(2, 1fr); } }
 
 @media (max-width: 61.99rem) {
   .mb-board.live .mb-route button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
