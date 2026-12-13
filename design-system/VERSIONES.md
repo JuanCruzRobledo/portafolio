@@ -11,7 +11,26 @@ La portada se rediseña con el tiempo y conserva su historia: al llegar al final
 5. Una versión publicada no se rediseña: para cambiar el aspecto se crea otra.
 6. Nada se publica sin pedido explícito. Primero plan y demostración breve, después la implementación.
 
-## Cómo se actualiza el portafolio
+## Dónde está cada cosa
+
+| Qué querés cambiar | Archivo |
+|---|---|
+| Presentación, método, experiencia, temas, "Este portfolio" y cierre | `src/i18n/home.ts` |
+| Títulos de la pestaña y buscadores, contacto, habilidades, formación | `src/i18n/ui.ts` |
+| Proyectos (se suman y se ordenan solos) | `src/content/projects/{es,en}/*.mdx` |
+| Datos para buscadores (cargo, lugares de trabajo) | `src/layouts/BaseLayout.astro` |
+| Imagen al compartir el enlace | `scripts/og-image.mjs`, después `node scripts/og-image.mjs` |
+| CV | `public/cv/JuanCruzRobledo-2026.pdf` |
+
+Todo texto va en español **y** en inglés.
+
+## Cambiar solo contenido
+
+1. Editar el archivo de la tabla. Llega a todas las versiones.
+2. Si es una palabra que también está en datos para buscadores o en la imagen de compartir, actualizarlas.
+3. Comprobar con los comandos de abajo y mirar la portada en `/es/` y en `/es/v/plano/`.
+
+## Cómo se actualiza el diseño
 
 1. Maquetar y esperar la aprobación.
 2. Crear `src/versions/<id>/Home.astro`, partiendo de la más reciente: portada y método propios, secciones compartidas (`src/components/sections/Home*.astro`), todo el texto leído de `src/i18n/`.
@@ -28,6 +47,21 @@ La portada se rediseña con el tiempo y conserva su historia: al llegar al final
 
    Tiene que decir `same words`. Compara las palabras visibles y las etiquetas, sin contar "Este portfolio". No compara orden ni repeticiones: la revisión a ojo sigue haciendo falta.
 8. Mirar en celular y escritorio, en los dos temas, con y sin movimiento reducido, y dar dos vueltas completas.
+
+Para verlo en local: `npm run dev`, o `npm run build` y servir `dist/`.
+
+## Publicar
+
+Rama, pull request contra `main` y fusión, solo cuando el dueño lo pide. Vercel publica solo. Después, abrir el sitio real y dar una vuelta completa. "Ver los cambios" de la versión nueva apunta a su pull request, que recién existe al abrirlo: se completa con un segundo commit (en `malbec`, está en `src/versions/malbec/Home.astro`).
+
+## Cosas que confunden
+
+- **La paleta está dos veces:** en el CSS de la versión y en `registry.ts`, que la usa para la transición. Cambiarlas juntas.
+- **Los scripts quedan cargados entre páginas** (transiciones de Astro). Cada uno se monta solo si encuentra su raíz (`.hero` para `plano`, `.mb` para `malbec`).
+- **"Este portfolio" propio:** `HomeProjects` reemplaza por posición el texto de los pasos 2 (diseño) y 4 (verificación). Si cambian los pasos de `record`, revisar eso.
+- **La evolución del diseño** (capturas y títulos) todavía es común a todas las versiones: `record.versions` y `versionImages` en `HomeProjects`, imágenes en `public/portfolio/`. Antes de sumar una captura que solo corresponda a la nueva, pasarla a `own`.
+- **Foto:** la original y su recorte (`design-system/assets/foto-recorte.png`) no se suben; están solo en la computadora del dueño. Lo publicado son `public/identidad/foto-*.webp`.
+- **`docs/`** (datos con fuente de los proyectos) tampoco está en el repositorio.
 
 ## Arquitectura
 
@@ -67,5 +101,5 @@ Criterios elegidos para la identidad (aprobados con `malbec`):
 
 - Las páginas de cada proyecto conservan el aspecto de `plano`.
 - Falta sumar la captura de `malbec` a la evolución del diseño, con un texto aprobado.
-- La foto de `malbec` sale de un recorte: `node scripts/identidad-foto.mjs <recorte.png>`.
+- La foto de `malbec` sale del recorte: `node scripts/identidad-foto.mjs design-system/assets/foto-recorte.png`.
 - El isotipo sigue siendo `jcr`, provisional.
