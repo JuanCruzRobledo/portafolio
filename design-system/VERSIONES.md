@@ -66,6 +66,6 @@ Criterios elegidos para la identidad (aprobados con `malbec`):
 ## Pendiente
 
 - Las páginas de cada proyecto conservan el aspecto de `plano`.
-- Al publicar `malbec`: enlazar "Ver los cambios" a su pull request (hoy apunta al de `plano`) y sumar su captura a la evolución del diseño, con un texto aprobado.
+- Falta sumar la captura de `malbec` a la evolución del diseño, con un texto aprobado.
 - La foto de `malbec` sale de un recorte: `node scripts/identidad-foto.mjs <recorte.png>`.
 - El isotipo sigue siendo `jcr`, provisional.

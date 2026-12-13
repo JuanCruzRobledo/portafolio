@@ -10,7 +10,7 @@ import type { Lang } from "../../i18n/ui";
 interface Props {
   lang: Lang;
   /** What this version changes in the "this portfolio" entry, the only per-version text. */
-  own?: { summary: string; stack: string; design: string; verify: string };
+  own?: { summary: string; stack: string; design: string; verify: string; changes: string };
 }
 
 const { lang, own } = Astro.props;
@@ -82,7 +82,7 @@ const versionImages = [
       <p class="mono stack">{own?.stack ?? "Astro · Three.js · Tailwind CSS"}</p>
     </div>
     <div class="actions">
-      <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/4" target="_blank" rel="noopener">{record.changes}</a>
+      <a class="btn" href={own?.changes ?? "https://github.com/JuanCruzRobledo/portafolio/pull/4"} target="_blank" rel="noopener">{record.changes}</a>
       <a class="link" href="https://github.com/JuanCruzRobledo/portafolio" target="_blank" rel="noopener">{record.repo}</a>
     </div>
     <details class="work-more proof-case" data-fold>
