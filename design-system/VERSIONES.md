@@ -8,7 +8,7 @@ La portada se rediseña con el tiempo y conserva su historia: al llegar al final
 2. **Única excepción: la entrada "Este portfolio"** (`#este-portfolio` en la sección Proyectos). Cuenta cómo se hizo *esa* versión: resumen, pasos, tecnologías, enlaces y capturas pueden ser propios de cada una. El texto nuevo lo aprueba el dueño antes de publicarse.
 3. Un cambio de contenido general se hace en sus archivos y llega a todas las versiones. Se publica aparte y antes que un rediseño.
 4. Solo entran al historial versiones que el dueño aprobó y le gustaron.
-5. Una versión publicada no se rediseña: para cambiar el aspecto se crea otra.
+5. Una versión publicada no se rediseña: para cambiar el aspecto se crea otra. La marca es la excepción: el isotipo es del sitio y aparece igual en todas.
 6. Nada se publica sin pedido explícito. Primero plan y demostración breve, después la implementación.
 
 ## Dónde está cada cosa
@@ -102,4 +102,4 @@ Criterios elegidos para la identidad (aprobados con `malbec`):
 - Las páginas de cada proyecto conservan el aspecto de `plano`.
 - Falta sumar la captura de `malbec` a la evolución del diseño, con un texto aprobado.
 - La foto de `malbec` sale del recorte: `node scripts/identidad-foto.mjs design-system/assets/foto-recorte.png`.
-- El isotipo sigue siendo `jcr`, provisional.
+- El isotipo es una bellota (`src/components/astro/Acorn.astro` y `public/favicon.svg`) y toma el color de acento de cada versión.

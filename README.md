@@ -120,7 +120,7 @@ vercel --prod       # promote to production
 - Production domain: `juancruzrobledo.com.ar` (decided; DNS on Vercel)
 - Whether to ship a translated CV (currently single PDF, served for both
   locales)
-- Wordmark / logo (placeholder is the lowercase `jcr` + accent dot)
+- Isotype: an acorn, on every page and version
 - ⌘K command palette (~15 KB JS extra; deferred)
 - Vercel Analytics on/off
 

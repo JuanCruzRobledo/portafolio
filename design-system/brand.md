@@ -4,7 +4,7 @@
 |---|---|---|
 | Nombre | Juan Cruz Robledo | CV y sitio |
 | Rol | Desarrollador de software e IA aplicada | Pedido del usuario, 13/12/2026 |
-| Logo | `jcr`, **provisional** | README del repo: marca de posición |
+| Isotipo | Bellota (Robledo es un robledal), en todo el sitio: `src/components/astro/Acorn.astro` y `public/favicon.svg` | Elegido por el usuario, 13/12/2026 |
 | Imágenes | Capturas y videos reales de los proyectos; sin ilustraciones de relleno | Regla de este sistema |
 | Foto | (TBD) | Sin decidir |
 
