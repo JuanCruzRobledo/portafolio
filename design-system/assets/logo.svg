@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 40" role="img" aria-label="jcr, logo provisional">
-  <rect x="0.5" y="0.5" width="95" height="39" fill="#131313" stroke="#8a8a83"/>
-  <text x="9" y="27" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-1" fill="#f3f3f0">jcr.</text>
-  <text x="73" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#f3f3f0">prov.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#7a1f3d"/>
+  <g transform="translate(8 8) scale(.84)" stroke="#fff6e2" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 44c-2-18 14-27 32-27s34 9 32 27c-20-5-44-5-64 0Z" fill="#fff6e2" stroke="none"/>
+    <path d="M50 18c-1-8 3-12 10-14"/>
+    <path d="M24 52c0 24 13 36 26 43 14-7 27-19 26-43-16-4-36-4-52 0Z"/>
+  </g>
 </svg>

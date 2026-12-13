@@ -27,8 +27,10 @@ html { scroll-padding-top: var(--header-h); }
 
 /* ---------- Header: the same on every page ---------- */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-3); height: var(--header-h); padding: 0 var(--space-4); background: var(--paper); border-bottom: var(--border-strong); }
-.logo { display: inline-flex; align-items: center; min-width: var(--target-min); min-height: var(--target-min); margin-right: auto; font: 800 1.75rem/1 var(--font-display); letter-spacing: -0.06em; text-decoration: none; }
-.logo i, .name i, .contact h2 i { color: var(--accent); font-style: normal; }
+.logo { display: inline-flex; align-items: center; min-width: var(--target-min); min-height: var(--target-min); margin-right: auto; }
+.site-header .logo { color: var(--accent); }
+.logo .acorn { width: 2.5rem; height: 2.5rem; }
+.name i, .contact h2 i { color: var(--accent); font-style: normal; }
 .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: var(--paper-raised); border-bottom: var(--border-strong); box-shadow: var(--shadow-overlay); padding: var(--space-2) var(--space-4) var(--space-4); }
 .nav.open { display: flex; }
 .nav a { display: flex; align-items: center; min-height: var(--target-min); border-bottom: var(--border); font: 400 var(--type-xs) var(--font-mono); text-transform: uppercase; text-decoration: none; }

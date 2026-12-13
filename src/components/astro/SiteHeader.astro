@@ -1,5 +1,6 @@
 ---
 // The one header of the site: home, case pages and both languages.
+import Acorn from "./Acorn.astro";
 import { alternateLocaleHref, localizedPath } from "../../i18n/utils";
 import { home } from "../../i18n/home";
 import { locales, type Lang } from "../../i18n/ui";
@@ -22,7 +23,7 @@ const languages = locales.map((code) => ({
 ---
 
 <header class="site-header" data-home={isHome ? "true" : undefined}>
-  <a class="logo" href={isHome ? "#inicio" : localizedPath(lang)} aria-label={c.homeLabel}>jcr<i>.</i></a>
+  <a class="logo" href={isHome ? "#inicio" : localizedPath(lang)} aria-label={c.homeLabel}><Acorn /></a>
   <nav class="nav" id="site-nav" aria-label={c.navLabel}>
     {c.items.map((item) => (
       <a href={to(item.id)} data-section={item.id}>{item.label}</a>
