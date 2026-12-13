@@ -10,7 +10,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = home[lang].header;
-const isHome = Astro.url.pathname.replace(/\/$/, "") === `/${lang}`;
+// The home and its earlier versions (/es/v/plano/) share the in-page links.
+const isHome = new RegExp(`^/${lang}(/v/[a-z0-9-]+)?/?$`).test(Astro.url.pathname);
 const to = (id: string) => (isHome ? `#${id}` : `${localizedPath(lang)}#${id}`);
 const cv = "/cv/JuanCruzRobledo-2026.pdf";
 const languages = locales.map((code) => ({

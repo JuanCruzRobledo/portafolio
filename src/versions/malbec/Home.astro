@@ -1,0 +1,112 @@
+---
+// "Malbec": hand-drawn strokes, a one-ink photo and the method as a whiteboard
+// that a camera follows. Same text as every other version (src/i18n).
+import "./malbec.css";
+import HomeProjects from "../../components/sections/HomeProjects.astro";
+import HomeExperience from "../../components/sections/HomeExperience.astro";
+import HomeSkills from "../../components/sections/HomeSkills.astro";
+import HomeContact from "../../components/sections/HomeContact.astro";
+import { home } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { skip, hero, route, method, steps, recordMalbec } = home[lang];
+const cv = "/cv/JuanCruzRobledo-2026.pdf";
+const inks = ["mb-amber", "mb-pink", "mb-white"];
+---
+
+<div class="home mb">
+  <a class="skip" href="#proyectos">{skip}</a>
+  <main>
+    <section class="mb-hero" id="inicio" aria-labelledby="nombre">
+      <div class="mb-copy">
+        <p class="mb-kicker">{hero.kicker}</p>
+        <h1 class="mb-name" id="nombre"><span>Juan Cruz<i>.</i></span> <span>Robledo</span></h1>
+        <svg class="mb-under" viewBox="0 0 520 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 17C110 6 250 7 372 9s102 3 140 1M58 22c96-8 210-9 330-6" /></svg>
+        <p class="mb-role">{hero.role}</p>
+        <p class="mb-pitch">{hero.pitch}</p>
+        <p class="mb-place">{hero.place}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={cv} download>{hero.cv}</a>
+          <a class="btn" href="https://github.com/JuanCruzRobledo" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/juan-cruz-robledo-807464250" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mb-portrait">
+        <svg class="mb-blot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100C-1 78 9 66 8 50S14 17 31 10 62-2 76 8s14 23 18 39 8 30 4 53Z" /></svg>
+        <img class="for-light" src="/identidad/foto-dia.webp" alt={hero.portraitAlt} width="906" height="1012" fetchpriority="high" />
+        <img class="for-dark" src="/identidad/foto-noche.webp" alt={hero.portraitAlt} width="906" height="1012" loading="lazy" />
+        <svg class="mb-arrows" viewBox="0 0 600 670" aria-hidden="true">
+          <path pathLength="1" d="M205 62c38-44 170-54 226-6" />
+          <path pathLength="1" d="M88 182c4 46 30 66 68 66m-22-18 24 18-27 13" />
+          <path pathLength="1" d="M470 420c6-46-14-80-58-98m8 27-10-28 31-3" />
+        </svg>
+      </div>
+      <button class="mb-cue" type="button" data-go="0">{hero.cue} <b aria-hidden="true">↓</b></button>
+    </section>
+
+    <section class="mb-board" id="metodo" aria-label={method.label}>
+      <div class="mb-stage">
+        <h2 class="mb-caption">{route.title}</h2>
+        <div class="mb-world">
+          <svg class="mb-paths" width="1" height="1" aria-hidden="true"></svg>
+          {steps.map((step, i) => (
+            <article class={`mb-note ${inks[i]}`} aria-labelledby={`paso-${i + 1}`}>
+              <i class="mb-tape" aria-hidden="true"></i>
+              <p class="mb-tag">{i + 1} · {step.name} <small>{step.often}</small></p>
+              <h3 id={`paso-${i + 1}`}>{step.verb}</h3>
+              <div class="mb-cols">
+                <div>
+                  {step.lead && <p class="mb-lead">{step.lead}</p>}
+                  <p class="mb-tag">{method.who}</p>
+                  <dl>{step.who.map((row) => <div><dt>{row.term}</dt> <dd>{row.text}</dd></div>)}</dl>
+                  {step.extra && <p class="mb-extra">{step.extra}</p>}
+                </div>
+                <div role="group" aria-label={step.lists.length > 1 ? method.modeLabel : undefined}>
+                  {step.lists.map((list) => (
+                    <>
+                      {list.mode && <h4>{list.mode.toUpperCase()}</h4>}
+                      {list.lead && <p class="mb-extra">{list.lead}</p>}
+                      <ol>{list.parts.map((part) => <li><b>{part.name}</b> <span>{part.note}</span></li>)}</ol>
+                    </>
+                  ))}
+                </div>
+              </div>
+              {i === steps.length - 1 && <p class="mb-proof"><a class="link" href="#este-portfolio">{method.proof}</a></p>}
+            </article>
+          ))}
+        </div>
+        <nav class="mb-route" aria-label={route.label}>
+          <button type="button" data-go="top"><b>{route.me}</b> <span>{route.back}</span></button>
+          {steps.map((step, i) => <button type="button" data-go={i}><b>{i + 1} · {step.name}</b> <span>{step.verb}</span></button>)}
+          <a class="link" href="#proyectos">{route.skip}</a>
+        </nav>
+      </div>
+    </section>
+
+    <HomeProjects lang={lang} own={recordMalbec} />
+    <HomeExperience lang={lang} />
+    <HomeSkills lang={lang} />
+    <HomeContact lang={lang} />
+  </main>
+</div>
+
+<script>
+  import { mountBoard } from "./board.js";
+
+  // With view transitions a script runs once, so mounting follows page events.
+  let cleanup: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    const page = document.querySelector<HTMLElement>(".mb");
+    cleanup = page ? mountBoard(page) : undefined;
+  });
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

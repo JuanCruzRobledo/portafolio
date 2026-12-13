@@ -9,11 +9,15 @@ import type { Lang } from "../../i18n/ui";
 
 interface Props {
   lang: Lang;
+  /** What this version changes in the "this portfolio" entry, the only per-version text. */
+  own?: { summary: string; stack: string; design: string; verify: string };
 }
 
-const { lang } = Astro.props;
+const { lang, own } = Astro.props;
 const t = useTranslations(lang);
 const { projects: c, record } = home[lang];
+// Steps in record order: define, design, build, verify.
+const steps = record.steps.map((step, i) => ({ ...step, text: (i === 1 ? own?.design : i === 3 ? own?.verify : undefined) ?? step.text }));
 const entries: CollectionEntry<"projects">[] = (await getCollection("projects", (e) => e.data.lang === lang && e.data.featured))
   .sort((a, b) => a.data.order - b.data.order);
 const linkLabels = lang === "es"
@@ -73,9 +77,9 @@ const versionImages = [
   <article class="row work" id="este-portfolio">
     <h3>{record.title}</h3>
     <div class="body">
-      <p>{record.summary}</p>
+      <p>{own?.summary ?? record.summary}</p>
       <p class="mono"><b>{c.role}</b> {record.role}</p>
-      <p class="mono stack">Astro · Three.js · Tailwind CSS</p>
+      <p class="mono stack">{own?.stack ?? "Astro · Three.js · Tailwind CSS"}</p>
     </div>
     <div class="actions">
       <a class="btn" href="https://github.com/JuanCruzRobledo/portafolio/pull/4" target="_blank" rel="noopener">{record.changes}</a>
@@ -85,7 +89,7 @@ const versionImages = [
       <summary>{record.how}</summary>
       <div>
         <ol class="steps">
-          {record.steps.map((step) => <li><h4>{step.name}</h4><p>{step.text}</p></li>)}
+          {steps.map((step) => <li><h4>{step.name}</h4><p>{step.text}</p></li>)}
         </ol>
         <div class="evolution media">
           <h4>{record.evolution}</h4>

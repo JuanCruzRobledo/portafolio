@@ -156,6 +156,13 @@ export const home = {
       nextTerm: "Próxima verificación:",
       next: "dispositivos reales y lector de pantalla.",
     },
+    // What the "malbec" version changes in the record above.
+    recordMalbec: {
+      summary: "Hecho con mi método: sistema de diseño propio, maquetas que probé y aprobé antes de programar, y el diseño anterior guardado al final de la página.",
+      stack: "Astro · Tailwind CSS",
+      design: "Identidad propia: trazos a mano, mi foto y una pizarra que sigue la cámara. Comparé alternativas y aprobé antes de programar.",
+      verify: "Compilación, control de que el texto no cambie entre versiones y recorrido en celular y escritorio, en español e inglés.",
+    },
     experience: {
       title: "Experiencia",
       intro: "Leer la presentación",
@@ -317,6 +324,13 @@ export const home = {
       ],
       nextTerm: "Next check:",
       next: "real devices and screen reader.",
+    },
+    // What the "malbec" version changes in the record above.
+    recordMalbec: {
+      summary: "Made with my method: my own design system, mockups I tried and approved before coding, and the previous design kept at the end of the page.",
+      stack: "Astro · Tailwind CSS",
+      design: "My own identity: hand-drawn strokes, my photo and a whiteboard the camera follows. I compared options and approved before coding.",
+      verify: "Build, a check that the text does not change between versions, and a walkthrough on phone and desktop, in Spanish and English.",
     },
     experience: {
       title: "Experience",

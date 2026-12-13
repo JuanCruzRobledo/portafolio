@@ -1,0 +1,122 @@
+---
+// Past the footer the page turns into the next version: its colours blend into
+// the next palette and the portrait dissolves into the next one, which settles
+// where that version shows it. Then the next version opens. No text is added.
+import type { Version } from "./registry";
+
+interface Props {
+  href: string;
+  from: Version;
+  to: Version;
+}
+
+const { href, from, to } = Astro.props;
+---
+
+<div class={`loop to-${to.id}`} aria-hidden="true" data-next={href} data-colors={JSON.stringify(to.colors)}>
+  <div class="loop-stage">
+    <div class="loop-frame">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={`--deep-light:${to.colors.light.deep};--deep-dark:${to.colors.dark.deep}`}>
+        <path d="M2 100C-1 78 9 66 8 50S14 17 31 10 62-2 76 8s14 23 18 39 8 30 4 53Z" />
+      </svg>
+      <span class="loop-from">
+        <img class="for-light" src={from.portrait.light} alt="" loading="lazy" />
+        <img class="for-dark" src={from.portrait.dark} alt="" loading="lazy" />
+      </span>
+      <span class="loop-to">
+        <img class="for-light" src={to.portrait.light} alt="" loading="lazy" />
+        <img class="for-dark" src={to.portrait.dark} alt="" loading="lazy" />
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .loop { height: 260svh; }
+  .loop-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: hidden; }
+  /* The frame travels from the centre (--m: 0) to where the next version has its portrait (--m: 1). */
+  .loop-frame { --top: 6%; --right: 12%; --bottom: 6%; --left: 12%; position: absolute;
+    top: calc(6% + (var(--top) - 6%) * var(--m, 0)); right: calc(12% + (var(--right) - 12%) * var(--m, 0));
+    bottom: calc(6% + (var(--bottom) - 6%) * var(--m, 0)); left: calc(12% + (var(--left) - 12%) * var(--m, 0)); }
+  .loop-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .loop-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+  .loop-from { opacity: calc(1 - var(--m, 0)); filter: blur(calc(var(--m, 0) * 18px)); }
+  .loop-to { opacity: var(--m, 0); filter: blur(calc((1 - var(--m, 0)) * 18px)); }
+  .loop-frame svg { top: 8%; height: 92%; fill: var(--deep-light); opacity: var(--m, 0); }
+  :global(:root[data-theme="dark"]) .loop-frame svg { fill: var(--deep-dark); }
+
+  .to-plano .loop-frame { --top: 2%; --right: 18%; --bottom: 0%; --left: 18%; }
+  .to-malbec .loop-frame { --top: 3%; --right: 9%; --bottom: 15%; --left: 51%; }
+  @media (max-width: 61.99rem) {
+    .to-plano .loop-frame { --top: 44%; --right: -8%; --bottom: 0%; --left: -8%; }
+    .to-malbec .loop-frame { --top: 79%; --right: 4%; --bottom: -30%; --left: 4%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .loop { display: none; } }
+
+  /* The last step into the next version is a slow dissolve, not a cut. */
+  :global(:root[data-looping]::view-transition-old(root)),
+  :global(:root[data-looping]::view-transition-new(root)) { animation-duration: 0.7s !important; animation-timing-function: ease !important; }
+</style>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+
+  const tokens = { paper: "--paper", ink: "--ink", muted: "--ink-muted", accent: "--accent", accentInk: "--accent-ink", rule: "--line-strong" };
+  const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+  let cleanup: (() => void) | undefined;
+  let looping = false;
+
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    looping = false;
+    const loop = document.querySelector<HTMLElement>(".loop");
+    if (!loop || !loop.offsetHeight) return;
+    const stage = loop.querySelector<HTMLElement>(".loop-stage")!;
+    const root = document.documentElement;
+    const next = JSON.parse(loop.dataset.colors!);
+    const listeners = new AbortController();
+    // Armed only after being above the end, so a restored scroll never bounces.
+    let armed = false;
+    let current: Record<string, string> | undefined;
+
+    const restore = () => {
+      if (!current) return;
+      Object.values(tokens).forEach((name) => root.style.removeProperty(name));
+      current = undefined;
+    };
+    const check = () => {
+      const header = stage.offsetTop >= 0 ? parseFloat(getComputedStyle(stage).top) : 0;
+      const progress = (header - loop.getBoundingClientRect().top) / (loop.offsetHeight - stage.offsetHeight);
+      const morph = smooth((progress - 0.12) / 0.66);
+      loop.style.setProperty("--m", String(morph));
+      if (morph > 0) {
+        if (!current) {
+          const style = getComputedStyle(root);
+          current = Object.fromEntries(Object.values(tokens).map((name) => [name, style.getPropertyValue(name).trim()]));
+        }
+        const palette = next[root.dataset.theme === "dark" ? "dark" : "light"];
+        for (const [key, name] of Object.entries(tokens)) {
+          root.style.setProperty(name, `color-mix(in oklab, ${palette[key]} ${morph * 100}%, ${current[name]})`);
+        }
+      } else restore();
+      const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+      if (left > stage.offsetHeight) armed = true;
+      else if (armed && left < 4) {
+        armed = false;
+        looping = true;
+        navigate(loop.dataset.next!, { history: "replace" });
+      }
+    };
+    addEventListener("scroll", check, { passive: true, signal: listeners.signal });
+    // Changing theme starts the blend again from the new colours.
+    const theme = new MutationObserver(() => { restore(); check(); });
+    theme.observe(root, { attributeFilter: ["data-theme"] });
+    check();
+    cleanup = () => { listeners.abort(); theme.disconnect(); };
+  });
+  document.addEventListener("astro:before-swap", (event) => {
+    if (looping) event.newDocument.documentElement.setAttribute("data-looping", "");
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

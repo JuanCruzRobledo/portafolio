@@ -125,7 +125,8 @@ const slabs = [
   document.addEventListener("astro:page-load", () => {
     cleanup?.();
     const page = document.querySelector<HTMLElement>(".home");
-    cleanup = page ? mountHome(page) : undefined;
+    // Other versions of the home share the class but not this first screen.
+    cleanup = page?.querySelector(".hero") ? mountHome(page) : undefined;
   });
   document.addEventListener("astro:before-swap", () => {
     cleanup?.();

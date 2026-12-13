@@ -1,12 +1,6 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import HomeHero from "../../components/sections/HomeHero.astro";
-import HomeProjects from "../../components/sections/HomeProjects.astro";
-import HomeExperience from "../../components/sections/HomeExperience.astro";
-import HomeSkills from "../../components/sections/HomeSkills.astro";
-import HomeContact from "../../components/sections/HomeContact.astro";
-import { home } from "../../i18n/home";
-import { useTranslations } from "../../i18n/utils";
+import VersionPage from "../../versions/VersionPage.astro";
+import { versions } from "../../versions/registry";
 import { locales, type Lang } from "../../i18n/ui";
 
 export function getStaticPaths() {
@@ -14,18 +8,6 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const t = useTranslations(lang);
 ---
 
-<BaseLayout lang={lang} title={t("site.homeTitle")}>
-  <div class="home">
-    <a class="skip" href="#proyectos">{home[lang].skip}</a>
-    <main>
-      <HomeHero lang={lang} />
-      <HomeProjects lang={lang} />
-      <HomeExperience lang={lang} />
-      <HomeSkills lang={lang} />
-      <HomeContact lang={lang} />
-    </main>
-  </div>
-</BaseLayout>
+<VersionPage lang={lang} id={versions[0].id} />

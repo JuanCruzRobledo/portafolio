@@ -1,0 +1,14 @@
+---
+// Earlier versions of the home, reached by scrolling past the end of a newer one.
+import VersionPage from "../../../versions/VersionPage.astro";
+import { versions } from "../../../versions/registry";
+import { locales, type Lang } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => versions.slice(1).map((v) => ({ params: { lang, version: v.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<VersionPage lang={lang} id={Astro.params.version!} />
