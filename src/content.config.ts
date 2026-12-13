@@ -46,26 +46,4 @@ const projects = defineCollection({
   }),
 });
 
-const talks = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/talks",
-    generateId: ({ entry }) => entry.replace(/\.[^.]+$/, ""),
-  }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    lang: z.enum(["es", "en"]),
-    audience: z.string(),
-    year: z.number().int(),
-    duration: z.string(),
-    summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    deckUrl: z.string(),
-    deckType: z.enum(["internal", "external"]).default("internal"),
-    repo: z.string().url().optional(),
-    order: z.number().default(99),
-  }),
-});
-
-export const collections = { projects, talks };
+export const collections = { projects };

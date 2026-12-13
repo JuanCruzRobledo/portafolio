@@ -7,11 +7,11 @@ type Dict = Record<string, string>;
 export const ui: Record<Lang, Dict> = {
   es: {
     "site.title": "Juan Cruz Robledo",
-    "site.homeTitle": "Juan Cruz Robledo — Desarrollador backend e IA aplicada",
-    "site.ogImageAlt": "Juan Cruz Robledo, desarrollador backend e IA aplicada",
+    "site.homeTitle": "Juan Cruz Robledo — Desarrollador de software e IA aplicada",
+    "site.ogImageAlt": "Juan Cruz Robledo, desarrollador de software e IA aplicada",
     "site.role": "Desarrollador. Soluciones a medida con backend, frontend, automatizaciones e IA.",
     "site.description":
-      "Desarrollador backend e IA aplicada en Mendoza. Construyo herramientas para desarrollar con agentes de IA y enseño ese método en la UTN.",
+      "Desarrollador de software e IA aplicada en Mendoza. Construyo herramientas para desarrollar con agentes de IA y enseño ese método en la UTN.",
 
     "nav.home": "Inicio",
     "nav.projects": "Trabajos",
@@ -128,7 +128,7 @@ export const ui: Record<Lang, Dict> = {
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Trabajos",
-    "projects.title": "Proyectos backend y herramientas con IA.",
+    "projects.title": "Proyectos de software y herramientas con IA.",
     "projects.viewAll": "Ver todos los trabajos",
     "projects.empty": "Pronto vas a ver más trabajos acá.",
     "projects.pageTitle": "Trabajos",
@@ -150,7 +150,7 @@ export const ui: Record<Lang, Dict> = {
     "contact.eyebrow": "Contacto",
     "contact.title": "Hablemos.",
     "contact.lede":
-      "La forma más rápida es por email. También estoy en GitHub y LinkedIn. Escucho propuestas de roles backend, consultoría sobre flujos agénticos o colaboración docente.",
+      "La forma más rápida es por email. También estoy en GitHub y LinkedIn. Escucho propuestas de roles de desarrollo, consultoría sobre flujos agénticos o colaboración docente.",
     "contact.email": "Enviar email",
     "contact.github": "Ver GitHub",
     "contact.linkedin": "Ver LinkedIn",
@@ -166,11 +166,11 @@ export const ui: Record<Lang, Dict> = {
   },
   en: {
     "site.title": "Juan Cruz Robledo",
-    "site.homeTitle": "Juan Cruz Robledo — Backend developer, applied AI",
-    "site.ogImageAlt": "Juan Cruz Robledo, backend developer and applied AI",
+    "site.homeTitle": "Juan Cruz Robledo — Software developer, applied AI",
+    "site.ogImageAlt": "Juan Cruz Robledo, software developer and applied AI",
     "site.role": "Developer. Custom solutions across backend, frontend, automation, and AI.",
     "site.description":
-      "Backend developer working with applied AI, based in Mendoza. I build tools for developing with AI agents and teach that method at UTN.",
+      "Software developer working with applied AI, based in Mendoza. I build tools for developing with AI agents and teach that method at UTN.",
 
     "nav.home": "Home",
     "nav.projects": "Work",
@@ -286,7 +286,7 @@ export const ui: Record<Lang, Dict> = {
 
     // ───────────────────────── PROJECTS ─────────────────────────
     "projects.eyebrow": "Work",
-    "projects.title": "Backend projects and AI tooling.",
+    "projects.title": "Software projects and AI tooling.",
     "projects.viewAll": "View all work",
     "projects.empty": "More work coming soon.",
     "projects.pageTitle": "Work",
@@ -308,7 +308,7 @@ export const ui: Record<Lang, Dict> = {
     "contact.eyebrow": "Contact",
     "contact.title": "Let's talk.",
     "contact.lede":
-      "Email is the fastest way. I am also on GitHub and LinkedIn. I'm open to backend roles, consulting on agentic workflows, and teaching collaborations.",
+      "Email is the fastest way. I am also on GitHub and LinkedIn. I'm open to development roles, consulting on agentic workflows, and teaching collaborations.",
     "contact.email": "Send email",
     "contact.github": "View GitHub",
     "contact.linkedin": "View LinkedIn",

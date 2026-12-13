@@ -1,6 +1,5 @@
 ---
-// Work, teaching material and education.
-import { getCollection } from "astro:content";
+// Work, topics I master and education.
 import { useTranslations } from "../../i18n/utils";
 import { home } from "../../i18n/home";
 import type { Lang } from "../../i18n/ui";
@@ -12,8 +11,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const c = home[lang].experience;
-const talks = (await getCollection("talks", (entry) => entry.data.lang === lang))
-  .sort((a, b) => a.data.order - b.data.order);
 const studies = [
   { when: c.studies[0], title: t("about.education.tsu.title"), text: t("about.education.tsu.body") },
   { when: c.studies[1], title: t("about.education.bachiller.title"), text: t("about.education.bachiller.body") },
@@ -38,24 +35,23 @@ const studies = [
   ))}
 
   <div class="sub" id="docencia">
-    <h3>{c.material}</h3>
-    <p>{t("about.teach.methodology.body")}</p>
+    <h3>{c.topics}</h3>
+    <p>{c.topicsLede}</p>
   </div>
-  {talks.map(({ data }) => (
-    <article class="row">
-      <p class="mono">{data.year} · {data.duration}<br />{data.audience}</p>
-      <div class="body">
-        <h4>{data.title}</h4>
-        <details class="fold" data-fold>
-          <summary>{c.about}</summary>
-          <p>{data.summary}</p>
-        </details>
-        <p class="mono stack">{data.tags.join(" · ")}</p>
+  <article class="unit">
+    <p class="unit-figures mono">
+      {c.unit.figures.map((figure) => (<span><b>{figure.value}</b>{figure.label}</span>))}
+    </p>
+    <div>
+      <h4>{c.unit.title}</h4>
+      <p>{c.unit.text}</p>
+      <ul class="unit-tags mono">{c.unit.tags.map((tag) => (<li>{tag}</li>))}</ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://juancruzrobledo.github.io/ia-generativa-fundamentos/" target="_blank" rel="noopener">{c.unit.view}</a>
+        <a class="btn" href="https://github.com/JuanCruzRobledo/ia-generativa-fundamentos" target="_blank" rel="noopener">{c.unit.repo}</a>
       </div>
-      <div class="actions"><a class="btn" href={data.deckUrl} target="_blank" rel="noopener">{c.deck}</a></div>
-    </article>
-  ))}
-  <p class="muted after-rows">{c.note}</p>
+    </div>
+  </article>
 
   <div class="sub"><h3>{c.education}</h3></div>
   {studies.map((study) => (
