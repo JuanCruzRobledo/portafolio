@@ -1,13 +1,13 @@
 # Portafolio — Juan Cruz Robledo
 
-Backend developer, applied AI.
+Software developer, applied AI.
 
 ## Stack
 
 - **Astro 5** (static output, view transitions)
 - **Three.js** for the home's scroll-driven portrait, loaded on demand
 - **Tailwind v4** via `@tailwindcss/vite` on the case pages
-- **MDX** content collections for case studies and talks
+- **MDX** content collection for case studies
 - **Vercel** static deploy
 
 ## Local development
@@ -24,7 +24,7 @@ npm run preview      # preview the built site
 ```
 public/
   cv/                       — PDF (served as /cv/JuanCruzRobledo-2026.pdf)
-  talks/                    — standalone HTML decks (served as /talks/<slug>/)
+  talks/                    — standalone HTML decks, not linked from the home
 design-system/              — "Plano" tokens, brand and approved mockups
 src/
   styles/
@@ -45,7 +45,6 @@ src/
     ProjectLayout.astro     — wrapper for case studies (MDX prose)
   content/
     projects/{es,en}/*.mdx  — case studies
-    talks/{es,en}/*.mdx     — talks (decks live in public/talks/)
   pages/
     index.astro             — root → redirects to /es/ or /en/
     [lang]/index.astro      — home: me and method, work, experience, skills, contact
@@ -82,12 +81,6 @@ Adding a new case study:
 2. Frontmatter fields are validated by `src/content.config.ts`.
 3. Set `featured: true` to surface it on the home page; `order` controls
    sort.
-
-Adding a new talk:
-1. Drop the deck folder into `public/talks/<slug>/` (must contain
-   `index.html`).
-2. Create `src/content/talks/{es,en}/<slug>.mdx` with `deckUrl:
-   "/talks/<slug>/"` and `deckType: "internal"`.
 
 ## Deploying to Vercel
 
