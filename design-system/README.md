@@ -2,9 +2,9 @@
 
 Mode: system-and-mockups
 Revision: 4
-Approval: pending
+Approval: approved (13/12/2026, by user)
 
-- Revisión 4 (en revisión): la portada pasa a tener versiones con historial. La vigente es "Malbec" y "Plano" queda como la anterior; el texto es idéntico en todas. Reglas, arquitectura, decisiones de diseño y cómo sumar una: [VERSIONES.md](VERSIONES.md). Lo que sigue en este archivo describe "Plano" (revisión 3, aprobada el 30/11/2026).
+- Revisión 4 (publicada el 13/12/2026): la portada pasa a tener versiones con historial. La vigente es "Malbec" y "Plano" queda como la anterior; el texto es idéntico en todas. Reglas, arquitectura, decisiones de diseño y cómo sumar una: [VERSIONES.md](VERSIONES.md). Lo que sigue en este archivo describe "Plano" (revisión 3, aprobada el 30/11/2026).
 
 - Revisión 3: el usuario aprobó la maqueta de la revisión 2 en funcionamiento, pero la sintió genérica. Referencias: https://diana.lu/ y https://viki-studio.com/. Eligió "El retrato se transforma", descargar tipografías propias y usar su foto por ahora.
 

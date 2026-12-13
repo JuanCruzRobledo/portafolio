@@ -158,6 +158,7 @@ export const home = {
     },
     // What the "malbec" version changes in the record above.
     recordMalbec: {
+      previous: { caption: "03 · El retrato se convierte en el método", alt: "Versión anterior: las capas del método en 3D junto a la explicación del paso" },
       shot: { caption: "04 · Identidad propia: el método como pizarra", alt: "Versión con identidad propia: los tres pasos del método en post-its unidos por una línea pintada" },
       summary: "Hecho con mi método: sistema de diseño propio, maquetas que probé y aprobé antes de programar, y el diseño anterior guardado al final de la página.",
       stack: "Astro · Tailwind CSS",
@@ -328,6 +329,7 @@ export const home = {
     },
     // What the "malbec" version changes in the record above.
     recordMalbec: {
+      previous: { caption: "03 · The portrait turns into the method", alt: "Previous version: the method layers in 3D next to the step explanation" },
       shot: { caption: "04 · My own identity: the method as a whiteboard", alt: "Version with its own identity: the three steps of the method on sticky notes joined by a painted line" },
       summary: "Made with my method: my own design system, mockups I tried and approved before coding, and the previous design kept at the end of the page.",
       stack: "Astro · Tailwind CSS",
