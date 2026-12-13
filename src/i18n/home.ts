@@ -158,6 +158,7 @@ export const home = {
     },
     // What the "malbec" version changes in the record above.
     recordMalbec: {
+      shot: { caption: "04 · Identidad propia: el método como pizarra", alt: "Versión con identidad propia: los tres pasos del método en post-its unidos por una línea pintada" },
       summary: "Hecho con mi método: sistema de diseño propio, maquetas que probé y aprobé antes de programar, y el diseño anterior guardado al final de la página.",
       stack: "Astro · Tailwind CSS",
       design: "Identidad propia: trazos a mano, mi foto y una pizarra que sigue la cámara. Comparé alternativas y aprobé antes de programar.",
@@ -327,6 +328,7 @@ export const home = {
     },
     // What the "malbec" version changes in the record above.
     recordMalbec: {
+      shot: { caption: "04 · My own identity: the method as a whiteboard", alt: "Version with its own identity: the three steps of the method on sticky notes joined by a painted line" },
       summary: "Made with my method: my own design system, mockups I tried and approved before coding, and the previous design kept at the end of the page.",
       stack: "Astro · Tailwind CSS",
       design: "My own identity: hand-drawn strokes, my photo and a whiteboard the camera follows. I compared options and approved before coding.",

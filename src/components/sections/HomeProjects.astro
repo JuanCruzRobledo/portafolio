@@ -10,7 +10,7 @@ import type { Lang } from "../../i18n/ui";
 interface Props {
   lang: Lang;
   /** What this version changes in the "this portfolio" entry, the only per-version text. */
-  own?: { summary: string; stack: string; design: string; verify: string; changes: string };
+  own?: { summary: string; stack: string; design: string; verify: string; changes: string; shot: { src: string; height: number; caption: string; alt: string } };
 }
 
 const { lang, own } = Astro.props;
@@ -24,7 +24,7 @@ const linkLabels = lang === "es"
   ? { demo: "Demo ↗", repo: "Repositorio ↗", guide: "Guía ↗", site: "Sitio ↗", case: "Más ↗" }
   : { demo: "Demo ↗", repo: "Repository ↗", guide: "Guide ↗", site: "Website ↗", case: "More ↗" };
 const linkOrder = ["repo", "demo", "guide", "site", "case"] as const;
-// Same order as record.versions.
+// Same order as record.versions; a version adds its own capture after them.
 const versionImages = [
   { src: "/portfolio/antes.jpg", height: 715 },
   { src: "/portfolio/despues.jpg", height: 900 },
@@ -93,10 +93,10 @@ const versionImages = [
         </ol>
         <div class="evolution media">
           <h4>{record.evolution}</h4>
-          {versionImages.map((image, i) => (
+          {[...versionImages.map((image, i) => ({ ...image, ...record.versions[i] })), ...(own ? [own.shot] : [])].map((image) => (
             <figure>
-              <figcaption class="mono">{record.versions[i].caption}</figcaption>
-              <img src={image.src} alt={record.versions[i].alt} width="1440" height={image.height} loading="lazy" />
+              <figcaption class="mono">{image.caption}</figcaption>
+              <img src={image.src} alt={image.alt} width="1440" height={image.height} loading="lazy" />
             </figure>
           ))}
         </div>
