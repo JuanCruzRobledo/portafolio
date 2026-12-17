@@ -215,4 +215,22 @@ const t = useTranslations(lang);
     border-top: 1px solid var(--hairline-soft);
     margin: 2.5em 0;
   }
+  .prose-portfolio .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .prose-portfolio .shots > * {
+    margin: 0;
+  }
+  .prose-portfolio .shots img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--hairline);
+  }
+  .prose-portfolio .shots figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
 </style>

@@ -1,0 +1,123 @@
+---
+title: "Santi y Aye — Cámara descartable digital para un casamiento"
+slug: "santi-y-aye"
+lang: "es"
+year: 2026
+role: "Diseño + fullstack + arquitectura"
+summary: "La cámara descartable digital del casamiento de mi hermano: los invitados escanean un QR, cumplen misiones de fotos sin instalar nada y el álbum se revela para todos a la misma hora."
+stack:
+  - "Next.js 16 (App Router)"
+  - "TypeScript"
+  - "Tailwind CSS v4"
+  - "PostgreSQL (Supabase)"
+  - "Drizzle ORM"
+  - "Cloudflare R2"
+  - "PWA"
+  - "Vercel"
+tags:
+  - "Fullstack"
+  - "PWA"
+facts:
+  - { label: "Invitados", value: "43", note: "panel · 17/12/2026" }
+  - { label: "Fotos subidas", value: "310" }
+  - { label: "Misiones cumplidas", value: "287", note: "16 misiones" }
+  - { label: "Decisiones registradas", value: "13", note: "ADR" }
+  - { label: "Estado", value: "En producción" }
+featured: true
+order: 3
+---
+
+## El problema
+
+En un casamiento las mejores fotos quedan repartidas en los celulares de los invitados y casi nunca llegan a los novios. Mi hermano y su pareja necesitaban juntarlas sin pedirle a nadie que instale una app, cree una cuenta o aprenda nada, con invitados de todas las edades y en plena fiesta.
+
+La respuesta es una cámara descartable digital: se escanea un QR, se escribe el nombre y se sacan fotos. Nadie ve ninguna hasta que se revelan todas juntas.
+
+## Lo que la hace valiosa
+
+- **Cero fricción.** Sin instalación ni cuenta: un QR en la mesa y un nombre.
+- **Misiones.** "La novia", "el ramo", "el brindis": cada invitado sabe qué buscar y los novios reciben momentos que solos se perderían.
+- **Revelado a una hora fija.** La sorpresa se guarda para después de la fiesta.
+- **Se explica sola.** Recorrido guiado la primera vez y un «?» en las pantallas principales.
+- **Sigue después de la fiesta.** Los invitados votan las mejores fotos y los novios se quedan con el álbum completo.
+
+## El invitado, en la fiesta
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/bienvenida.jpg" alt="Entrar es escribir tu nombre" width="390" height="844" loading="lazy" />
+    <figcaption>Entrar es escribir tu nombre</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-inicio.jpg" alt="Un recorrido guiado la primera vez" width="390" height="844" loading="lazy" />
+    <figcaption>Un recorrido guiado la primera vez</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-mision.jpg" alt="Cada regla, explicada en un paso" width="390" height="844" loading="lazy" />
+    <figcaption>Cada regla, explicada en un paso</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/lista-misiones.jpg" alt="Las misiones, como una lista para completar" width="390" height="844" loading="lazy" />
+    <figcaption>Las misiones, como una lista para completar</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/ayuda.jpg" alt="El «?» explica cada apartado" width="390" height="844" loading="lazy" />
+    <figcaption>El «?» explica cada apartado</figcaption>
+  </figure>
+</div>
+
+La cámara abre dentro de la misma página: se saca, se confirma o se repite. Si el salón no tiene señal, la foto queda guardada en el celular y sube sola después.
+
+## Al día siguiente
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/album.jpg" alt="El álbum revelado (fotos desenfocadas)" width="390" height="844" loading="lazy" />
+    <figcaption>El álbum revelado (fotos desenfocadas)</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-voto.jpg" alt="La votación también se explica sola" width="390" height="844" loading="lazy" />
+    <figcaption>La votación también se explica sola</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/votar.jpg" alt="Tres votos por misión" width="390" height="844" loading="lazy" />
+    <figcaption>Tres votos por misión</figcaption>
+  </figure>
+</div>
+
+## El panel de los novios
+
+Los novios configuran el evento, las misiones y la hora del revelado, moderan fotos, bloquean invitados si hace falta, siguen la votación y descargan todo.
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/panel.jpg" alt="La fiesta en números" width="390" height="844" loading="lazy" />
+    <figcaption>La fiesta en números</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/recorrido.jpg" alt="El panel también tiene recorrido" width="390" height="844" loading="lazy" />
+    <figcaption>El panel también tiene recorrido</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/resultados.jpg" alt="Votos y ganadores (nombre desenfocado)" width="390" height="844" loading="lazy" />
+    <figcaption>Votos y ganadores (nombre desenfocado)</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/qr.jpg" alt="El QR para las mesas, listo para imprimir" width="390" height="844" loading="lazy" />
+    <figcaption>El QR para las mesas, listo para imprimir</figcaption>
+  </figure>
+</div>
+
+## Decisiones técnicas
+
+**El revelado lo decide el servidor.** Antes de la hora fijada no entrega fotos a los invitados, ni siquiera a quien las sacó. Ocultarlas solo en la pantalla se saltea fácil.
+
+**Las fotos no pasan por el servidor de la app.** El celular comprime la foto, pide una dirección firmada y la sube directo a un almacenamiento privado en Cloudflare R2.
+
+**Cola para salones con mala señal.** La foto confirmada se guarda en el celular y se reintenta hasta subir. Los reintentos no duplican.
+
+**Descarga del álbum armada en el celular.** El ZIP se genera por partes en el navegador, para no chocar con los límites del servidor ni con la memoria del teléfono.
+
+## Resultado
+
+Funcionó en el casamiento: el álbum se reveló el 14 de diciembre de 2026 con 310 fotos de 43 invitados y 287 misiones cumplidas. La construí en una semana, del 7 al 13 de diciembre.
