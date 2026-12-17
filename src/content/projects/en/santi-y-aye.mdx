@@ -1,0 +1,125 @@
+---
+title: "Santi y Aye — Digital disposable camera for a wedding"
+slug: "santi-y-aye"
+lang: "en"
+year: 2026
+role: "Design + fullstack + architecture"
+summary: "The digital disposable camera for my brother's wedding: guests scan a QR code, complete photo missions with nothing to install, and the album is revealed to everyone at the same time."
+stack:
+  - "Next.js 16 (App Router)"
+  - "TypeScript"
+  - "Tailwind CSS v4"
+  - "PostgreSQL (Supabase)"
+  - "Drizzle ORM"
+  - "Cloudflare R2"
+  - "PWA"
+  - "Vercel"
+tags:
+  - "Fullstack"
+  - "PWA"
+facts:
+  - { label: "Guests", value: "43", note: "admin panel · 17 Dec 2026" }
+  - { label: "Photos uploaded", value: "310" }
+  - { label: "Missions completed", value: "287", note: "16 missions" }
+  - { label: "Recorded decisions", value: "13", note: "ADRs" }
+  - { label: "Status", value: "In production" }
+featured: true
+order: 3
+---
+
+## The problem
+
+At a wedding the best photos end up scattered across the guests' phones and rarely reach the couple. My brother and his partner needed to gather them without asking anyone to install an app, create an account or learn anything, with guests of all ages, in the middle of a party.
+
+The answer is a digital disposable camera: scan a QR code, type your name, take photos. Nobody sees any of them until they are all revealed together.
+
+## What makes it valuable
+
+- **No friction.** No install, no account: a QR code on the table and a name.
+- **Missions.** "The bride", "the bouquet", "the toast": guests know what to look for and the couple gets moments that would otherwise be lost.
+- **A timed reveal.** The surprise is kept for after the party.
+- **It explains itself.** A guided tour on the first visit and a "?" on the main screens.
+- **It lasts beyond the party.** Guests vote for the best photos and the couple keeps the whole album.
+
+The app is in Spanish.
+
+## The guest, at the party
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/bienvenida.jpg" alt="Getting in is typing your name" width="390" height="844" loading="lazy" />
+    <figcaption>Getting in is typing your name</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-inicio.jpg" alt="A guided tour on the first visit" width="390" height="844" loading="lazy" />
+    <figcaption>A guided tour on the first visit</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-mision.jpg" alt="Each rule explained in one step" width="390" height="844" loading="lazy" />
+    <figcaption>Each rule explained in one step</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/lista-misiones.jpg" alt="Missions as a checklist" width="390" height="844" loading="lazy" />
+    <figcaption>Missions as a checklist</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/ayuda.jpg" alt="The '?' explains each screen" width="390" height="844" loading="lazy" />
+    <figcaption>The "?" explains each screen</figcaption>
+  </figure>
+</div>
+
+The camera opens inside the same page: shoot, confirm or retake. If the venue has no signal, the photo stays on the phone and uploads later by itself.
+
+## The day after
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/album.jpg" alt="The revealed album (photos blurred)" width="390" height="844" loading="lazy" />
+    <figcaption>The revealed album (photos blurred)</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/tour-voto.jpg" alt="Voting explains itself too" width="390" height="844" loading="lazy" />
+    <figcaption>Voting explains itself too</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/votar.jpg" alt="Three votes per mission" width="390" height="844" loading="lazy" />
+    <figcaption>Three votes per mission</figcaption>
+  </figure>
+</div>
+
+## The couple's panel
+
+The couple sets up the event, the missions and the reveal time, moderates photos, blocks guests if needed, follows the voting and downloads everything.
+
+<div class="shots">
+  <figure>
+    <img src="/portfolio/santi-y-aye/panel.jpg" alt="The party in numbers" width="390" height="844" loading="lazy" />
+    <figcaption>The party in numbers</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/recorrido.jpg" alt="The panel has its own tour" width="390" height="844" loading="lazy" />
+    <figcaption>The panel has its own tour</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/resultados.jpg" alt="Votes and winners (name blurred)" width="390" height="844" loading="lazy" />
+    <figcaption>Votes and winners (name blurred)</figcaption>
+  </figure>
+  <figure>
+    <img src="/portfolio/santi-y-aye/qr.jpg" alt="The table QR card, ready to print" width="390" height="844" loading="lazy" />
+    <figcaption>The table QR card, ready to print</figcaption>
+  </figure>
+</div>
+
+## Technical decisions
+
+**The server decides the reveal.** Before the set time it hands no photos to guests, not even to whoever took them. Hiding them only on screen is easy to bypass.
+
+**Photos never go through the app server.** The phone compresses the photo, asks for a signed URL and uploads it straight to private storage on Cloudflare R2.
+
+**A queue for venues with poor signal.** A confirmed photo is kept on the phone and retried until it uploads. Retries do not create duplicates.
+
+**The album download is built on the phone.** The ZIP is generated in parts in the browser, to stay within server limits and phone memory.
+
+## Outcome
+
+It worked at the wedding: the album was revealed on 14 December 2026 with 310 photos from 43 guests and 287 missions completed. I built it in one week, 7 to 13 December.
