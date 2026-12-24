@@ -1,0 +1,63 @@
+---
+title: "ToritoBarber — Management system for barbershops"
+slug: "toritobarber"
+lang: "en"
+year: 2026
+role: "Design + fullstack + architecture"
+summary: "Bookings, schedule, cash register, staff payments, loyalty and metrics for a barbershop in one system. ToritoBarber has used it every day since August 2026: more than 2,000 services charged in four months."
+stack:
+  - "Next.js 15 (App Router)"
+  - "TypeScript"
+  - "PostgreSQL (Neon)"
+  - "Prisma"
+  - "Auth.js v5"
+  - "Tailwind CSS v4"
+  - "Zod"
+  - "Vitest"
+  - "Playwright"
+  - "PWA"
+  - "Vercel"
+tags:
+  - "Fullstack"
+  - "PWA"
+links:
+  site: "https://torito-barber.vercel.app"
+cover: "/posters/toritobarber.jpg"
+videos:
+  - src: "/videos/toritobarber.mp4"
+    poster: "/posters/toritobarber.jpg"
+    label: "75-second walkthrough with sample data, in Spanish"
+featured: true
+order: 3
+---
+
+## The problem
+
+ToritoBarber arranged appointments over WhatsApp and on paper, and kept its cash register in a notebook. The information existed, but it was scattered, and it was hard to see how the business was doing.
+
+The system brings it together. The name, logo, cover image, services, opening hours and commissions are set from the admin panel, so it works for another shop too. Each barbershop gets its own installation.
+
+## What it does for each person
+
+- **Customer:** books in five steps, from a phone and at any time, and sees their loyalty card.
+- **Front desk:** runs every barber's schedule and takes payments, with or without an appointment.
+- **Barber:** sees their own schedule and metrics.
+- **Owner:** follows the cash register, inventory, staff payments and business metrics.
+
+## Technical decisions
+
+**Two people cannot take the same slot.** Availability is checked again on confirmation, inside a serializable PostgreSQL transaction. Having seen a slot as free on screen is not enough to book it.
+
+**One open cash register, guaranteed by the database.** A partial unique index prevents opening two at once, even if the application check fails. Payments are voided with a reason and the person responsible.
+
+**The cash count adds up each payment method.** A payment can be split between cash and bank transfer. Each part is stored separately and amounts use exact decimals.
+
+**Staff payments are frozen.** The server calculates the commission on what was actually charged, subtracts advances and purchases, and stores the result. Changing the percentage later does not alter past payments.
+
+**Loyalty is kept as a ledger.** Every stamp earned, used or lost is a record. Five stamps give a 50% reward and ten give a 100% one.
+
+## Result
+
+Between August 24 and December 24, 2026 the barbershop recorded more than 2,000 service payments, with four barbers. Daily use centers on the cash register; online booking is available and still barely used.
+
+The project has 175 test files. Automatic WhatsApp messages are not connected yet: today the system opens the conversation and a person sends the message.
