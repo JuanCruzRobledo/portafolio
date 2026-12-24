@@ -58,7 +58,7 @@ const versionImages = [
         </div>
         {(data.facts.length > 0 || videos.length > 0) && (
           <details class="work-more">
-            <summary>{data.facts.length > 0 ? c.facts : videos.length > 1 ? c.videos : c.video}</summary>
+            <summary>{data.facts.length > 0 ? (videos.length > 0 ? c.factsVideo : c.facts) : videos.length > 1 ? c.videos : c.video}</summary>
             <div>
               {data.facts.length > 0 && <div class="wide"><ProjectFacts facts={data.facts} /></div>}
               {videos.map((video) => (

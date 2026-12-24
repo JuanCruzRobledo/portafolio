@@ -3,14 +3,15 @@ title: "MetalLiniers — Landing page con 3D interactivo"
 slug: "metalliniers"
 lang: "es"
 year: 2024
-role: "Frontend developer"
-summary: "Landing responsive bilingüe (ES/EN) para una empresa metalúrgica, con un modelo 3D interactivo construido en React Three Fiber."
+role: "Desarrollo frontend, junto a Maiten Oviedo"
+summary: "Landing responsive bilingüe (ES/EN) para una cooperativa metalúrgica, con un modelo 3D que se puede girar, hecho con React Three Fiber."
 stack:
   - "React"
-  - "TypeScript"
+  - "JavaScript"
+  - "Vite"
   - "Tailwind CSS"
+  - "Three.js"
   - "React Three Fiber"
-  - "Firebase"
   - "Vercel"
 tags:
   - "Frontend"
@@ -21,30 +22,30 @@ cover: "/posters/metalliniers.jpg"
 videos:
   - src: "/videos/metalliniers.mp4"
     poster: "/posters/metalliniers.jpg"
+    label: "Recorrido de 75 segundos por la página"
 featured: true
-order: 6
+order: 7
 ---
 
 ## El problema
 
-Una empresa metalúrgica necesitaba una landing que comunicara solidez industrial y modernidad al mismo tiempo. La sola foto del producto no transmitía bien el detalle del trabajo. Pidieron algo "que enganche desde el primer scroll" sin caer en el típico template de empresa B2B.
+Metal Liniers es una cooperativa metalúrgica que fabrica tanques y equipos de acero inoxidable. La página presenta la empresa, sus productos por industria y sus datos de contacto. Una foto muestra el producto desde un solo lado; el modelo 3D deja verlo desde todo su alrededor.
 
 ## Decisiones técnicas
 
-**3D real, no parallax.** En vez de simular profundidad con parallax, decidí integrar un modelo 3D interactivo con React Three Fiber. El usuario puede rotar la pieza en cualquier dirección y verla desde todos los ángulos. La escena tiene iluminación cálida con sombras suaves para que se sienta industrial, no de juguete.
+**3D real, no parallax.** La página integra un modelo 3D de un tráiler cisterna con React Three Fiber. El usuario lo gira hacia los costados y le da la vuelta completa; la altura de la cámara y el zoom quedan fijos. La iluminación usa un entorno de atardecer que se refleja en el acero.
 
-**Bilingüe sin librería pesada.** Implementé el toggle ES/EN con un context simple de React + un diccionario JSON. No había necesidad de i18next o react-intl para una landing de 5 secciones.
+**Bilingüe sin librería pesada.** El cambio entre español e inglés usa un context simple de React y un diccionario en JavaScript. No hacía falta i18next ni react-intl para una sola página.
 
-**Performance mobile.** El modelo 3D se carga lazy y baja la calidad del LOD si detecto un dispositivo móvil. Sin esto, el primer paint era catastrófico en celulares antiguos.
+**El 3D en el celular.** En pantallas chicas, el modelo no aparece dentro de la página: se abre en una vista aparte con un botón.
 
-**Tailwind para velocidad.** Usé Tailwind para iterar rápido con el cliente. Cada cambio de color o spacing tomaba segundos, no minutos.
+**Tailwind para los estilos.** Los estilos y las adaptaciones a cada tamaño de pantalla están hechos con clases de Tailwind.
 
 ## Resultado
 
-La landing está deployada en `metal-liniers.vercel.app`. Lighthouse rinde bien en desktop a pesar del 3D y razonable en mobile gracias al lazy load. El cliente quedó conforme con la diferenciación frente a la competencia local.
+La landing está publicada en `metal-liniers.vercel.app`. La desarrollamos en equipo con Maiten Oviedo.
 
 ## Lo que aprendí
 
-- **React Three Fiber** es maravilloso pero exige pensar performance desde el día uno. Un modelo no optimizado mata el frame rate sin aviso.
-- **El truco de Suspense + lazy** para cargar la escena 3D después del primer paint cambió radicalmente el LCP.
-- Para landings bilingües con contenido limitado, **una librería completa de i18n es overkill** — un context + JSON alcanzan.
+- **React Three Fiber** permite sumar una escena 3D como un componente más de la página.
+- Para landings bilingües con contenido limitado, **una librería completa de i18n es demasiado**: un context y un diccionario alcanzan.

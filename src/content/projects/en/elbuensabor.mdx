@@ -9,11 +9,10 @@ stack:
   - "Java 17"
   - "Spring Boot"
   - "Spring Security"
-  - "MySQL"
+  - "H2"
   - "Hibernate"
   - "MapStruct"
   - "Lombok"
-  - "Swagger"
   - "WebSockets"
   - "MercadoPago SDK"
   - "JasperReports"
@@ -24,12 +23,9 @@ cover: "/posters/elbuensabor.jpg"
 videos:
   - src: "/videos/elbuensabor.mp4"
     poster: "/posters/elbuensabor.jpg"
-    label: "Customer view"
-  - src: "/videos/elbuensabor-admin.mp4"
-    poster: "/posters/elbuensabor.jpg"
-    label: "Admin view"
+    label: "One order, from store to kitchen (video in Spanish)"
 featured: true
-order: 5
+order: 6
 ---
 
 ## The problem
@@ -46,7 +42,7 @@ We were a team of four. I worked on the backend; my three teammates built the fr
 
 **Payments with MercadoPago.** The backend creates the payment preference from the order lines. When a notification arrives, it asks MercadoPago for the payment status before updating the order; a rejected payment releases the reserved stock.
 
-**Real-time notifications.** Using STOMP over WebSocket with an in-memory broker, the backend publishes new orders, payments, and status changes.
+**Real-time notifications.** Using STOMP over WebSocket with an in-memory broker, the backend publishes new orders, payments recorded by the restaurant, and status changes.
 
 **PDF invoices.** Generated on demand with JasperReports.
 

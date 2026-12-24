@@ -9,11 +9,10 @@ stack:
   - "Java 17"
   - "Spring Boot"
   - "Spring Security"
-  - "MySQL"
+  - "H2"
   - "Hibernate"
   - "MapStruct"
   - "Lombok"
-  - "Swagger"
   - "WebSockets"
   - "MercadoPago SDK"
   - "JasperReports"
@@ -24,12 +23,9 @@ cover: "/posters/elbuensabor.jpg"
 videos:
   - src: "/videos/elbuensabor.mp4"
     poster: "/posters/elbuensabor.jpg"
-    label: "Vista cliente"
-  - src: "/videos/elbuensabor-admin.mp4"
-    poster: "/posters/elbuensabor.jpg"
-    label: "Vista administrador"
+    label: "Un pedido, de la tienda al local"
 featured: true
-order: 5
+order: 6
 ---
 
 ## El problema
@@ -46,7 +42,7 @@ Fuimos cuatro integrantes. Yo me ocupé del backend; mis tres compañeras y comp
 
 **Pagos con MercadoPago.** El backend crea la preferencia de pago con el detalle del pedido. Cuando llega la notificación, consulta el estado del pago a MercadoPago antes de actualizar el pedido; si fue rechazado, libera el stock reservado.
 
-**Avisos en tiempo real.** Con STOMP sobre WebSocket y un broker en memoria, el backend publica pedidos nuevos, pagos y cambios de estado.
+**Avisos en tiempo real.** Con STOMP sobre WebSocket y un broker en memoria, el backend publica pedidos nuevos, cobros registrados en el local y cambios de estado.
 
 **Facturas en PDF.** Se generan a pedido con JasperReports.
 

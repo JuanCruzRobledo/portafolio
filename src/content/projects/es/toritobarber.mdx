@@ -1,0 +1,63 @@
+---
+title: "ToritoBarber — Sistema de gestión para barberías"
+slug: "toritobarber"
+lang: "es"
+year: 2026
+role: "Diseño + fullstack + arquitectura"
+summary: "Reservas, agenda, caja, pagos al personal, fidelidad y métricas de una barbería en un solo sistema. ToritoBarber lo usa todos los días desde agosto de 2026: más de 2.000 servicios cobrados en cuatro meses."
+stack:
+  - "Next.js 15 (App Router)"
+  - "TypeScript"
+  - "PostgreSQL (Neon)"
+  - "Prisma"
+  - "Auth.js v5"
+  - "Tailwind CSS v4"
+  - "Zod"
+  - "Vitest"
+  - "Playwright"
+  - "PWA"
+  - "Vercel"
+tags:
+  - "Fullstack"
+  - "PWA"
+links:
+  site: "https://torito-barber.vercel.app"
+cover: "/posters/toritobarber.jpg"
+videos:
+  - src: "/videos/toritobarber.mp4"
+    poster: "/posters/toritobarber.jpg"
+    label: "Recorrido de 75 segundos, con datos ficticios"
+featured: true
+order: 3
+---
+
+## El problema
+
+ToritoBarber coordinaba los turnos por WhatsApp y en papel, y llevaba la caja en un cuaderno. La información existía, pero repartida, y era difícil ver cómo iba el negocio.
+
+El sistema la reúne en un solo lugar. El nombre, el logo, la portada, los servicios, los horarios y las comisiones se configuran desde el panel, así que sirve para cualquier otra barbería. Cada barbería tiene su propia instalación.
+
+## Qué resuelve para cada uno
+
+- **Cliente:** reserva en cinco pasos, desde el celular y a cualquier hora, y ve su tarjeta de fidelidad.
+- **Recepción:** maneja la agenda de todos los barberos y cobra, con turno o sin turno.
+- **Barbero:** ve su agenda y sus propias métricas.
+- **Dueño:** sigue la caja, el inventario, los pagos al personal y las métricas del negocio.
+
+## Decisiones técnicas
+
+**Dos personas no pueden quedarse con el mismo horario.** La disponibilidad se vuelve a comprobar al confirmar, dentro de una transacción serializable de PostgreSQL. Lo que se vio libre en pantalla no alcanza para reservar.
+
+**Una sola caja abierta, garantizada por la base.** Un índice único parcial impide abrir dos a la vez, aunque falle el control de la aplicación. Los cobros se anulan con motivo y responsable.
+
+**El arqueo suma cada medio de pago.** Un cobro puede dividirse entre efectivo y transferencia. Cada parte se guarda por separado y los montos se calculan con decimales exactos.
+
+**Los pagos al personal quedan congelados.** El servidor calcula la comisión sobre lo que se cobró de verdad, resta adelantos y consumos, y guarda el resultado. Cambiar el porcentaje después no altera lo ya liquidado.
+
+**La fidelidad se lleva como un libro de movimientos.** Cada sello ganado, usado o perdido es un registro. Con 5 sellos hay un bono del 50 % y con 10, uno del 100 %.
+
+## Resultado
+
+Entre el 24 de agosto y el 24 de diciembre de 2026 la barbería registró más de 2.000 cobros de servicios, con cuatro barberos. El uso diario se concentra en la caja; la reserva online está disponible y todavía casi no se usa.
+
+El proyecto tiene 175 archivos de pruebas. Falta conectar el envío automático por WhatsApp: hoy el sistema abre la conversación y el mensaje lo manda una persona.

@@ -1,10 +1,10 @@
 ---
-title: "Roch Automotores — Workshop management system"
+title: "Roch Automotores — Management system for mechanic shops"
 slug: "roch-automotores"
 lang: "en"
 year: 2026
 role: "Design + fullstack + architecture"
-summary: "Dedicated PWA that digitizes a mechanic shop's operation: appointments, customers, vehicles, repair history. Dual auth (owner with session, passive customer via tokenized link, no signup) and per-appointment versioned T&C."
+summary: "PWA for mechanic shops to manage appointments, customers, vehicles and repair history. Customers follow their car from a link, with no account. Built first for Roch Automotores; the name, logo, color, shop details and terms are all configurable, so it works for other shops."
 stack:
   - "Next.js 16 (App Router)"
   - "TypeScript"
@@ -26,29 +26,30 @@ cover: "/posters/roch-automotores.jpg"
 videos:
   - src: "/videos/roch-automotores.mp4"
     poster: "/posters/roch-automotores.jpg"
+    label: "System walkthrough with fictional data (video in Spanish)"
 featured: true
-order: 4
+order: 5
 ---
 
 ## The problem
 
-My brother runs a mechanic shop, and the operation lived in notebooks, WhatsApp messages, and the owner's memory. Customers dropped off their cars and traceability vanished: when it was accepted, what was diagnosed, what was charged, when it was picked up. The signed terms and conditions ended up as a sheet of paper that got lost. Every new appointment meant rebuilding context by hand.
+My brother runs a mechanic shop, and the operation at Roch Automotores lived in notebooks, WhatsApp messages, and the owner's memory. Customers dropped off their cars and traceability vanished: when it was accepted, what was diagnosed, what was charged, when it was picked up. The signed terms and conditions ended up as a sheet of paper that got lost. Every new appointment meant rebuilding context by hand. Many shops work this way.
 
-The question was not "build a SaaS for mechanic shops" — it was solving the concrete case of one shop, with no multi-tenancy, no marketing site, no onboarding. A dedicated install that the owner uses daily and the customer touches once per appointment from a link.
+I started from that concrete case without tying the system to a single shop: the name, logo, color, contact details, opening hours, pickup deadlines and terms are all set from the settings page. It is not a SaaS: each shop gets its own install and its own database, with a setup wizard for the first load. Customers get in through a link, without creating an account.
 
 ## Technical decisions
 
-**Asymmetric dual authentication.** The owner logs in with email + password (Auth.js v5 + Credentials, bcrypt 12 rounds, JWT). The customer has NO account: they access their appointment through a link with a SHA-256 token derived from `(DNI + SALT_SECRET)`. No session, no cookie, per-request verification. The customer-side attack surface stays minimal.
+**Asymmetric dual authentication.** The owner logs in with email + password (Auth.js v5 + Credentials, bcrypt 12 rounds, JWT). The customer has NO account: they access their vehicles through a link with an HMAC-SHA-256 token computed from their national ID and a server-side key. No session, no cookie, per-request verification. The customer-side attack surface stays minimal.
 
-**Per-appointment versioned T&C (immutable).** Terms are not accepted globally at sign-up — they are accepted **per appointment**, and the version that the customer signed is frozen into that appointment. If the owner changes the T&C tomorrow, prior appointments still show the version the customer agreed to. Without this, a legal dispute has no evidence.
+**Per-appointment versioned T&C (immutable).** Terms are not accepted globally at sign-up — they are accepted **per appointment**, and the appointment stores the version number and the acceptance date. If the owner publishes new T&C, prior appointments still point to the version the customer accepted, and the text of every published version is kept. Without this, a legal dispute has no evidence.
 
 **Configuration snapshot at appointment creation.** `pickup_grace_hours` and `daily_storage_cost` are copied into the appointment at creation time. If the owner changes the rates tomorrow, open appointments are not affected. Storage charges are computed on-the-fly against that snapshot, never against current config.
 
-**No-rollback lifecycle.** States: `PENDING → IN_PROGRESS → FINISHED → PICKED_UP`, with `CANCELLED` as a side exit. Every transition is logged with timestamp and author. There is no "undo" — it is real traceability, like a clinical record.
+**No-rollback lifecycle.** States: `PENDING → IN_PROGRESS → FINISHED → PICKED_UP`, with `CANCELLED` as a side exit. The start, completion and pickup are recorded with date and time. There is no "undo": the server rejects any jump outside that order.
 
-**Server Components by default.** All data fetching happens on the server. Client Components are reserved for forms, modals, and toasts. The client bundle stays slim and mobile LCP improves significantly.
+**Server Components by default.** All data fetching happens on the server. Client Components are reserved for forms, modals, and toasts. The goal is to ship less JavaScript to the phone.
 
-**Drizzle + Zod in double validation.** A Zod schema per entity validates input in forms and in Route Handlers. Drizzle validates against the DB schema. Type truth flows from the Drizzle schema to the frontend without duplication.
+**Drizzle + Zod in double validation.** Zod schemas validate input in the Route Handlers and in most of the forms. Drizzle validates against the DB schema. Type truth flows from the Drizzle schema to the frontend without duplication.
 
 **"The Precision Curator" design.** Premium diagnostic-center aesthetic, not greasy garage. "Medical record" metaphor for the vehicle. "No-line" rule: section dividers with borders are forbidden — boundaries are built with tonal shifts between surfaces and generous spacing. Status chips with a fixed palette that does not change with the theme.
 
@@ -56,12 +57,12 @@ The question was not "build a SaaS for mechanic shops" — it was solving the co
 
 ## Outcome
 
-The shop has an operational base: owner dashboard, appointment intake, vehicle records with full repair history, public customer view via link without signup, and WhatsApp deeplink notifications. The full appointment flow (intake, diagnosis, completion, pickup) is documented and queryable. T&C went from a lost sheet of paper to an immutable per-appointment record.
+The shop has an operational base: owner dashboard, appointment intake, vehicle records, a customer portal via link without signup —with the status, photos, recommendations and history of each car— and WhatsApp notices with the message already written. The full appointment flow (intake, start, completion, pickup) is documented and queryable. T&C went from a lost sheet of paper to a per-appointment record. It is live online with Roch Automotores as its first case.
 
 ## What I learned
 
-- **Building for a single real customer is harder than building a generic SaaS.** Business rules come out of the actual shop, not an imaginary product manager, and every decision has to justify itself against a real flow.
+- **Starting from a real shop keeps the product honest.** Business rules come out of the actual shop, not an imaginary product manager, and every decision has to justify itself against a real flow.
 - **Versioning rules (T&C, rates) is cheap from day one and ridiculously expensive to bolt on later.** Per-appointment snapshots and versioned T&C are patterns that translate to any system with potential legal disputes.
-- **Asymmetric dual auth is the right pattern for "owner + passive customer."** Not every actor deserves a persistent session; some only need a one-shot link.
+- **Asymmetric dual auth is the right pattern for "owner + passive customer."** Not every actor deserves a persistent session; some only need a link.
 - **OPSX changes how I think about code.** I used to jump into implementation; now I go through specs, design, tasks first. Code ships audited, not improvised, and rollbacks are trivial.
 - **shadcn/ui v4 + Tailwind v4** make the component setup feel native. Color and typography tokens as CSS variables, no giant tailwind.config.js.

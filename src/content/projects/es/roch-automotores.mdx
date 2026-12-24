@@ -1,10 +1,10 @@
 ---
-title: "Roch Automotores — Sistema de gestión para taller mecánico"
+title: "Roch Automotores — Sistema de gestión para talleres mecánicos"
 slug: "roch-automotores"
 lang: "es"
 year: 2026
 role: "Diseño + fullstack + arquitectura"
-summary: "PWA dedicada para digitalizar la operación de un taller: turnos, clientes, vehículos e historial de reparaciones. Auth dual (dueño con sesión, cliente pasivo por link sin registro) y T&C versionados por turno."
+summary: "PWA para que un taller mecánico gestione turnos, clientes, vehículos e historial de reparaciones. El cliente sigue su auto desde un enlace, sin cuenta. Nació para Roch Automotores; el nombre, el logo, el color, los datos y los términos se configuran, así que sirve para otros talleres."
 stack:
   - "Next.js 16 (App Router)"
   - "TypeScript"
@@ -26,29 +26,30 @@ cover: "/posters/roch-automotores.jpg"
 videos:
   - src: "/videos/roch-automotores.mp4"
     poster: "/posters/roch-automotores.jpg"
+    label: "Presentación del sistema, con datos ficticios"
 featured: true
-order: 4
+order: 5
 ---
 
 ## El problema
 
-Mi hermano lleva un taller mecánico y la operación se manejaba con cuadernos, mensajes de WhatsApp y memoria del dueño. El cliente entregaba el auto y desaparecía la trazabilidad: cuándo se aceptó, qué se diagnosticó, qué se cobró, cuándo lo retiró. Los términos y condiciones quedaban en una hoja firmada que se perdía. Y cada turno nuevo era reconstruir contexto a mano.
+Mi hermano lleva un taller mecánico y la operación de Roch Automotores se manejaba con cuadernos, mensajes de WhatsApp y memoria del dueño. El cliente entregaba el auto y desaparecía la trazabilidad: cuándo se aceptó, qué se diagnosticó, qué se cobró, cuándo lo retiró. Los términos y condiciones quedaban en una hoja firmada que se perdía. Y cada turno nuevo era reconstruir contexto a mano. Es el día a día de muchos talleres.
 
-La pregunta no era "hacer un SaaS para talleres" — era resolver el caso concreto de un solo taller, sin multi-tenancy, sin marketing, sin onboarding. Una instalación dedicada que el dueño usa todos los días y el cliente toca una vez por turno desde un link.
+Partí de ese caso concreto, pero sin atar el sistema a un solo taller: el nombre, el logo, el color, los datos de contacto, los horarios, los plazos y los términos se cargan desde la configuración. No es un SaaS: cada taller tiene su propia instalación y su propia base de datos, con un asistente para la carga inicial. El cliente entra desde un link, sin crear una cuenta.
 
 ## Decisiones técnicas
 
-**Autenticación dual asimétrica.** El dueño se loguea con email + contraseña (Auth.js v5 + Credentials, bcrypt 12 rounds, JWT). El cliente NO tiene cuenta: accede a su turno por un link con token SHA-256 derivado de `(DNI + SALT_SECRET)`. Sin sesión, sin cookie, verificación por request. La superficie de ataque del lado cliente queda mínima.
+**Autenticación dual asimétrica.** El dueño se loguea con email + contraseña (Auth.js v5 + Credentials, bcrypt 12 rounds, JWT). El cliente NO tiene cuenta: accede a sus vehículos por un link con un token HMAC-SHA-256 calculado a partir del DNI y una clave del servidor. Sin sesión, sin cookie, verificación por request. La superficie de ataque del lado cliente queda mínima.
 
-**T&C versionados por turno (inmutables).** Los términos no se aceptan globalmente al registrarse — se aceptan **por cada turno**, y la versión de los T&C que aceptó queda congelada en el turno. Si el dueño cambia los T&C después, los turnos anteriores siguen mostrando la versión que el cliente firmó. Sin esto, una disputa legal queda sin evidencia.
+**T&C versionados por turno (inmutables).** Los términos no se aceptan globalmente al registrarse — se aceptan **por cada turno**, y el turno guarda el número de versión y la fecha de aceptación. Si el dueño publica T&C nuevos, los turnos anteriores siguen apuntando a la versión que el cliente aceptó, y el texto de cada versión publicada se conserva. Sin esto, una disputa legal queda sin evidencia.
 
 **Snapshot de configuración al crear turno.** `plazo_retiro_horas` y `costo_estadia_diario` se copian al turno en el momento de crearlo. Si el dueño cambia las tarifas mañana, los turnos abiertos no se ven afectados. La estadía se calcula on-the-fly contra ese snapshot, no contra la config actual.
 
-**Ciclo de vida sin retroceso.** Estados: `PENDIENTE → EN_PROCESO → FINALIZADO → RETIRADO`, con `CANCELADO` como salida lateral. Cada transición queda registrada con timestamp y autor. No hay "deshacer" — es trazabilidad real, igual que una historia clínica.
+**Ciclo de vida sin retroceso.** Estados: `PENDIENTE → EN_PROCESO → FINALIZADO → RETIRADO`, con `CANCELADO` como salida lateral. El inicio, la finalización y el retiro quedan registrados con fecha y hora. No hay "deshacer": el servidor rechaza cualquier salto fuera de ese orden.
 
-**Server Components por defecto.** Toda la data fetching pasa por el servidor. Los Client Components quedan reservados para formularios, modales y toasts. El bundle de cliente es delgado, el LCP en mobile mejora muchísimo.
+**Server Components por defecto.** Toda la data fetching pasa por el servidor. Los Client Components quedan reservados para formularios, modales y toasts. La idea es mandarle menos JavaScript al celular.
 
-**Drizzle + Zod en doble validación.** Un schema Zod por entidad valida la entrada en formularios y en Route Handlers. Drizzle valida contra el schema de DB. La verdad de los tipos viaja del schema de Drizzle al frontend sin duplicarse.
+**Drizzle + Zod en doble validación.** Los schemas Zod validan la entrada en los Route Handlers y en buena parte de los formularios. Drizzle valida contra el schema de DB. La verdad de los tipos viaja del schema de Drizzle al frontend sin duplicarse.
 
 **Diseño "The Precision Curator".** Estética de centro de diagnóstico premium, no taller grasiento. Metáfora de "ficha médica" para el vehículo. Regla "no-line": prohibido separar secciones con bordes — los límites se construyen con shifts tonales entre surfaces y spacing generoso. Status chips con paleta fija que no cambia con el tema.
 
@@ -56,12 +57,12 @@ La pregunta no era "hacer un SaaS para talleres" — era resolver el caso concre
 
 ## Resultado
 
-El taller ya tiene una base operativa: dueño con dashboard, alta de turnos, ficha de vehículos con historial de reparaciones, vista pública para el cliente por link sin registro y notificaciones por WhatsApp deeplink. Todo el flujo de un turno (alta, ingreso, diagnóstico, finalización, retiro) queda documentado y consultable. Los T&C dejaron de ser una hoja perdida y pasaron a ser un registro inmutable por turno.
+El taller ya tiene una base operativa: dueño con dashboard, alta de turnos, ficha de vehículos, portal del cliente por link sin registro —con el estado, las fotos, las recomendaciones y el historial de cada auto— y avisos por WhatsApp con el mensaje ya escrito. Todo el flujo de un turno (alta, inicio, finalización, retiro) queda documentado y consultable. Los T&C dejaron de ser una hoja perdida y pasaron a ser un registro por turno. Está publicado en línea con Roch Automotores como primer caso.
 
 ## Lo que aprendí
 
-- **Construir para un solo cliente real es más difícil que construir un SaaS genérico.** Las reglas de negocio salen del taller, no de un product manager imaginario, y cada decisión se justifica contra un flujo concreto.
+- **Partir de un taller real ordena el producto.** Las reglas de negocio salen del taller, no de un product manager imaginario, y cada decisión se justifica contra un flujo concreto.
 - **Versionar reglas (T&C, tarifas) es barato si se hace desde el día uno y carísimo si se agrega después.** Snapshots por turno + versionado de T&C son patrones que se copian en cualquier sistema con disputas legales potenciales.
-- **Auth dual asimétrico es el patrón correcto para "dueño + cliente pasivo".** No todos los actores merecen sesión persistente; algunos solo necesitan un link de un solo uso.
+- **Auth dual asimétrico es el patrón correcto para "dueño + cliente pasivo".** No todos los actores merecen sesión persistente; algunos solo necesitan un link.
 - **OPSX cambia cómo se piensa el código.** Antes saltaba a implementar; ahora paso primero por specs, design, tasks. El código sale auditado, no improvisado, y los rollbacks son triviales.
 - **shadcn/ui v4 + Tailwind v4** dejaron el setup de componentes en algo que se siente nativo. Tokens de color y tipografía como variables CSS, sin tailwind.config.js gigante.
